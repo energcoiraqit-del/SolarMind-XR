@@ -1,0 +1,19 @@
+{
+  "name": "@solarmind/tutor-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Small guarded gateway between the SolarMind lab and a self-hosted open-weight model (llama.cpp llama-server). Retrieval-gated, JSON-schema output, numbers checked against cited passages, no question logging.",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/server.mjs",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.mjs",
+    "mock": "node --env-file-if-exists=.env src/server.mjs --mock",
+    "kb": "node scripts/export-kb.mjs",
+    "eval:live": "node scripts/eval-live.mjs",
+    "test": "vitest run"
+  }
+}

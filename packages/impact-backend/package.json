@@ -1,0 +1,16 @@
+{
+  "name": "@solarmind/impact-backend",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Anonymous, aggregate-only public impact statistics for SolarMind-XR (PostgreSQL / Supabase schema and secured API functions).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@types/node": "^26.6.11"
+  }
+}

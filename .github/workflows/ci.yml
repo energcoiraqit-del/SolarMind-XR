@@ -1,0 +1,102 @@
+name: CI
+
+# Runs on every push and pull request. Needs no secrets: the tutor-gateway tests use an
+# in-process mock (no live model) and the impact-backend tests use PGlite (no Docker).
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Licences, types, tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v5
+        with:
+          # tutor-gateway needs Node >= 22.18; 24 is the current LTS (same as deploy-pages.yml).
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check dependency licences (OSI-approved only)
+        run: npm run check:licenses
+
+      - name: EOI answers - word limits
+        run: python3 scripts/check-eoi-limits.py
+
+      - name: Lab - type-check
+        run: npm run typecheck -w @solarmind/lab
+
+      # The tutor model (~135 MB) is NOT downloaded here: unit tests never need it. This only checks that
+      # scripts/model-pins.json is well formed and matches fetch-model.mjs, the tutor and ASSET-CREDITS.md.
+      - name: Lab - model pins consistent (dry run, no download)
+        working-directory: packages/lab
+        run: node scripts/fetch-model.mjs --dry-run
+
+      - name: Lab - unit tests
+        run: npm test -w @solarmind/lab
+
+      - name: Tutor gateway - unit tests (mock model only)
+        run: npm test -w @solarmind/tutor-gateway
+
+      - name: Impact backend - type-check
+        run: npm run typecheck -w @solarmind/impact-backend
+
+      - name: Impact backend - tests (PGlite, no Docker)
+        run: npm test -w @solarmind/impact-backend
+
+      - name: Other packages - type-check and tests
+        run: |
+          for w in physics-engine socratic-tutor webxr-client workshop; do
+            npm run typecheck -w "@solarmind/$w"
+            npm test -w "@solarmind/$w"
+          done
+
+      - name: Pilot analysis - tests
+        # Explicit glob (quoted: expanded by Node, not the shell): a bare directory argument is read differently
+        # across Node versions.
+        run: node --test "scripts/pilot-analysis/**/*.test.mjs"
+
+      - name: Lab - production build
+        run: npm run build -w @solarmind/lab
+
+      # The go-live guard (scripts/deploy-env.mjs, used by build:deploy) must refuse a build without the two
+      # public Supabase values and refuse a service_role key. Fake values only; nothing is deployed.
+      - name: Lab - deploy guard self-test (fake values)
+        working-directory: packages/lab
+        run: |
+          if node scripts/deploy-env.mjs check; then echo "::error::guard accepted missing values"; exit 1; fi
+          b64() { printf '%s' "$1" | base64 -w0 | tr '+/' '-_' | tr -d '='; }
+          FAKE_URL=https://abcdefghijklmnopqrst.supabase.co
+          if VITE_SUPABASE_URL=$FAKE_URL VITE_SUPABASE_ANON_KEY="e30.$(b64 '{"role":"service_role"}').x" node scripts/deploy-env.mjs check; then
+            echo "::error::guard accepted a service_role key"; exit 1
+          fi
+          VITE_SUPABASE_URL=$FAKE_URL VITE_SUPABASE_ANON_KEY="e30.$(b64 '{"role":"anon"}').x" node scripts/deploy-env.mjs check
+
+      # Serves dist/ with vite preview, lets the service worker install in headless Chrome, stops the
+      # server and checks the lab still opens offline. GitHub's ubuntu runners ship Google Chrome; the
+      # step fails (rather than letting the script print SKIP) if it is ever missing.
+      - name: Lab - offline check (service worker, headless Chrome)
+        run: |
+          CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable || true)"
+          if [ -z "$CHROME_PATH" ]; then
+            echo "::error::Google Chrome not found on the runner"
+            exit 1
+          fi
+          export CHROME_PATH
+          echo "Using $CHROME_PATH ($("$CHROME_PATH" --version))"
+          npm run check:offline -w @solarmind/lab

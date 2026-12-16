@@ -1,0 +1,68 @@
+name: Deploy to GitHub Pages
+
+# GitHub Pages on a free plan needs a public repository. While the repository
+# is private, run this workflow manually from the Actions tab once it is public,
+# or uncomment the push trigger to deploy on every push to main.
+on:
+  workflow_dispatch:
+  # push:
+  #   branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # The tutor's on-device model (~135 MB, scripts/model-pins.json) is downloaded by build:deploy
+      # (scripts/fetch-model.mjs, SHA-256 checked against the pins). Kept between runs so it is not downloaded
+      # again; a new pin changes the key and fetches afresh. Restored AFTER npm ci (npm ci empties node_modules).
+      - name: Cache the tutor model files
+        uses: actions/cache@v4
+        with:
+          path: |
+            packages/lab/node_modules/.cache/solarmind-model
+            packages/lab/public/models
+          key: lab-model-${{ hashFiles('packages/lab/scripts/model-pins.json') }}
+      # build:deploy stops with a clear message when the two values below are missing or wrong
+      # (packages/lab/scripts/deploy-env.mjs), then fetches and checks the tutor model (from the cache above
+      # when the pins have not changed), writes stats/config.js and fills the CSP in _headers.
+      # GitHub Pages itself ignores _headers (no custom headers); Cloudflare Pages applies it.
+      # Guide: docs/deploy/03-go-live-checklist.ar.md
+      - run: npm run build:deploy -w packages/lab
+        env:
+          # REQUIRED repository VARIABLES (Settings > Secrets and variables > Actions > Variables), not secrets:
+          # both are public by design. NEVER put the service_role / secret key here.
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          # Optional: "1" switches the CSP in _headers from report-only to enforced (lead's decision).
+          CSP_ENFORCE: ${{ vars.CSP_ENFORCE }}
+          # Optional: the tutor gateway (packages/tutor-gateway). Empty = on-device answers only.
+          VITE_TUTOR_URL: ${{ vars.VITE_TUTOR_URL }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: packages/lab/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

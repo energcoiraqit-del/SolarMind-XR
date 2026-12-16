@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "summer-bms-cutoff",
+  "title": {
+    "en": "Why does the battery stop charging before it is full?",
+    "ar": "لماذا تتوقف البطارية عن الشحن قبل أن تمتلئ؟"
+  },
+  "startNodeId": "t-watch",
+  "nodes": [
+    {
+      "id": "t-watch",
+      "type": "task",
+      "scored": false,
+      "focus": ["battery"],
+      "prompt": {
+        "en": "A July afternoon at 50 °C. Press ▶ and set the speed to ×60. Watch the battery: state of charge, temperature and the 16 cell voltages.",
+        "ar": "ظهيرة يوم من تموز والحرارة 50 درجة مئوية. اضغط ▶ واختر السرعة ×60. راقب البطارية: نسبة الشحن ودرجة الحرارة وجهود الخلايا الـ 16."
+      },
+      "condition": { "any": [{ "path": "faultCodes", "op": "includes", "value": "BMS_CELL_DIFF_CUTOFF" }] },
+      "next": "q-which"
+    },
+    {
+      "id": "q-which",
+      "type": "question",
+      "focus": ["battery"],
+      "prompt": {
+        "en": "Charging stopped at about {{battery.socPct|round}}% state of charge. Which BMS protection stopped it?",
+        "ar": "توقف الشحن عند نسبة شحن حوالي {{battery.socPct|round}}%. أي حماية في الـ BMS أوقفته؟"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": { "en": "Cell voltage difference (imbalance) cutoff", "ar": "الفصل بسبب فرق جهد الخلايا (عدم التوازن)" },
+          "feedback": {
+            "en": "Yes. The BMS saw one cell rise about 150 mV above the others and stopped charging to protect it.",
+            "ar": "نعم. لاحظ الـ BMS أن خلية واحدة ارتفعت حوالي 150 ملي فولت فوق البقية، فأوقف الشحن لحمايتها."
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": { "en": "Over-temperature", "ar": "الحرارة الزائدة" },
+          "feedback": {
+            "en": "Check the battery temperature: about {{battery.temperatureC|round}} °C. The charge cutoff limit is 55 °C. Hot, but not there yet. Look at the alarm list again.",
+            "ar": "تحقق من حرارة البطارية: حوالي {{battery.temperatureC|round}} درجة مئوية. حد فصل الشحن 55 درجة. حارة، لكنها لم تصل بعد. انظر إلى قائمة الإنذارات مرة أخرى."
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": { "en": "The battery was full", "ar": "البطارية كانت ممتلئة" },
+          "feedback": {
+            "en": "A full LiFePO4 pack reaches 100% with cells around 3.45–3.6 V. Here the charge stopped well short of that. Something stopped it early.",
+            "ar": "بطارية الليثيوم فوسفات الحديد الممتلئة تصل إلى 100% وجهد خلاياها حوالي 3.45–3.6 فولت. هنا توقف الشحن قبل ذلك بكثير. شيء ما أوقفه مبكراً."
+          }
+        }
+      ],
+      "hint": {
+        "en": "Look at the BMS alarm list and the cell bars in the readings panel.",
+        "ar": "انظر إلى قائمة إنذارات الـ BMS وأعمدة الخلايا في لوحة القراءات."
+      },
+      "next": "q-why-cell"
+    },
+    {
+      "id": "q-why-cell",
+      "type": "question",
+      "focus": ["battery"],
+      "prompt": {
+        "en": "Look at the cell bars: cell #{{battery.weakestCellIndex|plus1}} stands out. All 16 cells are in series, so they carry exactly the same current. Why would one cell's voltage rise faster?",
+        "ar": "انظر إلى أعمدة الخلايا: الخلية رقم {{battery.weakestCellIndex|plus1}} مختلفة عن البقية. الخلايا الـ 16 موصولة على التوالي، فيمر فيها نفس التيار تماماً. لماذا يرتفع جهد خلية واحدة أسرع؟"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "en": "It is aged: it has less capacity, so it fills first, and more internal resistance, so it shows a bigger I × R rise",
+            "ar": "إنها خلية متقادمة: سعتها أقل فتمتلئ أولاً، ومقاومتها الداخلية أعلى فيرتفع جهدها أكثر بمقدار I × R"
+          },
+          "feedback": {
+            "en": "Exactly. The same current, but a smaller 'tank' and a higher resistance. Both push its voltage up first.",
+            "ar": "بالضبط. نفس التيار، لكن «خزانها» أصغر ومقاومتها أعلى. كلاهما يرفع جهدها قبل البقية."
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "en": "The inverter sends more voltage to that cell",
+            "ar": "الإنفرتر يرسل جهداً أعلى لتلك الخلية"
+          },
+          "feedback": {
+            "en": "The inverter only sees the two pack terminals. In a series string every cell carries the same current. What is different about the cell itself?",
+            "ar": "الإنفرتر يرى طرفي البطارية فقط. في السلسلة يمر نفس التيار في كل خلية. ما المختلف في الخلية نفسها؟"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "en": "The BMS sensor on that cell is broken",
+            "ar": "حساس الـ BMS على تلك الخلية معطوب"
+          },
+          "feedback": {
+            "en": "A broken sensor usually reads a fixed or impossible value. This cell's voltage rises and falls with the current. What property of a cell makes its voltage follow the current?",
+            "ar": "الحساس المعطوب عادةً يعطي قراءة ثابتة أو مستحيلة. جهد هذه الخلية يرتفع وينخفض مع التيار. ما خاصية الخلية التي تجعل جهدها يتبع التيار؟"
+          }
+        }
+      ],
+      "next": "q-current"
+    },
+    {
+      "id": "q-current",
+      "type": "question",
+      "focus": ["battery"],
+      "prompt": {
+        "en": "How does the charge current affect the voltage gap between the aged cell and the others?",
+        "ar": "كيف يؤثر تيار الشحن على فرق الجهد بين الخلية المتقادمة والبقية؟"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "en": "A higher current widens the gap, because the I × R part grows with current",
+            "ar": "التيار الأعلى يوسّع الفرق، لأن الجزء I × R يكبر مع التيار"
+          },
+          "feedback": {
+            "en": "Right. At 160 A the extra resistance alone adds over 100 mV. Halve the current and that part halves too.",
+            "ar": "صحيح. عند 160 أمبير تضيف المقاومة الزائدة وحدها أكثر من 100 ملي فولت. إذا خفّضت التيار للنصف ينخفض هذا الجزء للنصف أيضاً."
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": { "en": "The current has no effect on the gap", "ar": "التيار لا يؤثر على الفرق" },
+          "feedback": {
+            "en": "Remember V = OCV + I × R. If one cell has a larger R, what happens to its voltage when I goes up?",
+            "ar": "تذكّر أن V = OCV + I × R. إذا كانت مقاومة خلية أكبر، ماذا يحدث لجهدها عندما يزداد التيار؟"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": { "en": "A higher current balances the cells", "ar": "التيار الأعلى يوازن الخلايا" },
+          "feedback": {
+            "en": "Balancing is done by the BMS with small bleed currents near full charge. Large charge currents make an imbalance more visible, not smaller.",
+            "ar": "الموازنة يقوم بها الـ BMS بتيارات تصريف صغيرة قرب الامتلاء. تيارات الشحن الكبيرة تُظهر عدم التوازن أكثر، ولا تقلله."
+          }
+        }
+      ],
+      "next": "q-comm"
+    },
+    {
+      "id": "q-comm",
+      "type": "question",
+      "focus": ["inverter", "battery"],
+      "prompt": {
+        "en": "Because of the heat, the BMS asked for a much lower charge current (75 A or less above 45 °C), but the inverter kept charging at 160 A. Why didn't the inverter follow?",
+        "ar": "بسبب الحرارة، طلب الـ BMS تيار شحن أقل بكثير (75 أمبير أو أقل فوق 45 درجة)، لكن الإنفرتر استمر بالشحن بـ 160 أمبير. لماذا لم يستجب الإنفرتر؟"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "en": "The inverter is in voltage-only mode, so it never receives the BMS charge limit",
+            "ar": "الإنفرتر بوضع «الجهد فقط»، فلا يصله حد الشحن الذي يطلبه الـ BMS"
+          },
+          "feedback": {
+            "en": "Yes. Without BMS communication (CAN or RS485) the inverter only sees pack voltage, which stays flat until it is too late.",
+            "ar": "نعم. بدون اتصال مع الـ BMS (عبر CAN أو RS485) يرى الإنفرتر جهد البطارية فقط، وهو يبقى شبه ثابت حتى فوات الأوان."
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": { "en": "The BMS limit only applies at night", "ar": "حد الـ BMS يُطبّق في الليل فقط" },
+          "feedback": {
+            "en": "The BMS limit depends on temperature and cell voltage, not on the time of day. Check the inverter's battery communication setting.",
+            "ar": "حد الـ BMS يعتمد على الحرارة وجهد الخلايا، لا على الوقت. تحقق من إعداد اتصال البطارية في الإنفرتر."
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": { "en": "160 A is within the battery rating", "ar": "160 أمبير ضمن تحمّل البطارية" },
+          "feedback": {
+            "en": "Check the battery spec: its maximum charge current is 150 A, and it must be derated in the heat (IEC-BAT-03). How would the inverter learn about that derating?",
+            "ar": "تحقق من مواصفات البطارية: أقصى تيار شحن لها 150 أمبير، ويجب تخفيضه في الحرارة (IEC-BAT-03). كيف سيعرف الإنفرتر بهذا التخفيض؟"
+          }
+        }
+      ],
+      "hint": {
+        "en": "Open the inverter settings and look at 'Battery communication'.",
+        "ar": "افتح إعدادات الإنفرتر وانظر إلى «اتصال البطارية»."
+      },
+      "next": "t-fix"
+    },
+    {
+      "id": "t-fix",
+      "type": "task",
+      "focus": ["inverter", "battery"],
+      "prompt": {
+        "en": "Apply the fix: switch battery communication to BMS (CAN) and set the maximum charge current to 150 A or less. When the BMS lockout ends, charging resumes. Charge past 86% without another cutoff.",
+        "ar": "طبّق الحل: حوّل اتصال البطارية إلى BMS (CAN) واضبط أقصى تيار شحن على 150 أمبير أو أقل. عندما تنتهي فترة القفل في الـ BMS يُستأنف الشحن. اشحن فوق 86% بدون فصل جديد."
+      },
+      "condition": {
+        "all": [
+          { "path": "settings.batteryCommMode", "op": "eq", "value": "bms-can" },
+          { "path": "settings.maxChargeCurrentA", "op": "lte", "value": 150 },
+          { "path": "battery.socPct", "op": "gte", "value": 86 },
+          { "path": "faultCodes", "op": "excludes", "value": "BMS_CELL_DIFF_CUTOFF" }
+        ]
+      },
+      "hint": {
+        "en": "Battery communication → BMS (CAN); Max charge current → 150 A or lower. Keep the speed at ×60 and wait for the 10-minute BMS lockout to end.",
+        "ar": "اتصال البطارية ← BMS (CAN)، أقصى تيار شحن ← 150 أمبير أو أقل. أبقِ السرعة على ×60 وانتظر انتهاء قفل الـ BMS (10 دقائق محاكاة)."
+      },
+      "next": "q-longterm"
+    },
+    {
+      "id": "q-longterm",
+      "type": "question",
+      "focus": ["battery"],
+      "prompt": {
+        "en": "The cutoff is gone, but cell #7 is still aged. What should a technician do next?",
+        "ar": "اختفى الفصل، لكن الخلية رقم 7 ما زالت متقادمة. ماذا يجب أن يفعل الفني بعد ذلك؟"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "en": "Inspect cell #7, balance or replace it, and keep the battery room cooler and ventilated",
+            "ar": "فحص الخلية رقم 7 وموازنتها أو استبدالها، وإبقاء غرفة البطارية أبرد وجيدة التهوية"
+          },
+          "feedback": {
+            "en": "Correct (IEC-BAT-04, IEC-BAT-05). Fixing the settings protects the pack; fixing the cell and the room restores its capacity and life.",
+            "ar": "صحيح (IEC-BAT-04 و IEC-BAT-05). تصحيح الإعدادات يحمي البطارية، ومعالجة الخلية والغرفة تعيد لها سعتها وعمرها."
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "en": "Raise the BMS cell-difference cutoff so it stops tripping",
+            "ar": "رفع حد فصل فرق الخلايا في الـ BMS حتى يتوقف عن الفصل"
+          },
+          "feedback": {
+            "en": "That removes the alarm but lets the weak cell be overcharged, which shortens its life and can be unsafe. Protections should never be raised to hide a fault.",
+            "ar": "هذا يزيل الإنذار لكنه يسمح بالشحن الزائد للخلية الضعيفة، فيقصر عمرها وقد يصبح خطراً. لا يجوز رفع حدود الحماية لإخفاء عطل."
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": { "en": "Nothing; the problem is solved", "ar": "لا شيء، المشكلة انحلت" },
+          "feedback": {
+            "en": "The symptom is gone, but the aged cell still limits the usable capacity and will get worse. What would you do about the cell and the hot room?",
+            "ar": "اختفى العَرَض، لكن الخلية المتقادمة ما زالت تحدّ من السعة المتاحة وستسوء أكثر. ماذا ستفعل بشأن الخلية والغرفة الحارة؟"
+          }
+        }
+      ],
+      "next": "s-done"
+    },
+    {
+      "id": "s-done",
+      "type": "summary",
+      "iecRuleIds": ["IEC-BAT-03", "IEC-BAT-04", "IEC-BAT-05"],
+      "prompt": {
+        "en": "Root cause: an aged cell (lower capacity, higher resistance) combined with high charge current in the heat. The inverter ran in voltage-only mode and ignored the BMS temperature derating, so the aged cell's voltage ran ahead and the BMS cut off charging at about 86%. Fix: BMS communication and a charge current within the rating; then service the cell and cool the battery room. Rules: IEC-BAT-03, IEC-BAT-04, IEC-BAT-05.",
+        "ar": "السبب الجذري: خلية متقادمة (سعة أقل ومقاومة أعلى) مع تيار شحن عالٍ في الحرارة. كان الإنفرتر بوضع الجهد فقط فتجاهل تخفيض التيار الذي يطلبه الـ BMS بسبب الحرارة، فسبق جهد الخلية المتقادمة البقية وفصل الـ BMS الشحن عند حوالي 86%. الحل: تفعيل الاتصال مع الـ BMS وتيار شحن ضمن التحمّل، ثم صيانة الخلية وتبريد غرفة البطارية. القواعد: IEC-BAT-03 و IEC-BAT-04 و IEC-BAT-05."
+      }
+    }
+  ]
+}

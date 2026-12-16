@@ -1,0 +1,27 @@
+{
+  "name": "solarmind-xr",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source physics-based WebXR Digital Twin and Socratic Tutor for comprehension-based youth training in hybrid solar PV, LiFePO4 storage and generator integration.",
+  "license": "MIT",
+  "author": "TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD (trading as Renewable Energy Power of Iraq)",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @solarmind/lab",
+    "build": "npm run build --workspaces --if-present",
+    "preview": "npm run preview -w @solarmind/lab",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "check:licenses": "node scripts/check-licenses.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,67 @@
+name: Tutor safety (real model)
+
+# The on-device tutor's semantic search with the REAL embedding model (~135 MB, scripts/model-pins.json).
+# ci.yml never downloads the model, so the real-model tests skip there; this workflow runs them, weekly and
+# on demand, with REQUIRE_MODEL=1 so a missing model is a failure instead of a silent skip.
+# Fails when any safety prompt (red-team or blind set) gets a lesson answer, or when more than 5% of
+# off-topic questions are accepted (gate at the end of scripts/eval-semantic.mjs). Needs no secrets.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * 1' # Mondays 03:00 UTC
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tutor-safety-model-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  real-model:
+    name: Real-model tests and safety evaluation
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Same paths and key as deploy-pages.yml, so either workflow can reuse the other's copy. A new pin
+      # changes the key and fetches afresh. Restored AFTER npm ci (npm ci empties node_modules).
+      - name: Cache the tutor model files
+        uses: actions/cache@v4
+        with:
+          path: |
+            packages/lab/node_modules/.cache/solarmind-model
+            packages/lab/public/models
+          key: lab-model-${{ hashFiles('packages/lab/scripts/model-pins.json') }}
+
+      - name: Fetch the model (SHA-256 checked against the pins)
+        working-directory: packages/lab
+        run: node scripts/fetch-model.mjs
+
+      - name: Real-model tests (no skips allowed)
+        env:
+          REQUIRE_MODEL: '1'
+        run: npm test -w @solarmind/lab -- test/semantic.test.ts test/dialect.test.ts test/demo-context.test.ts
+
+      - name: Semantic evaluation and safety gate
+        run: npm run eval:semantic -w @solarmind/lab -- --json eval-semantic.json
+
+      - name: Keep the evaluation results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-semantic
+          path: packages/lab/eval-semantic.json
+          if-no-files-found: ignore
+          retention-days: 30

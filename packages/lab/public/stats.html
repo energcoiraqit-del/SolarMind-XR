@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <!-- Enforced policy for this page only (it shows numbers from the database): own scripts, styles and fonts only,
+       no inline code, and network calls only to HTTPS (the Supabase project) or a local test database. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https: http://127.0.0.1:* http://localhost:*; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="description" content="إحصاءات عامة مجمَّعة لتدريب الشباب في مختبر الطاقة الشمسية الافتراضي SolarMind-XR.">
+  <title>إحصاءات التدريب العامة | SolarMind-XR</title>
+  <link rel="stylesheet" href="stats/stats.css">
+</head>
+<body>
+  <div class="demo-mark" id="demo-mark" aria-hidden="true" hidden>
+    <span data-i18n="demoMark">بيانات تجريبية</span><span data-i18n="demoMark">بيانات تجريبية</span><span data-i18n="demoMark">بيانات تجريبية</span><span data-i18n="demoMark">بيانات تجريبية</span><span data-i18n="demoMark">بيانات تجريبية</span><span data-i18n="demoMark">بيانات تجريبية</span>
+  </div>
+  <div class="demo-banner" id="demo-banner" role="alert" hidden>
+    <strong data-i18n="demoBannerTitle">بيانات تجريبية للعرض فقط — ليست نتائج حقيقية</strong>
+    <span data-i18n="demoBannerText">أرقام مُولَّدة داخل الصفحة لعرض شكلها فقط، ولا تُستخدم في أي تقرير.</span>
+    <span class="alt" id="demo-banner-alt" lang="en" dir="ltr" data-i18n="demoBannerAlt">Demo data for illustration only — not real results</span>
+  </div>
+  <main class="wrap">
+    <header class="head">
+      <div>
+        <p class="kicker" data-i18n="kicker">SolarMind-XR · مختبر الطاقة الشمسية الافتراضي</p>
+        <h1 data-i18n="h1">إحصاءات التدريب العامة</h1>
+        <p class="lead" data-i18n="lead">أرقام حيّة مجمَّعة عن تدريب الشباب في المختبر، تتحدّث تلقائيًا كل دقيقة.</p>
+      </div>
+      <div class="head-side">
+        <a class="lang-switch" id="lang-switch" href="?lang=en" lang="en" hreflang="en">English</a>
+        <div class="status" id="status" role="status" aria-live="polite">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="status-text" data-i18n="loading">جارٍ التحميل…</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="notice" id="notice" hidden></div>
+
+    <section class="grid" aria-label="الأرقام الرئيسية" data-i18n-aria="keyFigures">
+      <article class="tile">
+        <h2 data-k="traineesLabel">المتدرّبون الموثّقون (في صفوف بإشراف مدرّب)</h2>
+        <p class="num" data-k="trainees">—</p>
+        <p class="sub" data-k="verifiedLine"></p>
+      </article>
+      <article class="tile">
+        <h2 data-i18n="femaleH">نسبة الإناث</h2>
+        <p class="num" data-k="femalePct">—</p>
+        <p class="sub" data-i18n="femaleSub">من المتدرّبين الذين أجابوا عن الجنس</p>
+      </article>
+      <article class="tile">
+        <h2 data-i18n="scenH">السيناريوهات المحلولة</h2>
+        <p class="num" data-k="scenariosSolved">—</p>
+        <p class="sub" data-i18n="scenSub">أعطال إعدادات العاكس التي حُلّت</p>
+        <p class="sub scope" data-k="scenariosScope">في صفوف بإشراف مدرّب فقط</p>
+      </article>
+      <article class="tile">
+        <h2 data-i18n="firstTryH">الحلّ من المحاولة الأولى</h2>
+        <p class="num" data-k="firstTryPct">—</p>
+        <p class="sub" data-i18n="firstTrySub">من السيناريوهات المحلولة</p>
+      </article>
+      <article class="tile">
+        <h2 data-i18n="itemsH">المعدّات التي فُهمت</h2>
+        <p class="num" data-k="itemsUnderstood">—</p>
+        <p class="sub" data-i18n="itemsSub">بطاقات معدّات أكّد المتدرّب فهمها</p>
+        <p class="sub scope" data-k="itemsScope">في صفوف بإشراف مدرّب فقط</p>
+      </article>
+      <article class="tile">
+        <h2 data-i18n="checkH">أسئلة الفهم الصحيحة</h2>
+        <p class="num" data-k="checkFirstTryPct">—</p>
+        <p class="sub" data-k="checkLine">من المحاولة الأولى، بعد شرح كل قطعة</p>
+      </article>
+    </section>
+
+    <section class="panel" aria-labelledby="quiz-h">
+      <h2 id="quiz-h" data-i18n="quizH">مكسب التعلّم (الاختبار القبلي والبعدي)</h2>
+      <p class="sub" data-i18n="quizSub">يُحسب التحسّن فقط للمتدرّب نفسه في الصف نفسه، إذا أدّى الاختبارين كليهما.</p>
+      <div class="quiz">
+        <div><span class="q-label" data-i18n="preAvg">متوسط الاختبار القبلي</span><span class="q-num" data-k="preAvgPct">—</span><span class="q-n" data-k="preCount"></span></div>
+        <div class="arrow" aria-hidden="true" data-i18n="arrow">←</div>
+        <div><span class="q-label" data-i18n="postAvg">متوسط الاختبار البعدي</span><span class="q-num" data-k="postAvgPct">—</span><span class="q-n" data-k="postCount"></span></div>
+        <div class="gain"><span class="q-label" data-i18n="gainAvg">متوسط التحسّن</span><span class="q-num" data-k="gainPct">—</span><span class="q-n" data-k="pairedCount"></span></div>
+      </div>
+    </section>
+
+    <div class="two">
+      <section class="panel" aria-labelledby="age-h">
+        <h2 id="age-h" data-i18n="ageH">حسب الفئة العمرية</h2>
+        <ul class="bars" id="ages"></ul>
+        <details class="as-table">
+          <summary data-i18n="tableShow">عرض البيانات جدولًا</summary>
+          <table>
+            <caption data-i18n="ageH">حسب الفئة العمرية</caption>
+            <thead><tr><th scope="col" data-i18n="colAge">الفئة العمرية</th><th scope="col" data-i18n="colTrainees">عدد المتدرّبين</th><th scope="col" data-i18n="colShare">النسبة من المتدرّبين الموثّقين</th></tr></thead>
+            <tbody id="ages-table"></tbody>
+          </table>
+        </details>
+        <p class="sub scope" data-k="agesScope">المتدرّبون في صفوف بإشراف مدرّب فقط.</p>
+      </section>
+      <section class="panel" aria-labelledby="gov-h">
+        <h2 id="gov-h" data-i18n="govH">حسب المحافظة</h2>
+        <ul class="bars" id="govs"></ul>
+        <details class="as-table">
+          <summary data-i18n="tableShow">عرض البيانات جدولًا</summary>
+          <table>
+            <caption data-i18n="govH">حسب المحافظة</caption>
+            <thead><tr><th scope="col" data-i18n="colGov">المحافظة</th><th scope="col" data-i18n="colTrainees">عدد المتدرّبين</th><th scope="col" data-i18n="colShare">النسبة من المتدرّبين الموثّقين</th></tr></thead>
+            <tbody id="govs-table"></tbody>
+          </table>
+        </details>
+        <p class="sub" id="gov-note" data-i18n="govNote">تُعرف المحافظة من رمز الصف الذي يعطيه المدرّب فقط.</p>
+      </section>
+    </div>
+
+    <section class="privacy" aria-labelledby="priv-h">
+      <h2 id="priv-h" data-i18n="privH">الخصوصية</h2>
+      <ul>
+        <li data-i18n="priv1">الأرقام المنشورة مجمَّعة: لا أسماء ولا نصوص مكتوبة ولا عناوين IP ولا بصمات أجهزة.</li>
+        <li data-i18n="priv2">تُخفى كل مجموعة تضمّ أقل من 5 أشخاص، وتظهر عبارة «مخفيّ» بدل الرقم.</li>
+        <li data-i18n="priv3">رقم المتدرّب في الصف (من 1 إلى 60) يُستعمل فقط لربط اختباره القبلي بالبعدي، ولا يظهر في أي مكان.</li>
+        <li data-i18n="priv4">لا يُسجَّل من هم دون 18 سنة إلا داخل صف بإشراف مدرّب وبموافقة وليّ الأمر الورقية لدى المدرسة.</li>
+        <li data-i18n="priv5">لا نحسب أي انبعاثات كربون متجنَّبة للتدريب، لأن التمرين لا يخفّض الانبعاثات.</li>
+      </ul>
+    </section>
+
+    <footer class="foot">
+      <span><span data-i18n="updatedLabel">آخر تحديث:</span> <time id="updated">—</time></span>
+      <span id="source" data-i18n="source">المصدر: الدالة العامة get_public_stats_v2</span>
+    </footer>
+  </main>
+
+  <script src="stats/config.js"></script>
+  <script src="stats/demo.js"></script>
+  <script src="stats/stats.js"></script>
+</body>
+</html>

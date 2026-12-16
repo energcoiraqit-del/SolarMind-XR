@@ -1,0 +1,28 @@
+# Security headers for Cloudflare Pages / Netlify (copied to dist/_headers by the build).
+# The Content-Security-Policy is REPORT-ONLY on purpose: open the site, check the browser console for
+# violations, fix them, then switch to enforcement by setting the build variable CSP_ENFORCE=1 (no file edit).
+# Do NOT edit <project-ref> by hand: `npm run build:deploy` (scripts/deploy-env.mjs) fills it in dist/_headers
+# from VITE_SUPABASE_URL, and adds the VITE_TUTOR_URL origin when set.
+# Guides: docs/deploy/03-go-live-checklist.ar.md, docs/deploy/02-database-and-hosting.ar.md section 6.
+# connect-src also needs: blob: and data: (three.js loads the textures inside .glb models with fetch). The VR
+# controller and hand models are self-hosted in xr-profiles/ (scripts/copy-xr-profiles.mjs), so no CDN is
+# allowed. script-src has no 'unsafe-inline': no page carries an inline script (the explainer pages
+# load their logic from public/explainers/<id>.js; stats.html also sets its own stricter policy).
+# script-src 'wasm-unsafe-eval' (15/12/2026): the tutor's on-device semantic model runs in WebAssembly
+# (onnxruntime-web, self-hosted assets/ort-wasm-*.wasm); browsers need this keyword to compile WebAssembly.
+# It allows WebAssembly only, NOT JavaScript eval, and adds no host. Without it the tutor uses keyword search.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: SAMEORIGIN
+  Strict-Transport-Security: max-age=31536000
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), xr-spatial-tracking=(self), fullscreen=(self)
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://<project-ref>.supabase.co blob: data:; worker-src 'self' blob:; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
+
+/stats/config.js
+  Cache-Control: no-cache
+
+# Service worker (offline use): always check for a newer build.
+/sw.js
+  Cache-Control: no-cache

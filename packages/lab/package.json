@@ -1,0 +1,43 @@
+{
+  "name": "@solarmind/lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SolarMind-XR equipment lab: walkable 3D/VR room where an Arabic tutor explains solar equipment labels, then inverter-settings fault scenarios.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/copy-xr-profiles.mjs",
+    "dev": "vite",
+    "build": "node scripts/credits.mjs && node scripts/copy-xr-profiles.mjs && tsc --noEmit -p tsconfig.json && vite build",
+    "build:deploy": "node scripts/deploy-env.mjs check && node scripts/fetch-model.mjs && npm run build && node scripts/deploy-env.mjs finalize",
+    "build:demo": "node scripts/deploy-env.mjs demo-check && node scripts/fetch-model.mjs && npm run build && node scripts/deploy-env.mjs demo-finalize",
+    "credits": "node scripts/credits.mjs",
+    "xr-profiles": "node scripts/copy-xr-profiles.mjs",
+    "preview": "vite preview",
+    "check:offline": "node scripts/offline-check.mjs",
+    "fetch-model": "node scripts/fetch-model.mjs",
+    "embed": "node scripts/embed-passages.mjs",
+    "eval:semantic": "node scripts/eval-semantic.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/cairo": "^5.3.1",
+    "@huggingface/tokenizers": "0.2.0",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/xr": "^6.6.32",
+    "@webxr-input-profiles/assets": "1.0.20",
+    "onnxruntime-web": "1.31.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "vite": "^8.4.0"
+  }
+}

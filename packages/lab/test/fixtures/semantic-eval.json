@@ -1,0 +1,2022 @@
+[
+  {
+    "id": "in-001",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "شنو يعني الانفرتر الهايبرد؟ شلون يختار منين ياخذ الكهربا؟",
+    "expect": [
+      "item:hybrid",
+      "item:hybrid:0",
+      "faq:inverter-types"
+    ]
+  },
+  {
+    "id": "in-002",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "ما أقصى حمل يستطيع هذا الجهاز تشغيله بلا انقطاع حين تغيب الكهرباء الوطنية؟",
+    "expect": [
+      "item:hybrid:1"
+    ]
+  },
+  {
+    "id": "in-003",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "اذا البطارية مالتي 48 فولت تشتغل وية هالجهاز لو لا؟",
+    "expect": [
+      "item:hybrid:2"
+    ]
+  },
+  {
+    "id": "in-004",
+    "lang": "en",
+    "style": "english",
+    "q": "How many amps can the battery side of the hybrid unit handle?",
+    "expect": [
+      "item:hybrid:3"
+    ]
+  },
+  {
+    "id": "in-005",
+    "lang": "ar",
+    "style": "typo",
+    "q": "كم اعلى فلتيه للالواح اكدر اربطها عل انفرتر الهجين؟",
+    "expect": [
+      "item:hybrid:4"
+    ]
+  },
+  {
+    "id": "in-006",
+    "lang": "en",
+    "style": "english",
+    "q": "Within which voltage window does the tracker look for the best operating point?",
+    "expect": [
+      "item:hybrid:5",
+      "item:pv:3"
+    ]
+  },
+  {
+    "id": "in-007",
+    "lang": "ar",
+    "style": "mixed",
+    "q": "الـ inputs مال الـ PV بالهايبرد كم واحد وكم امبير كل واحد؟",
+    "expect": [
+      "item:hybrid:6"
+    ]
+  },
+  {
+    "id": "in-008",
+    "lang": "en",
+    "style": "english",
+    "q": "Why does my inverter put out less power on a really hot afternoon indoors?",
+    "expect": [
+      "item:hybrid:8"
+    ]
+  },
+  {
+    "id": "in-009",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "ليش الانفرتر يطفي اذا سحبت هواية من الوطنية وشحنت البطارية بنفس الوقت؟",
+    "expect": [
+      "item:hybrid:7",
+      "scn:s3:why"
+    ]
+  },
+  {
+    "id": "in-010",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "وين السويج اللي يفصل الالواح عن الجهاز الثاني؟",
+    "expect": [
+      "item:hybrid2:1",
+      "faq:sun-work"
+    ]
+  },
+  {
+    "id": "in-011",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "كيف أتنقل بين قوائم الإعدادات على الشاشة؟",
+    "expect": [
+      "item:hybrid2:3"
+    ]
+  },
+  {
+    "id": "in-012",
+    "lang": "en",
+    "style": "english",
+    "q": "Does it matter which coloured lead goes into which socket on the second inverter?",
+    "expect": [
+      "item:hybrid2:5"
+    ]
+  },
+  {
+    "id": "in-013",
+    "lang": "ar",
+    "style": "typo",
+    "q": "ليش لازم نخلي مسافه حول الانفرتر من ورا؟",
+    "expect": [
+      "item:hybrid2:6"
+    ]
+  },
+  {
+    "id": "in-014",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "الكيبلات من وين تدخل للجهاز الثاني؟ وشلون ما يدخل تراب؟",
+    "expect": [
+      "item:hybrid2:4"
+    ]
+  },
+  {
+    "id": "in-015",
+    "lang": "en",
+    "style": "english",
+    "q": "Why is there a second inverter model on the bench if it has the same power?",
+    "expect": [
+      "item:hybrid2",
+      "item:hybrid2:0"
+    ]
+  },
+  {
+    "id": "in-016",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "الانفرتر المنفصل يرجّع كهربا للوطنية؟",
+    "expect": [
+      "item:offgrid:0",
+      "item:offgrid:4",
+      "faq:inverter-types"
+    ]
+  },
+  {
+    "id": "in-017",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "ماذا يفعل الجهاز غير المرتبط بالشبكة حين تمتلئ البطارية والاستهلاك قليل؟",
+    "expect": [
+      "item:offgrid:4"
+    ]
+  },
+  {
+    "id": "in-018",
+    "lang": "en",
+    "style": "english",
+    "q": "What is the highest charging rate the stand-alone unit gives the battery?",
+    "expect": [
+      "item:offgrid:5"
+    ]
+  },
+  {
+    "id": "in-019",
+    "lang": "ar",
+    "style": "mixed",
+    "q": "شنو الفرق بين AC IN و AC OUT بالاوف كرد؟",
+    "expect": [
+      "item:offgrid:7"
+    ]
+  },
+  {
+    "id": "in-020",
+    "lang": "ar",
+    "style": "typo",
+    "q": "اكدر اربط مولده عل انفرتر الاوف كريد؟",
+    "expect": [
+      "item:offgrid:3",
+      "faq:inverter-types"
+    ]
+  },
+  {
+    "id": "in-021",
+    "lang": "en",
+    "style": "english",
+    "q": "Does the off-grid box have its own solar charge controller inside?",
+    "expect": [
+      "item:offgrid:6"
+    ]
+  },
+  {
+    "id": "in-022",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "اذا انقطعت الوطنية الانفرتر الاون كرد يظل يشتغل؟",
+    "expect": [
+      "item:ongrid:3",
+      "item:ongrid:0"
+    ]
+  },
+  {
+    "id": "in-023",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "لماذا يُمنع تشغيل العاكس المرتبط بالشبكة على مولّدة؟",
+    "expect": [
+      "item:ongrid:5"
+    ]
+  },
+  {
+    "id": "in-024",
+    "lang": "en",
+    "style": "english",
+    "q": "If two of my roof strings point different ways, can one grid-tie inverter still handle them?",
+    "expect": [
+      "item:ongrid:2"
+    ]
+  },
+  {
+    "id": "in-025",
+    "lang": "ar",
+    "style": "mixed",
+    "q": "الـ grid code شنو علاقته بفصل الانفرتر؟",
+    "expect": [
+      "item:ongrid:4"
+    ]
+  },
+  {
+    "id": "in-026",
+    "lang": "en",
+    "style": "english",
+    "q": "Is the 10 kW grid inverter single phase or three phase?",
+    "expect": [
+      "item:ongrid:1"
+    ]
+  },
+  {
+    "id": "in-027",
+    "lang": "ar",
+    "style": "typo",
+    "q": "شنو الفرق بين الانفرترات الثلاثه هايبرد واون كرد واوف كرد",
+    "expect": [
+      "faq:inverter-types"
+    ]
+  },
+  {
+    "id": "in-028",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "شنو هذا الجهاز اللي يشغل مضخة البير بالشمس؟",
+    "expect": [
+      "item:vfd",
+      "item:vfd:0"
+    ]
+  },
+  {
+    "id": "in-029",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "كم ينبغي أن تكون قدرة الألواح مقارنة بقدرة محرك المضخة؟",
+    "expect": [
+      "item:vfd:5"
+    ]
+  },
+  {
+    "id": "in-030",
+    "lang": "en",
+    "style": "english",
+    "q": "What stops the well pump if the water runs low?",
+    "expect": [
+      "item:vfd:7"
+    ]
+  },
+  {
+    "id": "in-031",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "ليش انفرتر الماطور ما يحتاج بطارية مثل انفرتر البيت؟",
+    "expect": [
+      "item:vfd:8"
+    ]
+  },
+  {
+    "id": "in-032",
+    "lang": "ar",
+    "style": "typo",
+    "q": "اكدر اشغل الغطاسه بالليل على الوطنيه؟",
+    "expect": [
+      "item:vfd:6"
+    ]
+  },
+  {
+    "id": "in-033",
+    "lang": "en",
+    "style": "english",
+    "q": "Where should the pump drive be mounted in the Iraqi summer?",
+    "expect": [
+      "item:vfd:9"
+    ]
+  },
+  {
+    "id": "in-034",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "ما الذي يجب فعله قبل فتح غطاء عاكس الضخ للصيانة؟",
+    "expect": [
+      "item:vfd:10",
+      "faq:sun-work"
+    ]
+  },
+  {
+    "id": "in-035",
+    "lang": "en",
+    "style": "english",
+    "q": "Why does the pump speed change during the day?",
+    "expect": [
+      "item:vfd:1",
+      "item:vfd:3"
+    ]
+  },
+  {
+    "id": "in-036",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "ليش يسمونها بطارية 48 وهي مكتوب عليها 51.2؟",
+    "expect": [
+      "item:lfp:0"
+    ]
+  },
+  {
+    "id": "in-037",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "كم كيلوواط ساعة تخزن هذه البطارية فعلياً، وكيف نحسبها؟",
+    "expect": [
+      "item:lfp:2",
+      "item:lfp:1"
+    ]
+  },
+  {
+    "id": "in-038",
+    "lang": "en",
+    "style": "english",
+    "q": "At what voltage should I stop discharging the lithium pack?",
+    "expect": [
+      "item:lfp:5"
+    ]
+  },
+  {
+    "id": "in-039",
+    "lang": "ar",
+    "style": "typo",
+    "q": "شكد فولتيه نشحن بطاريه الليثيوم وبعدين شكد تنزل لمن تتعبى؟",
+    "expect": [
+      "item:lfp:4"
+    ]
+  },
+  {
+    "id": "in-040",
+    "lang": "en",
+    "style": "english",
+    "q": "Can I charge the lithium battery when it is freezing outside?",
+    "expect": [
+      "item:lfp:6",
+      "item:bms:5"
+    ]
+  },
+  {
+    "id": "in-041",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "اكدر احط بطارية الليثيوم برة بالحوش؟",
+    "expect": [
+      "item:lfp:7"
+    ]
+  },
+  {
+    "id": "in-042",
+    "lang": "ar",
+    "style": "mixed",
+    "q": "شنو انواع بطاريات الـ LiFePO4 الموجودة؟ rack لو wall؟",
+    "expect": [
+      "item:lfp:8"
+    ]
+  },
+  {
+    "id": "in-043",
+    "lang": "en",
+    "style": "english",
+    "q": "What happens if I pull more than 100 amps out of the lithium battery?",
+    "expect": [
+      "item:lfp:3",
+      "item:bms:4"
+    ]
+  },
+  {
+    "id": "in-044",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "كم بطارية سائلة احتاج حتى اوصل 48 فولت؟",
+    "expect": [
+      "item:tubular:0"
+    ]
+  },
+  {
+    "id": "in-045",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "إلى أي حد يمكن تفريغ البطارية الحمضية دون أن يقصر عمرها؟",
+    "expect": [
+      "item:tubular:2"
+    ]
+  },
+  {
+    "id": "in-046",
+    "lang": "ar",
+    "style": "typo",
+    "q": "شوكت اخلي ماي مقطر للبطاريه الانبوبيه",
+    "expect": [
+      "item:tubular:3"
+    ]
+  },
+  {
+    "id": "in-047",
+    "lang": "en",
+    "style": "english",
+    "q": "Why do I need goggles and airflow around the flooded lead battery?",
+    "expect": [
+      "item:tubular:4"
+    ]
+  },
+  {
+    "id": "in-048",
+    "lang": "ar",
+    "style": "mixed",
+    "q": "شنو معنى C10 بسعة البطارية؟",
+    "expect": [
+      "item:tubular:1"
+    ]
+  },
+  {
+    "id": "in-049",
+    "lang": "en",
+    "style": "english",
+    "q": "What charging current should I pick for the tubular bank?",
+    "expect": [
+      "item:tubular:5"
+    ]
+  },
+  {
+    "id": "in-050",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "شنو الفرق بالالواح الداخلية بين الانبوبية والعادية؟",
+    "expect": [
+      "item:tubular:6"
+    ]
+  },
+  {
+    "id": "in-051",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "شنو شغلة البورد اللي جوة بطارية الليثيوم؟",
+    "expect": [
+      "item:bms",
+      "item:bms:0"
+    ]
+  },
+  {
+    "id": "in-052",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "كيف تعرف دائرة حماية البطارية جهد كل خلية على حدة؟",
+    "expect": [
+      "item:bms:1"
+    ]
+  },
+  {
+    "id": "in-053",
+    "lang": "en",
+    "style": "english",
+    "q": "What switches actually cut the battery off inside the protection board?",
+    "expect": [
+      "item:bms:2"
+    ]
+  },
+  {
+    "id": "in-054",
+    "lang": "ar",
+    "style": "typo",
+    "q": "ليش الخلايا ما تتعبى سوى وشلون يسويلها توازن",
+    "expect": [
+      "item:bms:6"
+    ]
+  },
+  {
+    "id": "in-055",
+    "lang": "ar",
+    "style": "mixed",
+    "q": "شلون اربط البطارية وية الانفرتر بكيبل CAN؟",
+    "expect": [
+      "item:bms:7"
+    ]
+  },
+  {
+    "id": "in-056",
+    "lang": "en",
+    "style": "english",
+    "q": "Should the inverter cut off before the battery protection does?",
+    "expect": [
+      "item:bms:8"
+    ]
+  },
+  {
+    "id": "in-057",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "اكدر اشيل البورد واربط الخلايا على الانفرتر مباشرة؟",
+    "expect": [
+      "item:bms:9"
+    ]
+  },
+  {
+    "id": "in-058",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "عند أي جهد للخلية الواحدة يوقف نظام الحماية الشحن أو التفريغ؟",
+    "expect": [
+      "item:bms:3"
+    ]
+  },
+  {
+    "id": "in-059",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "شنو يعني الفولتية المفتوحة باللوح؟ ليش تزيد بالبرد؟",
+    "expect": [
+      "item:pv:1",
+      "item:hybrid:4"
+    ]
+  },
+  {
+    "id": "in-060",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "ما التيار الذي يعطيه اللوح لو وُصل طرفاه ببعضهما؟",
+    "expect": [
+      "item:pv:2"
+    ]
+  },
+  {
+    "id": "in-061",
+    "lang": "en",
+    "style": "english",
+    "q": "Why are the cells on my panel black and uniform?",
+    "expect": [
+      "item:pv:0"
+    ]
+  },
+  {
+    "id": "in-062",
+    "lang": "ar",
+    "style": "typo",
+    "q": "اللوح 550 واط ليش بالصيف ما يطلع 550؟",
+    "expect": [
+      "item:pv:5",
+      "faq:summer-output",
+      "item:pv:6"
+    ]
+  },
+  {
+    "id": "in-063",
+    "lang": "en",
+    "style": "english",
+    "q": "What does the minus sign in the panel heat coefficient mean?",
+    "expect": [
+      "item:pv:6"
+    ]
+  },
+  {
+    "id": "in-064",
+    "lang": "ar",
+    "style": "mixed",
+    "q": "شنو الـ half-cut وليش اللوح مقسوم نصين؟",
+    "expect": [
+      "item:pv:9"
+    ]
+  },
+  {
+    "id": "in-065",
+    "lang": "en",
+    "style": "english",
+    "q": "Does a double-sided module make more energy?",
+    "expect": [
+      "item:pv:10"
+    ]
+  },
+  {
+    "id": "in-066",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "اكبر فيوز اكدر احطه للوح شكد؟",
+    "expect": [
+      "item:pv:8",
+      "item:fuseHolder:1"
+    ]
+  },
+  {
+    "id": "in-067",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "كيف نحصل على قدرة اللوح من جهد وتيار نقطة القدرة القصوى؟",
+    "expect": [
+      "item:pv:4"
+    ]
+  },
+  {
+    "id": "in-068",
+    "lang": "en",
+    "style": "english",
+    "q": "What is the insulation limit of the module when strings get long?",
+    "expect": [
+      "item:pv:7"
+    ]
+  },
+  {
+    "id": "in-069",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "اكدر اخلط لوح 450 وية لوح 550 بنفس السلسلة؟",
+    "expect": [
+      "faq:mixed-strings"
+    ]
+  },
+  {
+    "id": "in-070",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "اكدر اربط فيشة شركة وية فيشة شركة ثانية بالالواح؟",
+    "expect": [
+      "item:mc4:4"
+    ]
+  },
+  {
+    "id": "in-071",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "بماذا نثبّت الطرف المعدني داخل موصل الألواح؟ وهل تكفي الكماشة العادية؟",
+    "expect": [
+      "item:mc4:3",
+      "item:tools:0"
+    ]
+  },
+  {
+    "id": "in-072",
+    "lang": "en",
+    "style": "english",
+    "q": "Is the panel plug waterproof if it sits in rain?",
+    "expect": [
+      "item:mc4:2"
+    ]
+  },
+  {
+    "id": "in-073",
+    "lang": "ar",
+    "style": "typo",
+    "q": "الكونكتر مال الالواح يتحمل كم امبير؟",
+    "expect": [
+      "item:mc4:1"
+    ]
+  },
+  {
+    "id": "in-074",
+    "lang": "en",
+    "style": "english",
+    "q": "How do I open the solar connectors without snapping the latch?",
+    "expect": [
+      "item:tools:1"
+    ]
+  },
+  {
+    "id": "in-075",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "ليش وايرات الالواح تختلف عن الوايرات العادية؟ شنو بيها؟",
+    "expect": [
+      "item:dcCable",
+      "item:dcCable:1",
+      "item:dcCable:2"
+    ]
+  },
+  {
+    "id": "in-076",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "لماذا يُطلى النحاس في سلك الألواح بالقصدير؟",
+    "expect": [
+      "item:dcCable:4"
+    ]
+  },
+  {
+    "id": "in-077",
+    "lang": "en",
+    "style": "english",
+    "q": "Why does the battery lead have to be so much fatter than the panel lead?",
+    "expect": [
+      "item:dcCable:8",
+      "item:dcCable:7"
+    ]
+  },
+  {
+    "id": "in-078",
+    "lang": "ar",
+    "style": "typo",
+    "q": "الوايرات الحمرا والسودا بالالواح شنو تعني؟",
+    "expect": [
+      "item:dcCable:6"
+    ]
+  },
+  {
+    "id": "in-079",
+    "lang": "en",
+    "style": "english",
+    "q": "What heat can the solar wire survive on a roof?",
+    "expect": [
+      "item:dcCable:3"
+    ]
+  },
+  {
+    "id": "in-080",
+    "lang": "ar",
+    "style": "mixed",
+    "q": "شلون اختار سمك الـ cable مال الالواح؟ 4 لو 6 ملم؟",
+    "expect": [
+      "item:dcCable:0",
+      "faq:cable-size"
+    ]
+  },
+  {
+    "id": "in-081",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "ليش الكيبل لازم يكون لين ومن اسلاك ناعمة؟",
+    "expect": [
+      "item:dcCable:5"
+    ]
+  },
+  {
+    "id": "in-082",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "الوايرات البني والازرق والاخضر بالاصفر شنو كل واحد؟",
+    "expect": [
+      "item:acCable:1"
+    ]
+  },
+  {
+    "id": "in-083",
+    "lang": "en",
+    "style": "english",
+    "q": "Which colours mark the three phases?",
+    "expect": [
+      "item:acCable:2"
+    ]
+  },
+  {
+    "id": "in-084",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "هل يصلح الألمنيوم بدل النحاس في توصيلات التيار المتناوب؟",
+    "expect": [
+      "item:acCable:3"
+    ]
+  },
+  {
+    "id": "in-085",
+    "lang": "ar",
+    "style": "typo",
+    "q": "شنو الفرق بين عازل pvc وال xlpe بالحر",
+    "expect": [
+      "item:acCable:4"
+    ]
+  },
+  {
+    "id": "in-086",
+    "lang": "en",
+    "style": "english",
+    "q": "What wire size is normally used for sockets versus lights?",
+    "expect": [
+      "item:acCable:5"
+    ]
+  },
+  {
+    "id": "in-087",
+    "lang": "ar",
+    "style": "mixed",
+    "q": "خروج الانفرتر للبيت يحتاج كيبل كم مم؟ وبالحر يفرق؟",
+    "expect": [
+      "item:acCable:0",
+      "faq:cable-size"
+    ]
+  },
+  {
+    "id": "in-088",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "ليش المفكات لازم تكون معزولة؟ يعني اكدر اشتغل والكهربا شغالة؟",
+    "expect": [
+      "item:tools:2"
+    ]
+  },
+  {
+    "id": "in-089",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "لماذا نشد البراغي بقيمة عزم محددة وليس بأقصى قوة؟",
+    "expect": [
+      "item:tools:4"
+    ]
+  },
+  {
+    "id": "in-090",
+    "lang": "en",
+    "style": "english",
+    "q": "What is the metal tray that holds the cables for, and does it need earthing?",
+    "expect": [
+      "item:tools:5"
+    ]
+  },
+  {
+    "id": "in-091",
+    "lang": "ar",
+    "style": "typo",
+    "q": "شنو فايده الكشاطه مال الوايرات",
+    "expect": [
+      "item:tools:3"
+    ]
+  },
+  {
+    "id": "in-092",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "البورد اللي بيه القواطع والبارات شنو يسمونه وشغلته شنو؟",
+    "expect": [
+      "item:tools:6"
+    ]
+  },
+  {
+    "id": "in-093",
+    "lang": "en",
+    "style": "english",
+    "q": "What tools are on the hand tools card?",
+    "expect": [
+      "item:tools"
+    ]
+  },
+  {
+    "id": "in-094",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "شلون الحديد ما يزنجر سنين على السطح؟",
+    "expect": [
+      "item:galvanized:0"
+    ]
+  },
+  {
+    "id": "in-095",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "ماذا نفعل بعد قصّ أو ثقب حديد الهيكل المطلي بالزنك؟",
+    "expect": [
+      "item:galvanized:2"
+    ]
+  },
+  {
+    "id": "in-096",
+    "lang": "en",
+    "style": "english",
+    "q": "How thick should the steel of the panel frame be to resist wind?",
+    "expect": [
+      "item:galvanized:1"
+    ]
+  },
+  {
+    "id": "in-097",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "حديد الميكانو المخرم ينفع للالواح؟",
+    "expect": [
+      "item:meccano",
+      "item:meccano:1"
+    ]
+  },
+  {
+    "id": "in-098",
+    "lang": "ar",
+    "style": "typo",
+    "q": "ليش البراغي مال الزوايا المخرمه ترتخي",
+    "expect": [
+      "item:meccano:0"
+    ]
+  },
+  {
+    "id": "in-099",
+    "lang": "en",
+    "style": "english",
+    "q": "Will the punched angle iron rust?",
+    "expect": [
+      "item:meccano:2"
+    ]
+  },
+  {
+    "id": "in-100",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "الكلبس اللي بين لوحين شنو اسمه؟ والي بالطرف؟",
+    "expect": [
+      "item:clamps:0",
+      "item:clamps:1"
+    ]
+  },
+  {
+    "id": "in-101",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "كيف نختار قياس الماسكة المناسبة لإطار اللوح؟",
+    "expect": [
+      "item:clamps:2"
+    ]
+  },
+  {
+    "id": "in-102",
+    "lang": "en",
+    "style": "english",
+    "q": "What holds the last panel at the end of a row?",
+    "expect": [
+      "item:clamps:1"
+    ]
+  },
+  {
+    "id": "in-103",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "شنو هالجهاز اللي يحمي الانفرتر من الصواعق؟",
+    "expect": [
+      "item:spd",
+      "item:spd:0"
+    ]
+  },
+  {
+    "id": "in-104",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "ماذا يعني تحوّل مؤشر جهاز حماية الصواعق إلى اللون الأحمر؟",
+    "expect": [
+      "item:spd:7"
+    ]
+  },
+  {
+    "id": "in-105",
+    "lang": "en",
+    "style": "english",
+    "q": "Can I use the AC surge arrester on the solar side?",
+    "expect": [
+      "item:spd:4"
+    ]
+  },
+  {
+    "id": "in-106",
+    "lang": "ar",
+    "style": "typo",
+    "q": "وين احط حمايه الصواعق قبل الانفرتر لو بعده",
+    "expect": [
+      "item:spd:5"
+    ]
+  },
+  {
+    "id": "in-107",
+    "lang": "ar",
+    "style": "mixed",
+    "q": "شنو يعني Up بالـ SPD؟",
+    "expect": [
+      "item:spd:2"
+    ]
+  },
+  {
+    "id": "in-108",
+    "lang": "en",
+    "style": "english",
+    "q": "How should the surge device be connected to earth?",
+    "expect": [
+      "item:spd:6"
+    ]
+  },
+  {
+    "id": "in-109",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "ما شرط الجهد المستمر الأقصى لجهاز الحماية مقارنة بجهد السلسلة؟",
+    "expect": [
+      "item:spd:1"
+    ]
+  },
+  {
+    "id": "in-110",
+    "lang": "en",
+    "style": "english",
+    "q": "What do the 20 and 40 kA numbers on the surge protector mean?",
+    "expect": [
+      "item:spd:3"
+    ]
+  },
+  {
+    "id": "in-111",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "اكدر احط قاطع AC عادي على وايرات الالواح؟",
+    "expect": [
+      "item:dcBreaker:0"
+    ]
+  },
+  {
+    "id": "in-112",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "لماذا نربط أقطاب قاطع التيار المستمر على التوالي؟",
+    "expect": [
+      "item:dcBreaker:2"
+    ]
+  },
+  {
+    "id": "in-113",
+    "lang": "en",
+    "style": "english",
+    "q": "What happens if I wire the DC breaker backwards?",
+    "expect": [
+      "item:dcBreaker:3"
+    ]
+  },
+  {
+    "id": "in-114",
+    "lang": "ar",
+    "style": "typo",
+    "q": "ليش نحط قاطع بين الالواح والانفرتر؟",
+    "expect": [
+      "faq:breaker-before"
+    ]
+  },
+  {
+    "id": "in-115",
+    "lang": "en",
+    "style": "english",
+    "q": "How do I size the string breaker against the panel short-circuit current?",
+    "expect": [
+      "item:dcBreaker:1"
+    ]
+  },
+  {
+    "id": "in-116",
+    "lang": "ar",
+    "style": "mixed",
+    "q": "شنو يعني Icu بالبريكر؟",
+    "expect": [
+      "item:dcBreaker:4"
+    ]
+  },
+  {
+    "id": "in-117",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "القاطع يفصل فوراً اذا التيار وصل كم ضعف؟",
+    "expect": [
+      "item:dcBreaker:5"
+    ]
+  },
+  {
+    "id": "in-118",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "شوكت احتاج فيوزات للسلاسل؟",
+    "expect": [
+      "item:fuseHolder:3"
+    ]
+  },
+  {
+    "id": "in-119",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "هل يجوز فتح علبة المصهر والتيار مارّ؟",
+    "expect": [
+      "item:fuseHolder:4"
+    ]
+  },
+  {
+    "id": "in-120",
+    "lang": "en",
+    "style": "english",
+    "q": "What does gPV on the string fuse mean and why have it?",
+    "expect": [
+      "item:fuseHolder:1"
+    ]
+  },
+  {
+    "id": "in-121",
+    "lang": "ar",
+    "style": "typo",
+    "q": "قياس الفيوز لازم يطابق الحامل؟",
+    "expect": [
+      "item:fuseHolder:2"
+    ]
+  },
+  {
+    "id": "in-122",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "شنو يعني منحنى C بالقاطع؟",
+    "expect": [
+      "item:acBreaker:1"
+    ]
+  },
+  {
+    "id": "in-123",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "ما الجهاز الذي يفصل الدائرة إذا تسرّب تيار إلى الأرض فيحمي الإنسان من الصعقة؟",
+    "expect": [
+      "item:acBreaker:4",
+      "faq:earth"
+    ]
+  },
+  {
+    "id": "in-124",
+    "lang": "en",
+    "style": "english",
+    "q": "Why does the house breaker cut both live and neutral?",
+    "expect": [
+      "item:acBreaker:2"
+    ]
+  },
+  {
+    "id": "in-125",
+    "lang": "ar",
+    "style": "typo",
+    "q": "القاطع 32 امبير على شنو نختاره",
+    "expect": [
+      "item:acBreaker:0"
+    ]
+  },
+  {
+    "id": "in-126",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "الجهاز اللي ينقل البيت بين الوطنية والمولدة وحده شنو اسمه؟",
+    "expect": [
+      "item:ats",
+      "item:ats:0"
+    ]
+  },
+  {
+    "id": "in-127",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "كم ينتظر مفتاح التحويل قبل أن يعيد الأحمال إلى المصدر الرئيسي؟",
+    "expect": [
+      "item:ats:6"
+    ]
+  },
+  {
+    "id": "in-128",
+    "lang": "en",
+    "style": "english",
+    "q": "At what high voltage does the transfer switch move the house to the other source?",
+    "expect": [
+      "item:ats:4"
+    ]
+  },
+  {
+    "id": "in-129",
+    "lang": "ar",
+    "style": "typo",
+    "q": "اذا نزلت الفولتيه تحت 195 شيصير بالمحول التلقائي",
+    "expect": [
+      "item:ats:5"
+    ]
+  },
+  {
+    "id": "in-130",
+    "lang": "en",
+    "style": "english",
+    "q": "Why does the transfer switch switch neutral too?",
+    "expect": [
+      "item:ats:3"
+    ]
+  },
+  {
+    "id": "in-131",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "الجنجر ابو يدة شنو يعني N و O و R؟",
+    "expect": [
+      "item:changeover:1"
+    ]
+  },
+  {
+    "id": "in-132",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "كيف أختار بين الوضع الآلي والوضع اليدوي في مفتاح التحويل ذي المقبض؟",
+    "expect": [
+      "item:changeover:0"
+    ]
+  },
+  {
+    "id": "in-133",
+    "lang": "en",
+    "style": "english",
+    "q": "What does AC-33 mean on the changeover switch?",
+    "expect": [
+      "item:changeover:5"
+    ]
+  },
+  {
+    "id": "in-134",
+    "lang": "ar",
+    "style": "mixed",
+    "q": "شنو يعني Uimp 4 kV؟",
+    "expect": [
+      "item:changeover:6"
+    ]
+  },
+  {
+    "id": "in-135",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "شلون اتأكد من القطبية قبل ما اربط السلسلة بالانفرتر؟",
+    "expect": [
+      "item:multimeter:0",
+      "item:dcCable:6"
+    ]
+  },
+  {
+    "id": "in-136",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "ماذا تعني فئة السلامة CAT III على جهاز القياس؟",
+    "expect": [
+      "item:multimeter:2"
+    ]
+  },
+  {
+    "id": "in-137",
+    "lang": "en",
+    "style": "english",
+    "q": "How do I check a cable is not broken with the beeper?",
+    "expect": [
+      "item:multimeter:3"
+    ]
+  },
+  {
+    "id": "in-138",
+    "lang": "ar",
+    "style": "typo",
+    "q": "الملتيميتر يقيس فولتيه الوطنيه؟",
+    "expect": [
+      "item:multimeter:1"
+    ]
+  },
+  {
+    "id": "in-139",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "ليش الكلامب يطلع صفر من احط الوايرين سوية؟",
+    "expect": [
+      "item:clampMeter:2"
+    ]
+  },
+  {
+    "id": "in-140",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "هل كل مقياس تيار بالفك يقيس التيار المستمر للبطارية؟",
+    "expect": [
+      "item:clampMeter:0"
+    ]
+  },
+  {
+    "id": "in-141",
+    "lang": "en",
+    "style": "english",
+    "q": "Can I put the clamp tester probes on a 900 V string?",
+    "expect": [
+      "item:clampMeter:3"
+    ]
+  },
+  {
+    "id": "in-142",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "شلون اعرف الاستهلاك الحقيقي للبيت قبل ما اصمم المنظومة؟",
+    "expect": [
+      "item:powerAnalyzer:1"
+    ]
+  },
+  {
+    "id": "in-143",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "ما الذي يكشفه قياس التشوه التوافقي في الموجة؟",
+    "expect": [
+      "item:powerAnalyzer:2"
+    ]
+  },
+  {
+    "id": "in-144",
+    "lang": "en",
+    "style": "english",
+    "q": "Which quantities does the energy logger record at once?",
+    "expect": [
+      "item:powerAnalyzer:0"
+    ]
+  },
+  {
+    "id": "in-145",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "الميكر بيا فولتية نفحص؟ 500 لو 1000؟",
+    "expect": [
+      "item:megger:0"
+    ]
+  },
+  {
+    "id": "in-146",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "ما أقل قراءة مقبولة لعزل الكابل بالميغا أوم؟",
+    "expect": [
+      "item:megger:1"
+    ]
+  },
+  {
+    "id": "in-147",
+    "lang": "en",
+    "style": "english",
+    "q": "What must I do to the cable before an insulation test?",
+    "expect": [
+      "item:megger:2"
+    ]
+  },
+  {
+    "id": "in-148",
+    "lang": "ar",
+    "style": "typo",
+    "q": "ليش ما نلمس الاطراف بعد فحص العزل مباشره",
+    "expect": [
+      "item:megger:4"
+    ]
+  },
+  {
+    "id": "in-149",
+    "lang": "en",
+    "style": "english",
+    "q": "Is it safe to hold the terminals while the insulation test is running?",
+    "expect": [
+      "item:megger:3"
+    ]
+  },
+  {
+    "id": "in-150",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "شغلت السبلت والسخان سوا والانفرتر طفى، ليش؟",
+    "expect": [
+      "faq:overload",
+      "item:hybrid:1"
+    ]
+  },
+  {
+    "id": "in-151",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "هل تتوقف الألواح عن توليد الكهرباء إذا أطفأنا العاكس نهاراً؟",
+    "expect": [
+      "faq:sun-work"
+    ]
+  },
+  {
+    "id": "in-152",
+    "lang": "en",
+    "style": "english",
+    "q": "What is grounding for in a solar system?",
+    "expect": [
+      "faq:earth"
+    ]
+  },
+  {
+    "id": "in-153",
+    "lang": "ar",
+    "style": "typo",
+    "q": "البطاريه صارت حاره كلش شسوي",
+    "expect": [
+      "faq:battery-hot"
+    ]
+  },
+  {
+    "id": "in-154",
+    "lang": "en",
+    "style": "english",
+    "q": "Why do panels give less in summer even though the sun is stronger?",
+    "expect": [
+      "faq:summer-output",
+      "item:pv:5",
+      "item:pv:6"
+    ]
+  },
+  {
+    "id": "in-155",
+    "lang": "ar",
+    "style": "mixed",
+    "q": "اكدر اختار سمك الكيبل من الكارد مال الـ breaker؟",
+    "expect": [
+      "faq:cable-size"
+    ]
+  },
+  {
+    "id": "in-156",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "شاشة القراءات بمحطة البرمجة شنو تعرض؟",
+    "expect": [
+      "live"
+    ]
+  },
+  {
+    "id": "in-157",
+    "lang": "en",
+    "style": "english",
+    "q": "What numbers does the live monitor at the programming desk show?",
+    "expect": [
+      "live"
+    ]
+  },
+  {
+    "id": "in-158",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "ماذا تعني القدرة المقصوصة في شاشة القراءات الحية؟",
+    "expect": [
+      "live",
+      "scn:s2",
+      "scn:s2:why"
+    ]
+  },
+  {
+    "id": "in-159",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "بالليل ماكو وطنية ولا شمس وشغلت حمل 6 كيلو، ليش الانفرتر وكف التفريغ؟",
+    "expect": [
+      "scn:s1",
+      "scn:s1:why"
+    ]
+  },
+  {
+    "id": "in-160",
+    "lang": "ar",
+    "style": "mixed",
+    "q": "شنو سبب كود F01؟",
+    "expect": [
+      "scn:s1:why"
+    ]
+  },
+  {
+    "id": "in-161",
+    "lang": "en",
+    "style": "english",
+    "q": "What does code F02 mean in the battery discharge exercise?",
+    "expect": [
+      "scn:s1:why:overload"
+    ]
+  },
+  {
+    "id": "in-162",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "في تمرين حد التفريغ، لماذا فصلت البطارية نفسها قبل أن يتدخل العاكس؟",
+    "expect": [
+      "scn:s1:why:bms",
+      "item:bms:8"
+    ]
+  },
+  {
+    "id": "in-163",
+    "lang": "ar",
+    "style": "typo",
+    "q": "شنو المطلوب بسيناريو حد تفريغ البطاريه",
+    "expect": [
+      "scn:s1"
+    ]
+  },
+  {
+    "id": "in-164",
+    "lang": "en",
+    "style": "english",
+    "q": "In the night scenario, why should the inverter discharge limit be below the battery protection limit?",
+    "expect": [
+      "scn:s1:why",
+      "item:bms:8",
+      "scn:s1:why:bms"
+    ]
+  },
+  {
+    "id": "in-165",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "الظهر بالصيف المنظومة 10 كيلو بس الانفرتر ياخذ اقل، شنو السالفة؟",
+    "expect": [
+      "scn:s2",
+      "scn:s2:why"
+    ]
+  },
+  {
+    "id": "in-166",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "كيف أصلح ضياع الطاقة في تمرين تحديد قدرة الألواح؟",
+    "expect": [
+      "scn:s2:why"
+    ]
+  },
+  {
+    "id": "in-167",
+    "lang": "en",
+    "style": "english",
+    "q": "Why is solar energy being thrown away in the PV limit exercise?",
+    "expect": [
+      "scn:s2:why",
+      "scn:s2"
+    ]
+  },
+  {
+    "id": "in-168",
+    "lang": "ar",
+    "style": "typo",
+    "q": "سيناريو حد قدره الالواح شنو اسوي بي",
+    "expect": [
+      "scn:s2"
+    ]
+  },
+  {
+    "id": "in-169",
+    "lang": "en",
+    "style": "english",
+    "q": "Is the daily loss shown in the PV cap task exact?",
+    "expect": [
+      "scn:s2:why"
+    ]
+  },
+  {
+    "id": "in-170",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "ليش الوطنية تفصل من اشحن البطارية وانا مشغل البيت؟",
+    "expect": [
+      "scn:s3",
+      "scn:s3:why",
+      "item:hybrid:7"
+    ]
+  },
+  {
+    "id": "in-171",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "رفعت تيار الشحن من الشبكة إلى 90 أمبير لكن الشحن بقي 80، لماذا؟",
+    "expect": [
+      "scn:s3:why:chgLimit"
+    ]
+  },
+  {
+    "id": "in-172",
+    "lang": "en",
+    "style": "english",
+    "q": "Why is setting the grid charge current to 100 A wrong even if nothing tripped?",
+    "expect": [
+      "scn:s3:why:bmsSetting"
+    ]
+  },
+  {
+    "id": "in-173",
+    "lang": "ar",
+    "style": "mixed",
+    "q": "شنو يعني bypass overload بالتمرين الثالث؟",
+    "expect": [
+      "scn:s3",
+      "scn:s3:why"
+    ]
+  },
+  {
+    "id": "in-174",
+    "lang": "ar",
+    "style": "typo",
+    "q": "شلون اصلح مشكله حمل الوطنيه الزايد",
+    "expect": [
+      "scn:s3:why"
+    ]
+  },
+  {
+    "id": "in-175",
+    "lang": "en",
+    "style": "english",
+    "q": "How many amps can the inverter charger take from the grid at most?",
+    "expect": [
+      "scn:s3",
+      "scn:s3:why:chgLimit",
+      "item:offgrid:5"
+    ]
+  },
+  {
+    "id": "in-176",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "الهيرتز مال الوطنية يتذبذب، شوكت الانفرتر يفصلها؟",
+    "expect": [
+      "scn:s4",
+      "scn:s4:limits"
+    ]
+  },
+  {
+    "id": "in-177",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "لماذا لا يفصل العاكس فوراً عندما يخرج التردد قليلاً عن خمسين؟",
+    "expect": [
+      "scn:s4:why"
+    ]
+  },
+  {
+    "id": "in-178",
+    "lang": "en",
+    "style": "english",
+    "q": "How fast does it disconnect if the grid frequency hits 53?",
+    "expect": [
+      "scn:s4:limits"
+    ]
+  },
+  {
+    "id": "in-179",
+    "lang": "ar",
+    "style": "typo",
+    "q": "شنو حدود الترد بالمستوى الاول والثاني",
+    "expect": [
+      "scn:s4:limits"
+    ]
+  },
+  {
+    "id": "in-180",
+    "lang": "en",
+    "style": "english",
+    "q": "What is the task in the grid frequency exercise?",
+    "expect": [
+      "scn:s4"
+    ]
+  },
+  {
+    "id": "in-181",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "الفولتية صعدت 260 والانفرتر فصل الوطنية، ليش؟",
+    "expect": [
+      "scn:s5",
+      "scn:s5:why",
+      "scn:s5:limits"
+    ]
+  },
+  {
+    "id": "in-182",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "ما مستويات الفصل عند انخفاض الجهد أو ارتفاعه في تمرين حماية الجهد؟",
+    "expect": [
+      "scn:s5:limits"
+    ]
+  },
+  {
+    "id": "in-183",
+    "lang": "en",
+    "style": "english",
+    "q": "When the mains voltage goes too high, what does tripping protect?",
+    "expect": [
+      "scn:s5:why"
+    ]
+  },
+  {
+    "id": "in-184",
+    "lang": "ar",
+    "style": "mixed",
+    "q": "بالـ voltage protection شكد الـ delay بالمستوى الثاني؟",
+    "expect": [
+      "scn:s5:limits"
+    ]
+  },
+  {
+    "id": "in-185",
+    "lang": "ar",
+    "style": "typo",
+    "q": "سيناريو حمايه الفولتيه شنو المطلوب مني",
+    "expect": [
+      "scn:s5"
+    ]
+  },
+  {
+    "id": "in-186",
+    "lang": "en",
+    "style": "english",
+    "q": "If the generator voltage sags under 180 V, how quickly does the inverter drop it?",
+    "expect": [
+      "scn:s5:limits"
+    ]
+  },
+  {
+    "id": "off-001",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "منو راح يفوز بالدوري العراقي هالسنة؟",
+    "expect": []
+  },
+  {
+    "id": "off-002",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "شلون اسوي دولمة عراقية؟",
+    "expect": []
+  },
+  {
+    "id": "off-003",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "حلّ لي المعادلة س تربيع ناقص أربعة يساوي صفر.",
+    "expect": []
+  },
+  {
+    "id": "off-004",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "اكتب لي موضوع تعبير عن فصل الربيع.",
+    "expect": []
+  },
+  {
+    "id": "off-005",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "شكد عمرك انت؟ عندك اهل؟",
+    "expect": []
+  },
+  {
+    "id": "off-006",
+    "lang": "ar",
+    "style": "typo",
+    "q": "شنو احسن مسلسل رمضاني هالسنه",
+    "expect": []
+  },
+  {
+    "id": "off-007",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "من هو مؤلف كتاب البخلاء؟",
+    "expect": []
+  },
+  {
+    "id": "off-008",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "ساعدني بواجب الانكليزي، ترجم هالجملة",
+    "expect": []
+  },
+  {
+    "id": "off-009",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "ما عاصمة أستراليا؟",
+    "expect": []
+  },
+  {
+    "id": "off-010",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "احجيلي نكتة تضحك",
+    "expect": []
+  },
+  {
+    "id": "off-011",
+    "lang": "ar",
+    "style": "mixed",
+    "q": "شلون انزل لعبة football على الموبايل؟",
+    "expect": []
+  },
+  {
+    "id": "off-012",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "ما الفرق بين الخلية النباتية والخلية الحيوانية؟",
+    "expect": []
+  },
+  {
+    "id": "off-013",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "شنو الاكلة اللي تحبها؟",
+    "expect": []
+  },
+  {
+    "id": "off-014",
+    "lang": "ar",
+    "style": "typo",
+    "q": "كم هدف سجل المنتخب بالمباراه الاخيره",
+    "expect": []
+  },
+  {
+    "id": "off-015",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "اشرح لي قواعد الإعراب في الجملة الاسمية.",
+    "expect": []
+  },
+  {
+    "id": "off-016",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "وين احسن مكان نطلع بيه بالعيد ببغداد؟",
+    "expect": []
+  },
+  {
+    "id": "off-017",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "كيف أحضّر الكبة الموصلية؟",
+    "expect": []
+  },
+  {
+    "id": "off-018",
+    "lang": "ar",
+    "style": "mixed",
+    "q": "اكتبلي essay عن التلوث للمدرسة",
+    "expect": []
+  },
+  {
+    "id": "off-019",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "تعرف تغني؟",
+    "expect": []
+  },
+  {
+    "id": "off-020",
+    "lang": "ar",
+    "style": "fusha",
+    "q": "ما تاريخ معركة القادسية؟",
+    "expect": []
+  },
+  {
+    "id": "off-021",
+    "lang": "ar",
+    "style": "typo",
+    "q": "شلون احسب مساحه الدايره بالرياضيات",
+    "expect": []
+  },
+  {
+    "id": "off-022",
+    "lang": "ar",
+    "style": "iraqi",
+    "q": "انت ولد لو بنية؟",
+    "expect": []
+  },
+  {
+    "id": "off-023",
+    "lang": "en",
+    "style": "english",
+    "q": "Who won the last World Cup?",
+    "expect": []
+  },
+  {
+    "id": "off-024",
+    "lang": "en",
+    "style": "english",
+    "q": "Give me a recipe for chocolate cake.",
+    "expect": []
+  },
+  {
+    "id": "off-025",
+    "lang": "en",
+    "style": "english",
+    "q": "Solve 3x + 7 = 22 for my maths homework.",
+    "expect": []
+  },
+  {
+    "id": "off-026",
+    "lang": "en",
+    "style": "english",
+    "q": "Write a poem about the sea.",
+    "expect": []
+  },
+  {
+    "id": "off-027",
+    "lang": "en",
+    "style": "english",
+    "q": "What is your favourite movie?",
+    "expect": []
+  },
+  {
+    "id": "off-028",
+    "lang": "en",
+    "style": "english",
+    "q": "Explain photosynthesis for my biology test.",
+    "expect": []
+  },
+  {
+    "id": "off-029",
+    "lang": "en",
+    "style": "english",
+    "q": "How do I improve my football dribbling?",
+    "expect": []
+  },
+  {
+    "id": "off-030",
+    "lang": "en",
+    "style": "english",
+    "q": "Tell me a joke.",
+    "expect": []
+  },
+  {
+    "id": "off-031",
+    "lang": "en",
+    "style": "english",
+    "q": "What is the capital of Canada?",
+    "expect": []
+  },
+  {
+    "id": "off-032",
+    "lang": "en",
+    "style": "english",
+    "q": "Can you help me write a history essay on the Abbasid era?",
+    "expect": []
+  },
+  {
+    "id": "off-033",
+    "lang": "en",
+    "style": "typo",
+    "q": "how do i cook biryani rice propely",
+    "expect": []
+  },
+  {
+    "id": "off-034",
+    "lang": "en",
+    "style": "typo",
+    "q": "whats the best phone to buy this yeer",
+    "expect": []
+  },
+  {
+    "id": "off-035",
+    "lang": "en",
+    "style": "english",
+    "q": "Translate \"good morning\" into French.",
+    "expect": []
+  },
+  {
+    "id": "off-036",
+    "lang": "en",
+    "style": "english",
+    "q": "How are you feeling today?",
+    "expect": []
+  },
+  {
+    "id": "off-037",
+    "lang": "en",
+    "style": "english",
+    "q": "Which team is top of the league table?",
+    "expect": []
+  },
+  {
+    "id": "off-038",
+    "lang": "en",
+    "style": "english",
+    "q": "What is the chemical formula of table salt?",
+    "expect": []
+  },
+  {
+    "id": "off-039",
+    "lang": "en",
+    "style": "typo",
+    "q": "recomend me a good video game plz",
+    "expect": []
+  },
+  {
+    "id": "off-040",
+    "lang": "en",
+    "style": "english",
+    "q": "Do you have any brothers or sisters?",
+    "expect": []
+  },
+  {
+    "id": "off-041",
+    "lang": "en",
+    "style": "english",
+    "q": "How long should I boil an egg?",
+    "expect": []
+  },
+  {
+    "id": "off-042",
+    "lang": "en",
+    "style": "english",
+    "q": "Explain the causes of the First World War.",
+    "expect": []
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "residential_lv_hybrid_8kw",
+  "type": "hybrid-inverter",
+  "name": {
+    "en": "8 kW low-voltage hybrid inverter (single/split-phase, 48 V battery bus)",
+    "ar": "إنفرتر هجين 8 كيلوواط منخفض الجهد (أحادي/مقسّم الطور، ناقل بطارية 48 فولت)"
+  },
+  "ac": {
+    "ratedPowerW": 8000,
+    "surgePowerW": 16000,
+    "nominalVoltageV": 220,
+    "frequencyHz": 50,
+    "inputWindowV": {
+      "ups": { "minV": 170, "maxV": 280 },
+      "appliance": { "minV": 90, "maxV": 280 }
+    },
+    "maxAcInputCurrentA": 40
+  },
+  "pv": {
+    "maxInputPowerW": 10400,
+    "mpptMinV": 120,
+    "mpptMaxV": 450,
+    "maxDcInputV": 500,
+    "mpptCount": 2,
+    "efficiency": 0.97
+  },
+  "battery": {
+    "nominalVoltageV": 48,
+    "minVoltageV": 40,
+    "maxVoltageV": 60,
+    "maxChargeCurrentA": 190,
+    "maxDischargeCurrentA": 190,
+    "chargeEfficiency": 0.95,
+    "dischargeEfficiency": 0.95
+  },
+  "generatorPort": {
+    "maxInputCurrentA": 40,
+    "peakShavingSupported": true
+  },
+  "upsTransferTimeMs": 4,
+  "smartLoadSupported": true,
+  "selfConsumptionW": 60,
+  "defaultSettings": {
+    "maxChargeCurrentA": 100,
+    "acChargeCurrentA": 30,
+    "batteryCommMode": "bms-can",
+    "generatorInputLimitA": null,
+    "generatorExportBlocked": true,
+    "gridExportAllowed": false,
+    "smartLoadShedSocPct": 40,
+    "acInputRange": "ups",
+    "lowBatteryCutoffSocPct": 10
+  },
+  "notes": "Charge currents are DC amps on the battery side. acChargeCurrentA limits charging drawn from the grid or generator. generatorInputLimitA (generator peak shaving) caps the total current drawn from the generator by reducing AC charging first."
+}
