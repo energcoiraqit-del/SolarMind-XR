@@ -21,8 +21,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -31,7 +31,7 @@ jobs:
       # (scripts/fetch-model.mjs, SHA-256 checked against the pins). Kept between runs so it is not downloaded
       # again; a new pin changes the key and fetches afresh. Restored AFTER npm ci (npm ci empties node_modules).
       - name: Cache the tutor model files
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             packages/lab/node_modules/.cache/solarmind-model
@@ -52,8 +52,8 @@ jobs:
           CSP_ENFORCE: ${{ vars.CSP_ENFORCE }}
           # Optional: the tutor gateway (packages/tutor-gateway). Empty = on-device answers only.
           VITE_TUTOR_URL: ${{ vars.VITE_TUTOR_URL }}
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: packages/lab/dist
 
@@ -65,4 +65,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
