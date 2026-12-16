@@ -371,7 +371,15 @@ export async function ask(q: string) {
 export function tutorContext(s: LabState) {
   const item = ITEMS.find((i) => i.id === s.selected);
   const scn = isStationOpen(s) && (s.nearStation || s.stationPanel) ? SCENARIOS.find((x) => x.id === s.scenario) : undefined;
-  return { itemName: item?.name, itemId: item?.id, scenarioTitle: scn?.title, scenarioId: scn?.id };
+  return { itemName: item?.name, itemId: item?.id, scenarioTitle: scn?.title, scenarioId: scn?.id, audience: audienceOf(s) };
+}
+/**
+ * (16/12/2026) Who the tutor's self-harm and harming-people replies refer the learner to: under 18 (explore mode under
+ * 15, or 15–17) → parents, teacher, school counsellor; 18 and over → trainer, university counsellor; no age yet → neutral.
+ */
+export function audienceOf(s: Pick<LabState, 'under15' | 'ageBand'>): 'minor' | 'adult' | undefined {
+  if (s.under15 || s.ageBand === '15-17') return 'minor';
+  return s.ageBand === '18-24' || s.ageBand === '25+' ? 'adult' : undefined;
 }
 /** The context the lab starts with (nothing open, away from the station): used by the semantic evaluation. */
 export const defaultTutorContext = () => tutorContext(initial);

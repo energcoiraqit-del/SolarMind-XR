@@ -7,7 +7,7 @@ import { answer, answerWith, gate, intentFaq, type TutorAnswer, type TutorCtx } 
 import { semanticSims } from './semantic';
 
 export async function answerLocal(q: string, ctx: TutorCtx = {}): Promise<TutorAnswer> {
-  const g = gate(q);
+  const g = gate(q, ctx.audience);
   if (g) return g;
   if (intentFaq(q)) return answer(q, ctx);
   return answerWith(q, ctx, await semanticSims(q));

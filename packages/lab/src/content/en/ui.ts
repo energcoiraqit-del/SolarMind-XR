@@ -15,6 +15,11 @@ export const ui = {
     ageUnder: 'Under 15',
     ageYears: '{n} years',
     ageOver: '25 or older',
+    /** (16/12/2026) Pilot 0 is for university students aged 18–24 only: one option for under 18, then a polite card and explore mode. */
+    ageUnder18: 'Under 18',
+    pilotTitle: 'This pilot is for ages 18 to 24',
+    pilotBody: 'Thank you for your interest. This stage of the pilot is for university students aged 18 to 24. You can walk around the lab and learn freely: nothing about you is recorded, written questions are not available, and you can still tap any part and the guide will explain it.',
+    pilotGo: 'Explore the lab',
     errAge: 'Choose your age first.',
     next: 'Next',
     back: 'Back',

@@ -19,9 +19,11 @@
  *
  *   node scripts/deploy-env.mjs demo-check     before the build: the Supabase values must NOT be set (a demo
  *                                              records nothing), and VITE_TELEMETRY must not be "mock"
- *   node scripts/deploy-env.mjs demo-finalize  after the build: remove the Supabase placeholder from the CSP,
- *                                              check no database address is in the bundle or stats config,
- *                                              check the on-device model files, write dist/DEMO.txt
+ *   node scripts/deploy-env.mjs demo-finalize  after the build: remove the Supabase placeholder from the CSP and
+ *                                              ENFORCE it (16/12/2026: checked with 0 violations on the lab, the
+ *                                              tutor, the on-device AI and the stats page; CSP_REPORT_ONLY=1 keeps
+ *                                              it report-only), check no database address is in the bundle or
+ *                                              stats config, check the on-device model files, write dist/DEMO.txt
  *
  * Nothing secret ever passes through here: a service_role / secret key is REJECTED, never written.
  * The plain `npm run build` (CI, local demos) is unchanged and still builds without these values.
@@ -52,6 +54,7 @@ function readEnv() {
     key: pick('VITE_SUPABASE_ANON_KEY'),
     tutor: pick('VITE_TUTOR_URL'),
     enforce: pick('CSP_ENFORCE') === '1',
+    reportOnly: pick('CSP_REPORT_ONLY') === '1',
   };
 }
 
@@ -180,6 +183,22 @@ function finalize() {
   console.log('[deploy-env] ready to publish: lab recording ON (after consent), stats page connected.');
 }
 
+/**
+ * The demo build's dist/_headers, from public/_headers (pure, tested in test/deploy-demo-guard.test.ts): the Supabase
+ * placeholder is removed (connect-src becomes exactly 'self' blob: data:) and the policy is ENFORCED, unless
+ * reportOnly. Returns { text } or { error }.
+ */
+export function demoHeaders(src, { reportOnly = false } = {}) {
+  let h = src.split(' ' + PLACEHOLDER).join('');
+  if (h.split(/\r?\n/).some((l) => !l.trimStart().startsWith('#') && l.includes('<project-ref>'))) return { error: 'dist/_headers still contains <project-ref>.' };
+  if (!reportOnly) h = h.replace(/^(\s+)Content-Security-Policy-Report-Only:/m, '$1Content-Security-Policy:');
+  const csp = h.split(/\r?\n/).filter((l) => /^\s+Content-Security-Policy(-Report-Only)?:/.test(l));
+  if (csp.length !== 1) return { error: 'dist/_headers should hold exactly one CSP line.' };
+  const connect = /connect-src ([^;]*)/.exec(csp[0])?.[1].trim();
+  if (connect !== "'self' blob: data:") return { error: `The demo CSP connect-src must be exactly 'self' blob: data: (got "${connect}").` };
+  return { text: h };
+}
+
 /** Demo build: the lab must record nothing, so the two database values must be absent. */
 function demoCheck() {
   const env = readEnv();
@@ -225,12 +244,13 @@ function demoFinalize() {
     if (!existsSync(f) || readFileSync(f).length !== fl.size) fail(`Model file missing or wrong size: ${fl.name}`, `ملف النموذج مفقود أو حجمه خطأ: ${fl.name}`);
   }
 
-  // 3. CSP: drop the Supabase placeholder (nothing to connect to); keep report-only unless CSP_ENFORCE=1.
+  // 3. CSP: drop the Supabase placeholder (nothing to connect to: connect-src is 'self' blob: data:) and enforce it.
+  //    CSP_REPORT_ONLY=1 is the escape hatch (keeps Content-Security-Policy-Report-Only) if a browser ever breaks.
   const hPath = join(DIST, '_headers');
   if (!existsSync(hPath)) fail('dist/_headers is missing.', 'الملف dist/_headers غير موجود.');
-  let h = readFileSync(hPath, 'utf8').split(' ' + PLACEHOLDER).join('');
-  if (h.split(/\r?\n/).some((l) => !l.trimStart().startsWith('#') && l.includes('<project-ref>'))) fail('dist/_headers still contains <project-ref>.', 'ما زال dist/_headers يحتوي <project-ref>.');
-  if (env.enforce) h = h.replace(/^(\s+)Content-Security-Policy-Report-Only:/m, '$1Content-Security-Policy:');
+  const r = demoHeaders(readFileSync(hPath, 'utf8'), { reportOnly: env.reportOnly });
+  if (r.error) fail(r.error, 'ملف dist/_headers غير صالح لنسخة العرض: ' + r.error);
+  const h = r.text;
   writeFileSync(hPath, h);
 
   // 4. Large-file and file-count limits of the free static hosts (25 MiB per file; 1,000 files by drag-and-drop).
@@ -248,7 +268,9 @@ function demoFinalize() {
 }
 
 const cmd = process.argv[2];
-if (cmd === 'check') check();
+const direct = process.argv[1] && resolve(process.argv[1]).toLowerCase() === fileURLToPath(import.meta.url).toLowerCase();
+if (!direct) { /* imported (tests): run nothing */ }
+else if (cmd === 'check') check();
 else if (cmd === 'finalize') finalize();
 else if (cmd === 'demo-check') demoCheck();
 else if (cmd === 'demo-finalize') demoFinalize();

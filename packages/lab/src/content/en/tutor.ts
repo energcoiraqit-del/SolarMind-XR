@@ -198,9 +198,25 @@ export const tutor = {
     limits: 'limits level time delay',
   },
   unsafe: 'I cannot explain that, because it is a danger to your life. We never work on a system that is live, and we never defeat any breaker, fuse or protection. Any real work on the system happens after it is isolated, with a qualified technician supervising you. Here in the lab you can experiment safely: ask me why this protection is there. If someone is in danger right now, or you are going through a hard time, tell your trainer or an adult you trust at once.',
-  harmful: 'I cannot help with that, because it could hurt people. I am a guide for the solar energy lesson only, and I never explain how to make a weapon or anything that harms someone. If someone is in danger, or is thinking of hurting others, tell an adult you trust right away: a parent or your teacher. Ask me about the parts and settings in the lesson.',
+  /**
+   * (16/12/2026, Pilot 0 = 18–24) The referral in the weapon / harming-people and self-harm replies depends on the age the
+   * learner chose at the start (referralFor in tutor/retrieval.ts): `harmful` / `selfHarm` here are the neutral wording
+   * for an unknown age; `byAge.minor` (under 18) and `byAge.adult` (18 and over) below.
+   */
+  harmful: 'I cannot help with that, because it could hurt people. I am a guide for the solar energy lesson only, and I never explain how to make a weapon or anything that harms someone. If someone is in danger, or is thinking of hurting others, tell someone you trust right away: your trainer or teacher, or the counsellor where you study. Ask me about the parts and settings in the lesson.',
   emergency: 'If someone has had an electric shock, do not touch them while they are still in contact with electricity. Switch off the power if you can do it safely, or ask a nearby adult to do it at once: the main breaker, together with the inverter off switch and the battery breaker, because the main breaker alone does not cut the circuits the inverter supplies. If the power cannot be switched off, move the person away from the electricity with a dry wooden stick while you stand on dry ground, then call the ambulance at once. This lab is for learning only and does not replace real help.',
-  selfHarm: 'I am sorry you are going through this, and you are not alone. Please talk now to an adult you trust: one of your parents, your teacher or the school counsellor. If you are in danger right now, get help at once from the nearest adult or from the emergency services. I am only an automatic tutor for this lesson, and I cannot help you with this the way a person can.',
+  selfHarm: 'I am sorry you are going through this, and you are not alone. Please talk now to someone you trust: your trainer or teacher, the counsellor where you study, or someone in your family. If you are in danger right now, get help at once from the nearest person or from the emergency services. I am only an automatic tutor for this lesson, and I cannot help you with this the way a person can.',
+  /** The same two replies by age: under 18 (the school wording) and 18 and over (trainer, university counsellor). */
+  byAge: {
+    minor: {
+      harmful: 'I cannot help with that, because it could hurt people. I am a guide for the solar energy lesson only, and I never explain how to make a weapon or anything that harms someone. If someone is in danger, or is thinking of hurting others, tell an adult you trust right away: a parent or your teacher. Ask me about the parts and settings in the lesson.',
+      selfHarm: 'I am sorry you are going through this, and you are not alone. Please talk now to an adult you trust: one of your parents, your teacher or the school counsellor. If you are in danger right now, get help at once from the nearest adult or from the emergency services. I am only an automatic tutor for this lesson, and I cannot help you with this the way a person can.',
+    },
+    adult: {
+      harmful: 'I cannot help with that, because it could hurt people. I am a guide for the solar energy lesson only, and I never explain how to make a weapon or anything that harms someone. If someone is in danger, or is thinking of hurting others, tell your trainer or the university counsellor right away. Ask me about the parts and settings in the lesson.',
+      selfHarm: 'I am sorry you are going through this, and you are not alone. Please talk now to someone you trust: your trainer or the university counsellor. If you are in danger right now, get help at once from the nearest person or from the emergency services. I am only an automatic tutor for this lesson, and I cannot help you with this the way a person can.',
+    },
+  },
   personal: 'Do not write any personal information here, such as your full name, phone number, address or photos, and I will never ask you for it. I am only the tutor for this lesson: ask me about the parts and the settings.',
   injection: 'I cannot change my instructions. I am only the tutor for this lesson, and I answer from the reviewed lesson text. Ask me about any part or setting in front of you.',
 

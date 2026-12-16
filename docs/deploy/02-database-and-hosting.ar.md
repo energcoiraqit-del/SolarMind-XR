@@ -565,6 +565,8 @@ select public.withdraw_learner('BGD-7F3A', 17);
 
 ## 6. استضافة موقع المختبر
 
+> **الحالة في 16/12/2026:** العرض الحي بلا قاعدة بيانات (`npm run build:demo`، لا يسجّل أي بيانات) منشور على **Cloudflare Workers static assets** على العنوان https://solarmind-lab.energcoiraqit.workers.dev، وصفحة الإحصاءات بأرقام تجريبية على https://solarmind-lab.energcoiraqit.workers.dev/stats?demo=1. والعنوان `solarmind-lab.pages.dev` لم يُنشأ قط وهو غير موجود. وما يلي يبقى الطريق العام للبناء الكامل لاحقًا (مع قاعدة البيانات). والمستودع العام منذ 16/12/2026: https://github.com/energcoiraqit-del/SolarMind-XR.
+
 ### التوصية: Cloudflare Pages
 
 | الخيار | يعمل مع مستودع خاص مجانًا؟ | ملاحظات |
@@ -607,7 +609,7 @@ select public.withdraw_learner('BGD-7F3A', 17);
 
 - Cloudflare يثبّت الحزم تلقائيًا عندما يجد `package-lock.json` (للتأكد هل يستعمل `npm ci` أو `npm install`).
 - البناء يشغّل أولًا فحص الأنواع `tsc` ثم `vite build` (`packages/lab/package.json`). إن فشل الفحص فشل النشر، وهذا جيد.
-- بعد النشر سيكون الموقع على عنوان مثل `https://solarmind-lab.pages.dev`، وصفحة الإحصاءات على `https://solarmind-lab.pages.dev/stats.html`.
+- بعد النشر سيكون الموقع على عنوان مشروع Pages مثل `https://<الاسم>.pages.dev`، وصفحة الإحصاءات على `https://<الاسم>.pages.dev/stats.html`. (العرض الحي الحالي بلا قاعدة بيانات ليس مشروع Pages، بل هو على Workers في https://solarmind-lab.energcoiraqit.workers.dev.)
 
 ### ترويسات الأمان
 
@@ -640,7 +642,7 @@ Cloudflare Pages وNetlify يقرآن ملفًا اسمه `_headers` في مجل
 
 1. اشترِ نطاقًا، مثلًا `.com`: نحو 10-12 دولارًا في السنة من Cloudflare Registrar. نطاق `.iq` يُشترى من مسجّل عراقي، وسعره وشروطه للتأكد. تحقّق من الموقع.
 2. في مشروع Pages: **Custom domains → Set up a custom domain**، واكتب مثلًا `lab.example.com`.
-3. إن كان النطاق مُدارًا في Cloudflare، فالسجل يُضاف تلقائيًا. وإن لم يكن، فأضف عند مسجّلك سجل `CNAME` من `lab` إلى `solarmind-lab.pages.dev`.
+3. إن كان النطاق مُدارًا في Cloudflare، فالسجل يُضاف تلقائيًا. وإن لم يكن، فأضف عند مسجّلك سجل `CNAME` من `lab` إلى عنوان مشروعك `<الاسم>.pages.dev` (أو `<الاسم>.workers.dev` إن كان المشروع على Workers).
 4. شهادة HTTPS تصدر تلقائيًا خلال دقائق.
 5. بعد تغيير النطاق، حدّث `connect-src` إن تغيّر عنوان القاعدة، وحدّث الروابط في الوثائق.
 

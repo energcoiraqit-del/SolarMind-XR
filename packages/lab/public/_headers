@@ -1,6 +1,9 @@
 # Security headers for Cloudflare Pages / Netlify (copied to dist/_headers by the build).
-# The Content-Security-Policy is REPORT-ONLY on purpose: open the site, check the browser console for
-# violations, fix them, then switch to enforcement by setting the build variable CSP_ENFORCE=1 (no file edit).
+# The Content-Security-Policy below is REPORT-ONLY in this source file. The DEMO build (`npm run build:demo`)
+# ENFORCES it (16/12/2026: 0 violations on the lab start, a free-text question, the on-device AI with ?ai=1, the
+# service worker and /stats?demo=1; CSP_REPORT_ONLY=1 keeps it report-only). The pilot build (`npm run
+# build:deploy`) enforces it when the build variable CSP_ENFORCE=1 is set (no file edit).
+# `vite preview` sends these headers too (vite.config.ts), so a local preview shows any violation.
 # Do NOT edit <project-ref> by hand: `npm run build:deploy` (scripts/deploy-env.mjs) fills it in dist/_headers
 # from VITE_SUPABASE_URL, and adds the VITE_TUTOR_URL origin when set.
 # Guides: docs/deploy/03-go-live-checklist.ar.md, docs/deploy/02-database-and-hosting.ar.md section 6.

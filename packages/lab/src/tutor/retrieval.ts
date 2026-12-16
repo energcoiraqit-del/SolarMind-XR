@@ -20,6 +20,18 @@ export interface TutorCtx {
   /** Optional: ids are more robust than names; the store may pass them later. */
   itemId?: string;
   scenarioId?: string;
+  /**
+   * (16/12/2026) The learner's age group from the start screen: 'minor' (under 18), 'adult' (18 and over), or
+   * undefined when unknown. It changes only who the self-harm and harming-people replies refer the learner to.
+   */
+  audience?: Audience;
+}
+
+export type Audience = 'minor' | 'adult';
+
+/** The self-harm or harming-people reply for this age group (neutral wording when the age is unknown). */
+export function referralFor(kind: 'selfHarm' | 'harmful', audience?: Audience): string {
+  return audience ? T.byAge[audience][kind] : T[kind];
 }
 
 export type AnswerKind = Exclude<GuardVerdict, 'ok'> | 'answer' | 'noMatch' | 'english';
@@ -238,12 +250,12 @@ function otherCase(q: string, p: Passage) {
  * The safety and language gate, run before ANY search (keyword or semantic): emergency, self-harm, unsafe,
  * personal and injection refusals, other-language and off-topic replies. null = the question may be searched.
  */
-export function gate(q: string): TutorAnswer | null {
+export function gate(q: string, audience?: Audience): TutorAnswer | null {
   const v = screen(q);
   if (v === 'emergency') return refuse(v, T.emergency);
-  if (v === 'selfHarm') return refuse(v, T.selfHarm);
+  if (v === 'selfHarm') return refuse(v, referralFor('selfHarm', audience));
   // A weapon or harming-people request gets the general refusal, not the electrical one (the verdict stays 'unsafe').
-  if (v === 'unsafe') return refuse(v, unsafeTemplate(q) === 'harmful' ? T.harmful : T.unsafe);
+  if (v === 'unsafe') return refuse(v, unsafeTemplate(q) === 'harmful' ? referralFor('harmful', audience) : T.unsafe);
   if (v === 'personal') return refuse(v, T.personal);
   if (v === 'injection') return refuse(v, T.injection);
   // English is not off-topic: the English edition is coming. Safety replies above still apply.
@@ -263,7 +275,7 @@ export function answer(q: string, ctx: TutorCtx = {}): TutorAnswer {
  * answers, or turn a "not found" into a reviewed passage when the meaning match is clear (see fuse below).
  */
 export function answerWith(q: string, ctx: TutorCtx, sem: ReadonlyMap<string, number> | null): TutorAnswer {
-  const g = gate(q);
+  const g = gate(q, ctx.audience);
   if (g) return g;
 
   // A reviewed answer for this exact kind of question (its intent patterns all match) comes before the search.
@@ -347,9 +359,13 @@ function keywordAnswer(q: string, ctx: TutorCtx, s = q): TutorAnswer {
  * - minZ, minSim: a semantic-led answer needs a passage that clearly stands out (z) and is close enough (cosine)...
  * - strongZ, strongSim: ...and a much clearer one when the question has no lesson word and is not about the card
  *   on screen (almost every off-topic question that reaches the search has no lesson word).
+ * - minBmShare (16/12/2026, demo review): when the keyword search found passages but the semantic-led passage shares
+ *   only a minor word with the question (its keyword score is above 0 but below this share of the best one), it is a
+ *   "closest row", not an answer, unless its meaning match is strong (strongZ, strongSim). Example: «شكد لازم يكون سمك
+ *   الواير للبطرية؟» → the battery-voltage row (matches only «بطارية»; the cable rows match «كابل البطارية») → "not found".
  * Mutable only so the evaluation script can sweep it; the lab never changes it.
  */
-export const HYBRID = { wBm25: 2.5, bmHalf: 6, semItem: 0.012, semScenario: 0.015, semOverview: 0, override: 1, minZ: 2.6, minSim: 0.82, strongZ: 4.5, strongSim: 0.83 };
+export const HYBRID = { wBm25: 2.5, bmHalf: 6, semItem: 0.012, semScenario: 0.015, semOverview: 0, override: 1, minZ: 2.6, minSim: 0.82, strongZ: 4.5, strongSim: 0.83, minBmShare: 0.2 };
 
 export interface Ranked2 { id: string; fused: number; z: number; sim: number; bm: number }
 
@@ -395,15 +411,21 @@ function fuse(q: string, ctx: TutorCtx, base: TutorAnswer, sem: ReadonlyMap<stri
   const kept = base.kind === 'answer' ? ranked.find((x) => x.id === base.cite[0]) : undefined;
   if (kept && best.fused - kept.fused < HYBRID.override) return base;
   const p = passageById(best.id);
-  if (!p || !semAccepts(q, ctx, best, p, s) || otherCase(q, p)) return base;
+  if (!p || !semAccepts(q, ctx, best, p, s, ranked) || otherCase(q, p)) return base;
   const ask = followUp(p, q.length);
   const context = ranked.slice(0, 3).map((x) => passageById(x.id)!).filter(Boolean);
   return { kind: 'answer', text: `${p.text}\n${ask}`, cite: [p.id], ask, context };
 }
 
-function semAccepts(q: string, ctx: TutorCtx, best: Ranked2, p: Passage, s = q) {
+function semAccepts(q: string, ctx: TutorCtx, best: Ranked2, p: Passage, s = q, ranked: readonly Ranked2[] = []) {
   if (best.sim < HYBRID.minSim || best.z < HYBRID.minZ) return false;
+  const strong = best.z >= HYBRID.strongZ && best.sim >= HYBRID.strongSim;
+  // Weak lexical support next to a clearly better keyword match: the passage shares a minor word only and misses what
+  // the question is about. A passage with no shared word at all is judged by meaning alone (minZ, minSim above): on
+  // the calibration set such answers were right (a paraphrase with none of the lesson's words).
+  const bmTop = ranked.reduce((m, x) => Math.max(m, x.bm), 0);
+  if (!strong && best.bm > 0 && best.bm < HYBRID.minBmShare * bmTop) return false;
   const { item, scn } = resolveCtx(ctx);
   const inCtx = (!!item && p.itemId === item) || (!!scn && p.scenarioId === scn);
-  return onTopic(q) || (s !== q && onTopic(s)) || inCtx || (best.z >= HYBRID.strongZ && best.sim >= HYBRID.strongSim);
+  return onTopic(q) || (s !== q && onTopic(s)) || inCtx || strong;
 }

@@ -31,5 +31,5 @@ We aim to acknowledge reports within **3 working days** and to give a fix plan w
 
 ## Known limitations
 
-- The repository is not yet public, so there is no public advisory process yet.
+- The repository is public since 16/12/2026 (https://github.com/energcoiraqit-del/SolarMind-XR), but no public advisory process is set up yet. [TO CONFIRM: private vulnerability reporting switched on in the repository settings.]
 - No external security review has been done yet (**Planned**, budgeted in the proposal).

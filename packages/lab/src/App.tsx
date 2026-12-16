@@ -18,6 +18,7 @@ import { Icon } from './ui/Icon';
 import { EraseMyData } from './ui/EraseMyData';
 import { TestMe } from './ui/TestMe';
 import { SettingsButton, useCaptionView } from './ui/SettingsPanel';
+import { EXPLORE_ONLY_AGE, afterAge, ageOptions } from './ui/ageOptions';
 import { endLearnerSession, ask, choose, closeStationPanel, getState, openViewer, enterLab, selectItem, freeTextAllowed, isStationOpen, stopRecording, quizReady, quizScore, pickScenario, resetDefaults, resetInverter, setChatOpen, setMode, setValue, toggleMute, useLab, walkToZone } from './store';
 
 /*
@@ -54,8 +55,9 @@ function LangSwitch({ compact = false }: { compact?: boolean }) {
   );
 }
 
-type GateStep = 'age' | 'code' | 'seat' | 'assent' | 'optin' | 'gender' | 'norec';
-const AGES = [15, 16, 17, 18, 19, 20, 21, 22, 23, 24];
+type GateStep = 'age' | 'code' | 'seat' | 'assent' | 'optin' | 'gender' | 'norec' | 'pilot';
+/** The age list: Pilot 0 (18–24) by default; the school-phase list with VITE_SCHOOL_PHASE=1 (ui/ageOptions.ts). */
+const AGE_OPTIONS = ageOptions();
 /** Seat number on the trainer's card: a whole number 1–60 (pseudonymous: not personal data on its own, but the school's card list can link it to a name). */
 const seatNo = (t: string): number | null => { const v = t.trim() ? Number(t) : NaN; return validLearnerNo(v) ? v : null; };
 
@@ -69,6 +71,9 @@ const seatNo = (t: string): number | null => { const v = t.trim() ? Number(t) : 
  * 15/12/2026 (demo panel r9): a build with no results backend (TELEMETRY_MODE 'off') cannot record anything, so 15+
  * are not asked for a class code, assent or agreement; one honest card says nothing is recorded, then explore mode.
  * Under-15 behaviour is unchanged.
+ * 16/12/2026 (Pilot 0 = university students 18–24): the default build offers «أقل من 18», 18…24 and «25 أو أكثر».
+ * Under 18 → a polite card (this pilot is for 18–24) → explore mode by the under-15 path (nothing recorded, no free
+ * text). The school-phase list and flow above return with VITE_SCHOOL_PHASE=1 (ui/ageOptions.ts).
  */
 function AgeGate({ onAbout }: { onAbout: () => void }) {
   const G = T.gate;
@@ -93,8 +98,9 @@ function AgeGate({ onAbout }: { onAbout: () => void }) {
     e.preventDefault();
     if (!age) return setErr(G.errAge);
     setErr('');
-    if (n < 15) return explore();
-    setStep(TELEMETRY_MODE === 'off' ? 'norec' : 'code');
+    const next = afterAge(n, undefined, TELEMETRY_MODE === 'off');
+    if (next === 'explore') return explore();
+    setStep(next === 'pilotNote' ? 'pilot' : next);
   };
   const afterCode = () => setStep(minor ? 'assent' : 'optin');
   const goCode = async (e: FormEvent) => {
@@ -140,9 +146,11 @@ function AgeGate({ onAbout }: { onAbout: () => void }) {
           <label htmlFor="age">{G.ageLabel}</label>
           <select id="age" value={age} aria-invalid={!!err} aria-describedby={err ? 'gate-err' : undefined} onChange={(e) => { setAge(e.target.value); setErr(''); }}>
             <option value="" disabled>{G.agePick}</option>
-            <option value="14">{G.ageUnder}</option>
-            {AGES.map((a) => <option key={a} value={a}>{fill(G.ageYears, { n: a })}</option>)}
-            <option value="25">{G.ageOver}</option>
+            {AGE_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label === 'under15' ? G.ageUnder : o.label === 'under18' ? G.ageUnder18 : o.label === 'over' ? G.ageOver : fill(G.ageYears, { n: o.value })}
+              </option>
+            ))}
           </select>
           {err && <p className="err" id="gate-err" role="alert">{err}</p>}
           <button className="btn" type="submit">{G.next}</button>
@@ -211,6 +219,16 @@ function AgeGate({ onAbout }: { onAbout: () => void }) {
           <div className="gate-row">
             <button className="btn ghost" type="button" onClick={back}>{G.back}</button>
             <button className="btn" type="button" onClick={explore} autoFocus>{G.noRecGo}</button>
+          </div>
+        </div>
+      )}
+      {step === 'pilot' && (
+        <div className="gate-card">
+          <h1>{G.pilotTitle}</h1>
+          <p>{G.pilotBody}</p>
+          <div className="gate-row">
+            <button className="btn ghost" type="button" onClick={back}>{G.back}</button>
+            <button className="btn" type="button" onClick={() => enterLab(EXPLORE_ONLY_AGE)} autoFocus>{G.pilotGo}</button>
           </div>
         </div>
       )}

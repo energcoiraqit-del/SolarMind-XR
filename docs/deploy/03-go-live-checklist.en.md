@@ -6,6 +6,8 @@ Written 14/12/2026 from the code and from local builds run with fake values only
 
 **Hosting account and demo link:** creating the Cloudflare account yourself and publishing (connect the repo or upload a ready folder): `00b-create-hosting-account.en.md`.
 
+> **Status 16/12/2026:** the live no-database demo (`npm run build:demo`, records no data) runs on **Cloudflare Workers static assets** at https://solarmind-lab.energcoiraqit.workers.dev; statistics page with sample numbers: https://solarmind-lab.energcoiraqit.workers.dev/stats?demo=1. The address `solarmind-lab.pages.dev` was never created and does not exist. This checklist stays the general route for the later full build (with the database); do not run step 7 against the demo, whose stats page shows labelled sample data on purpose. Public repository since 16/12/2026: https://github.com/energcoiraqit-del/SolarMind-XR.
+
 ## Rules
 
 1. The lead creates every account, accepts terms and grants permissions himself.

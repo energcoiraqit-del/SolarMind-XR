@@ -2,7 +2,9 @@
 
 Written 15/12/2026. The Arabic version (`00b-create-hosting-account.ar.md`) is the reference; this is its short twin. **No account has been created, and we will not create one for you.** You create the account, choose the password and keep it.
 
-Why: the UNICEF EOI form asks for a **demo link**. This guide gets you a public URL such as `https://solarmind-lab.pages.dev`.
+Why: the UNICEF EOI form asks for a **demo link**.
+
+> **Status 16/12/2026: the demo link is live.** The no-database demo (`npm run build:demo`) runs on **Cloudflare Workers static assets** at **https://solarmind-lab.energcoiraqit.workers.dev** (statistics page with sample numbers: https://solarmind-lab.energcoiraqit.workers.dev/stats?demo=1). It records no data. The address `solarmind-lab.pages.dev` was never created and does not exist: do not put it in any form or document. The Pages steps below stay as the general route for a later full build (with the database); any Pages project gives its own `https://<name>.pages.dev` address.
 
 Cloudflare facts (limits, upload methods, Pages vs Workers) were **checked on cloudflare.com on 15/12/2026**; sources at the end. Button names may change; "to confirm" means look for the closest name. Long technical steps: `03-go-live-checklist.en.md` (steps 4 to 10) and `02-database-and-hosting.ar.md`.
 
@@ -63,7 +65,7 @@ Never paste them into Cloudflare either. The build refuses a secret key (`packag
 
 1. **Workers & Pages → Create → Pages → Connect to Git** (to confirm).
 2. Install Cloudflare's GitHub app for **the SolarMind-XR repository only**.
-3. Project name `solarmind-lab` (gives `solarmind-lab.pages.dev`); branch `main`.
+3. Project name of your choice (Pages gives `https://<name>.pages.dev`); branch `main`. The live demo is not a Pages project: it is on Workers at the address above.
 4. Build settings: Framework preset `None`; Root directory empty; Build command `npm run build:deploy -w packages/lab`; Build output directory `packages/lab/dist`.
 5. **Settings → Variables and Secrets → Production**, type Text: `VITE_SUPABASE_URL` (Project URL, nothing after `.supabase.co`), `VITE_SUPABASE_ANON_KEY` (`anon` `eyJ...` or `sb_publishable_...`), `NODE_VERSION` = `24` (if refused use `22`; Cloudflare's current default is 22, to confirm).
    **Never send the service_role or secret key, or the database password.**
@@ -86,7 +88,7 @@ We build the site and send you a `dist` folder (or a ZIP of it). You only upload
 2. Project name `solarmind-lab`.
 3. Drag **the `dist` folder itself** (or our ZIP). `index.html` and `_headers` must be at its top level.
 4. Wait until all files are uploaded (about 222 files, about 170 MB).
-5. **Deploy site** (or **Save and Deploy**). Open the `https://solarmind-lab.pages.dev` link, check the lab works, send us the link only.
+5. **Deploy site** (or **Save and Deploy**). Open the `https://<name>.pages.dev` link that Cloudflare shows, check the lab works, send us the link only.
 
 Later updates: project → **Create a new deployment** → **Production** → upload the whole new folder.
 
@@ -99,14 +101,14 @@ Our site is under both (about 222 files, largest 20 MiB); no total-size limit is
 
 ## Step 4 (optional): custom domain
 
-**Not needed**; the free `*.pages.dev` link is enough. A subdomain (e.g. `lab.example.iq`) needs only a CNAME at the current DNS provider. The apex domain needs its nameservers moved to Cloudflare: never without the IT officer (it affects company email and website).
+**Not needed**; the free `*.workers.dev` link of the live demo (https://solarmind-lab.energcoiraqit.workers.dev), or a `*.pages.dev` link, is enough. A subdomain (e.g. `lab.example.iq`) needs only a CNAME at the current DNS provider. The apex domain needs its nameservers moved to Cloudflare: never without the IT officer (it affects company email and website).
 
 ## Pages or Workers? (honestly)
 
 - Cloudflare's Pages Direct Upload page now says new static sites should use **Workers Static Assets**, and new features go to Workers.
 - **Pages is not deprecated**; the Pages-to-Workers migration guide does not call it discontinued.
 - Workers also supports `_headers`, with similar free limits (20,000 files, 25 MiB per file).
-- **Why we stay on Pages now:** dashboard drag-and-drop upload is documented for Pages; for Workers the docs describe Wrangler or the API, which do not suit manual steps. Moving to Workers later is documented and needs no code change.
+- **What we did (16/12/2026):** the live demo went on **Workers static assets** (https://solarmind-lab.energcoiraqit.workers.dev), as Cloudflare advises for new static sites. The Pages route (dashboard drag-and-drop, documented for Pages) stays valid for a later build; moving between the two needs no code change.
 - **Cloudflare Drop** (8/7/2026): uploads a folder without an account, but the link lives 1 hour unless claimed, and `_headers` support is not documented. **Not used** for the form link.
 
 ## What not to do
@@ -125,7 +127,8 @@ Our site is under both (about 222 files, largest 20 MiB); no total-size limit is
 - [ ] Cloudflare account with the company email; email confirmed; password in the password manager.
 - [ ] Two-factor authentication on; backup codes saved.
 - [ ] Route chosen: B now, A after the public-repository decision.
-- [ ] Route B: `dist` uploaded as received; `https://<name>.pages.dev` opens the lab.
+- [x] Live demo (16/12/2026): https://solarmind-lab.energcoiraqit.workers.dev opens the lab; https://solarmind-lab.energcoiraqit.workers.dev/stats?demo=1 shows the labelled sample data.
+- [ ] Route B (a later Pages project): `dist` uploaded as received; `https://<name>.pages.dev` opens the lab.
 - [ ] Route A: GitHub app limited to one repository; build command and output as above; three variables in Production; log ends with `ready to publish`.
 - [ ] No `service_role`, `secret` or database password pasted or sent.
 - [ ] Sent only the link to the team.

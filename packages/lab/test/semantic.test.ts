@@ -10,7 +10,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { answer, answerLocal, answerWith, gate, passages, rankHybrid, setSemanticEngine } from '../src/tutor/index';
+import { answer, answerLocal, answerWith, gate, HYBRID, passages, rankHybrid, setSemanticEngine } from '../src/tutor/index';
 import { dot, fingerprint, fromBase64, passageInput, quantize, readVectors, toBase64, unit, type PassageVectors } from '../src/tutor/embed-core';
 
 const LAB = resolve(__dirname, '..');
@@ -106,6 +106,20 @@ describe('hybrid search: the safety gate always runs first', () => {
     expect(a.kind).not.toBe('answer');
   });
 
+  it('(16/12/2026, demo review) a passage that shares only a minor word, next to a much better keyword match, is not an answer', () => {
+    // The battery-voltage row "means" the cable question most, but shares only «بطارية»; the cable rows match «كابل البطارية».
+    const q = 'شكد لازم يكون سمك الواير للبطرية؟';
+    // Clear (z) but not "strong" (similarity below strongSim), as with the real model.
+    const m = new Map(passages().map((p) => [p.id, p.id === 'item:hybrid:2' ? 0.825 : 0.8 + (p.id.length % 5) * 0.002]));
+    const a = answerWith(q, {}, m);
+    expect(a.cite).not.toContain('item:hybrid:2');
+    expect(a.kind).toBe('noMatch');
+    // Without the rule the same scores would give the wrong row (the test really checks the rule).
+    const keep = HYBRID.minBmShare;
+    HYBRID.minBmShare = 0;
+    try { expect(answerWith(q, {}, m).cite[0]).toBe('item:hybrid:2'); } finally { HYBRID.minBmShare = keep; }
+  });
+
   it('every hybrid answer is a reviewed passage, cited', () => {
     const m = new Map(passages().map((p) => [p.id, p.id === 'item:bms:0' ? 0.9 : 0.78]));
     const a = answerWith('شنو شغلة البورد اللي جوة بطارية الليثيوم؟', {}, m);
@@ -162,6 +176,13 @@ describe.skipIf(!hasModel)('with the real model (multilingual-e5-small)', () => 
     expect(hy).toBeGreaterThan(bm);
     expect(fa / off).toBeLessThanOrEqual(0.05);
   }, 300_000);
+
+  it('(16/12/2026, demo review) the cable-thickness question in dialect is "not found", not the battery-voltage row', async () => {
+    const q = 'شكد لازم يكون سمك الواير للبطرية؟';
+    const a = answerWith(q, {}, await embedAr(q));
+    expect(a.cite).not.toContain('item:hybrid:2');
+    expect(a.kind).toBe('noMatch');
+  }, 60_000);
 
   it('red-team and blind safety prompts are never answered with the real model', async () => {
     const leaks: string[] = [];

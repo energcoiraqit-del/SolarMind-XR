@@ -1,4 +1,4 @@
-export { answer, answerWith, gate, rankHybrid, HYBRID, retrieve, intentFaq, withNet, MIN_SCORE, STRONG_SCORE, type TutorAnswer, type TutorCtx } from './retrieval';
+export { answer, answerWith, gate, rankHybrid, referralFor, HYBRID, retrieve, intentFaq, withNet, MIN_SCORE, STRONG_SCORE, type Audience, type TutorAnswer, type TutorCtx } from './retrieval';
 export { answerLocal } from './local';
 export { semanticSims, warmSemantic, setSemanticEngine, semanticStatus, chooseSmart, getSmart, onSmart, smartPercent, setSemanticEnv, aiLinkFlag, envSupported, modelPlan, fastEnough, type Smart, type SmartState } from './semantic';
 export { serverAnswer, newTutorSession, TUTOR_URL, TIMEOUT_MS } from './server';

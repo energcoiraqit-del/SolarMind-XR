@@ -6,7 +6,11 @@
  * the same made-up class sessions every time, and they are then aggregated with the SAME rules as the
  * public database function get_public_stats_v2 (packages/impact-backend/supabase/migrations/
  * 20261217000000_verified_rates.sql): the same field names, the verified-trainee headline, and every
- * group under 5 people hidden (null). Governorates: Erbil, Baghdad and Anbar only.
+ * group under 5 people hidden (null).
+ *
+ * The made-up sessions follow Pilot 0 (3/1/2027–14/1/2027): Erbil only, university students aged 18–24
+ * only. The under-18 (school) phase is postponed, so the 15–17 band is always 0, like an empty band on the
+ * real page; the 25+ band is 0 as well.
  *
  * stats.js shows these numbers only with a permanent banner «بيانات تجريبية للعرض فقط — ليست نتائج حقيقية»
  * / "Demo data for illustration only — not real results", and never together with database numbers.
@@ -16,7 +20,8 @@
 
   var SEED = 20270101;
   var K = 5;
-  var DEMO_GOVERNORATES = ['ERB', 'BGD', 'ANB'];
+  var DEMO_GOVERNORATES = ['ERB'];
+  var DEMO_AGE_BAND = '18-24';
   var SCENARIOS = 5; // s1..s5
   var ITEMS = 26;
 
@@ -64,19 +69,13 @@
       return s;
     }
 
-    // [governorate, number of classes]. A class is a school class (15-17) or a youth-centre class (18-24).
-    [['ERB', 5], ['BGD', 6], ['ANB', 3]].forEach(function (p) {
-      for (var c = 0; c < p[1]; c++) {
-        var size = 16 + Math.floor(rnd() * 13);
-        var age = rnd() < 0.55 ? '15-17' : '18-24';
-        for (var n = 1; n <= size; n++) out.push(learner(true, p[0], n, age));
-      }
-    });
-    // Exactly 3 adults (25+) in classes: under 5, so the page shows how a small group is hidden.
-    var adults = 0;
-    for (var i = out.length - 1; i >= 0 && adults < 3; i -= 17) { out[i].ageBand = '25+'; adults++; }
-    // Self-registered opt-in sessions without a class code: not verified, no governorate.
-    for (var u = 0; u < 38; u++) out.push(learner(false, null, null, rnd() < 0.55 ? '18-24' : '25+'));
+    // Pilot 0: 5 trainer-led university classes in Erbil, students aged 18-24 only (14 to 22 per class).
+    for (var c = 0; c < 5; c++) {
+      var size = 14 + Math.floor(rnd() * 9);
+      for (var n = 1; n <= size; n++) out.push(learner(true, 'ERB', n, DEMO_AGE_BAND));
+    }
+    // A few students who opened the lab without a class code: not verified, no governorate.
+    for (var u = 0; u < 12; u++) out.push(learner(false, null, null, DEMO_AGE_BAND));
     return out;
   }
 
@@ -186,7 +185,7 @@
   /** The demo payload: same shape as get_public_stats_v2, plus source 'demo' and demo: true. */
   function build() {
     var s = aggregate(makeSessions());
-    // Safety net: never show Nineveh (or any governorate outside the demo list) in demo data.
+    // Safety net: never show any governorate outside the demo list (Erbil only) in demo data.
     s.byGovernorate = s.byGovernorate.filter(function (g) { return DEMO_GOVERNORATES.indexOf(g.code) !== -1; });
     return s;
   }
@@ -203,5 +202,9 @@
     return { demo: forced || !connected, forced: forced, connected: connected };
   }
 
-  root.SolarMindStatsDemo = { build: build, mode: mode, SEED: SEED, GOVERNORATES: DEMO_GOVERNORATES.slice() };
+  root.SolarMindStatsDemo = {
+    build: build, mode: mode, SEED: SEED, GOVERNORATES: DEMO_GOVERNORATES.slice(),
+    // For tests only: the same k = 5 aggregation on any list of made-up sessions.
+    aggregate: aggregate
+  };
 })(typeof window !== 'undefined' ? window : globalThis);

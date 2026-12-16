@@ -20,6 +20,8 @@ const SQL = readFileSync(
 
 type Lib = {
   build: () => Record<string, any>;
+  aggregate: (sessions: unknown[]) => Record<string, any>;
+  GOVERNORATES: string[];
   mode: (search: string, cfg?: unknown) => { demo: boolean; forced: boolean; connected: boolean };
 };
 /** Loads demo.js in a fresh context with no fetch / XMLHttpRequest, as the page would (window = context). */
@@ -61,24 +63,69 @@ describe('stats demo data (demo.js)', () => {
     expect(s.verified.trainees).toBe(s.verifiedTrainees);
     expect(s.verifiedTrainees + s.unverifiedTrainees).toBe(s.trainees);
     expect(s.unverifiedTrainees).toBeGreaterThan(0);
-    expect(s.verifiedTrainees).toBeGreaterThan(100);
+    // Pilot-sized: 5 university classes of 14 to 22 students, plus a few self-registrations.
+    expect(s.verifiedTrainees).toBeGreaterThanOrEqual(70);
+    expect(s.verifiedTrainees).toBeLessThanOrEqual(110);
+    expect(s.unverifiedTrainees).toBeLessThan(20);
   });
 
-  it('hides every group under 5 (k = 5) and shows a hidden group', () => {
+  it('keeps the female share (k = 5 passed)', () => {
+    const s = load().build();
+    for (const b of [s, s.verified]) {
+      expect(b.genderReported).toBeGreaterThanOrEqual(5);
+      expect(b.femalePct).toBeGreaterThan(0);
+      expect(b.femalePct).toBeLessThan(100);
+    }
+  });
+
+  it('hides every group under 5 (k = 5)', () => {
     const s = load().build();
     const bands = [s.byAgeBand, s.verified.byAgeBand].flatMap((b) => Object.values(b) as (number | null)[]);
     for (const n of bands) if (n !== null) expect(n === 0 || n >= 5).toBe(true);
-    expect(s.verified.byAgeBand['25+']).toBeNull(); // 3 adults in classes: hidden
     for (const g of s.byGovernorate) expect(g.trainees).toBeGreaterThanOrEqual(5);
     expect(s.otherGovernorates === null || s.otherGovernorates >= 5).toBe(true);
     for (const q of [s.quiz, s.verified.quiz]) for (const v of Object.values(q)) expect(v).not.toBeNull();
   });
 
-  it('shows Erbil, Baghdad and Anbar only (never Nineveh)', () => {
+  it('still hides a small group with the same k = 5 rules', () => {
+    const { aggregate } = load();
+    const person = (age: string, gov: string | null, gender: string | null) => ({
+      verified: gov !== null, governorate: gov, learnerNo: gov ? 1 : null, ageBand: age, gender,
+      scenarios: [], items: [], pre: null, post: null,
+    });
+    const list = [
+      ...Array.from({ length: 6 }, () => person('18-24', 'ERB', 'female')),
+      ...Array.from({ length: 3 }, () => person('25+', 'XYZ', null)),
+    ];
+    const s = aggregate(list);
+    expect(s.byAgeBand).toEqual({ '15-17': 0, '18-24': 6, '25+': null }); // 3 people: hidden
+    expect(s.byGovernorate).toEqual([{ code: 'ERB', trainees: 6 }]);
+    expect(s.otherGovernorates).toBeNull(); // 3 people elsewhere: hidden
+    expect(s.genderReported).toBe(6);
+    expect(s.femalePct).toBe(100);
+    expect(s.quiz.preCount).toBeNull();
+  });
+
+  it('follows Pilot 0: Erbil only, ages 18-24 only, no 15-17 counts', () => {
     const s = load().build();
-    const codes = s.byGovernorate.map((g: { code: string }) => g.code).sort();
-    expect(codes).toEqual(['ANB', 'BGD', 'ERB']);
+    expect(s.byGovernorate.map((g: { code: string }) => g.code)).toEqual(['ERB']);
+    expect(s.byGovernorate[0].trainees).toBe(s.verifiedTrainees);
+    expect(s.otherGovernorates).toBeNull();
+    for (const b of [s.byAgeBand, s.verified.byAgeBand]) {
+      expect(b['15-17']).toBe(0);
+      expect(b['25+']).toBe(0);
+    }
+    expect(s.byAgeBand['18-24']).toBe(s.trainees);
+    expect(s.verified.byAgeBand['18-24']).toBe(s.verifiedTrainees);
+    expect(load().GOVERNORATES).toEqual(['ERB']);
+    expect(JSON.stringify(s)).not.toMatch(/BGD|ANB|Baghdad|Anbar|بغداد|الأنبار/);
+    expect(DEMO_JS).not.toMatch(/'BGD'|'ANB'|'15-17' :|ageBand: '15-17'/);
+  });
+
+  it('never shows Nineveh or Mosul', () => {
+    const s = load().build();
     expect(JSON.stringify(s)).not.toMatch(/NIN|Nineveh|نينوى|Mosul|الموصل/);
+    expect(DEMO_JS).not.toMatch(/Nineveh|نينوى|Mosul|الموصل|'NIN'/);
   });
 
   it('chooses demo mode for ?demo=1 even with a real config, and when no config exists', () => {
@@ -111,6 +158,19 @@ describe('stats page wiring', () => {
     expect(STATS_JS).toContain("demoBannerTitle: 'Demo data for illustration only — not real results'");
     expect(HTML).toContain('بيانات تجريبية للعرض فقط — ليست نتائج حقيقية');
     expect(HTML).toContain('Demo data for illustration only — not real results');
+  });
+
+  it('says the under-18 phase is postponed in demo mode only, in both languages', () => {
+    expect(STATS_JS.split('priv4Demo:').length - 1).toBe(2);
+    expect(STATS_JS).toContain("priv4Demo: 'مرحلة من هم دون 18 سنة مؤجَّلة");
+    expect(STATS_JS).toContain("priv4Demo: 'The under-18 phase is postponed");
+    for (const line of STATS_JS.split('\n').filter((l) => l.includes('priv4Demo:'))) {
+      expect(line).toContain('3/1/2027–14/1/2027');
+      expect(line).not.toMatch(/January|يناير|كانون/);
+    }
+    expect(STATS_JS).toMatch(/if \(demo\) \{[\s\S]{0,400}t\('priv4Demo'\)/);
+    // The real page keeps the guardian-consent rule as it is.
+    expect(HTML).toContain('<li data-i18n="priv4">لا يُسجَّل من هم دون 18 سنة إلا داخل صف بإشراف مدرّب وبموافقة وليّ الأمر الورقية لدى المدرسة.</li>');
   });
 
   it('gives every bar chart a table alternative', () => {

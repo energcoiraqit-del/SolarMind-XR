@@ -166,6 +166,44 @@ function serviceWorker(version: string): Plugin {
   };
 }
 
+/**
+ * `vite preview` behaves like the static host (16/12/2026): it sends the headers of dist/_headers (Cloudflare Pages /
+ * Netlify format: a path line, then indented "Name: value" lines; "/*" matches every path). Without this, a local
+ * preview never applies the Content-Security-Policy, so a policy that breaks the lab would only show up once published.
+ * Preview only; the dev server and the build are unchanged.
+ */
+export function parseHostHeaders(text: string): { path: string; headers: [string, string][] }[] {
+  const rules: { path: string; headers: [string, string][] }[] = [];
+  for (const line of text.split(/\r?\n/)) {
+    if (!line.trim() || line.trimStart().startsWith('#')) continue;
+    if (!/^\s/.test(line)) rules.push({ path: line.trim(), headers: [] });
+    else {
+      const i = line.indexOf(':');
+      if (i > 0 && rules.length) rules[rules.length - 1]!.headers.push([line.slice(0, i).trim(), line.slice(i + 1).trim()]);
+    }
+  }
+  return rules;
+}
+
+function hostHeadersInPreview(): Plugin {
+  return {
+    name: 'solarmind:host-headers-preview',
+    configurePreviewServer(server) {
+      const file = resolve(server.config.root, server.config.build.outDir, '_headers');
+      server.middlewares.use((req, res, next) => {
+        let rules: ReturnType<typeof parseHostHeaders> = [];
+        try { rules = parseHostHeaders(readFileSync(file, 'utf8')); } catch { /* no _headers: nothing to add */ }
+        const path = (req.url ?? '/').split(/[?#]/)[0]!;
+        for (const r of rules) {
+          const hit = r.path.endsWith('/*') ? path.startsWith(r.path.slice(0, -1)) : path === r.path;
+          if (hit) for (const [k, v] of r.headers) res.setHeader(k, v);
+        }
+        next();
+      });
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   // Same values the lab reads (import.meta.env): loadEnv merges .env files and the process environment
   // (CI, Cloudflare), the process environment winning, exactly as Vite does for the app.
@@ -176,7 +214,7 @@ export default defineConfig(({ mode }) => {
   return {
     base: process.env.BASE_PATH ?? './',
     define: { __APP_VERSION__: JSON.stringify(version) },
-    plugins: [react(), noXrEmulatorInBuild(), statsConfigFromEnv(url && key ? url : '', url && key ? key : ''), serviceWorker(version)],
+    plugins: [react(), noXrEmulatorInBuild(), statsConfigFromEnv(url && key ? url : '', url && key ? key : ''), serviceWorker(version), hostHeadersInPreview()],
     build: {
       // three.js itself is one ~790 kB module (loaded lazily with the 3D scene); the page's own chunk stays far below.
       chunkSizeWarningLimit: 820,

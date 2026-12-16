@@ -74,6 +74,7 @@
       priv2: 'تُخفى كل مجموعة تضمّ أقل من 5 أشخاص، وتظهر عبارة «مخفيّ» بدل الرقم.',
       priv3: 'رقم المتدرّب في الصف (من 1 إلى 60) يُستعمل فقط لربط اختباره القبلي بالبعدي، ولا يظهر في أي مكان.',
       priv4: 'لا يُسجَّل من هم دون 18 سنة إلا داخل صف بإشراف مدرّب وبموافقة وليّ الأمر الورقية لدى المدرسة.',
+      priv4Demo: 'مرحلة من هم دون 18 سنة مؤجَّلة: التجربة الأولى (3/1/2027–14/1/2027) في أربيل لطلبة الجامعات من 18 إلى 24 سنة فقط. وحين تبدأ تلك المرحلة لن يُسجَّل من هم دون 18 سنة إلا داخل صف بإشراف مدرّب وبموافقة وليّ الأمر الورقية لدى المدرسة.',
       priv5: 'لا نحسب أي انبعاثات كربون متجنَّبة للتدريب، لأن التمرين لا يخفّض الانبعاثات.',
       updatedLabel: 'آخر تحديث:',
       source: 'المصدر: الدالة العامة get_public_stats_v2',
@@ -156,6 +157,7 @@
       priv2: 'Any group of fewer than 5 people is hidden, and "Hidden" is shown instead of the number.',
       priv3: 'The trainee number in a class (1 to 60) is used only to link their pre-test to their post-test, and is never shown.',
       priv4: 'People under 18 are recorded only in a trainer-led class, with a signed paper guardian consent kept by the school.',
+      priv4Demo: 'The under-18 phase is postponed: Pilot 0 (3/1/2027–14/1/2027) is in Erbil, for university students aged 18 to 24 only. When that phase starts, people under 18 will be recorded only in a trainer-led class, with a signed paper guardian consent kept by the school.',
       priv5: 'We do not count any avoided carbon emissions for training, because the exercise does not reduce emissions.',
       updatedLabel: 'Last update:',
       source: 'Source: public function get_public_stats_v2',
@@ -232,7 +234,7 @@
   var GOV = L.gov;
   var AGES = [['15-17', L.ages['15-17']], ['18-24', L.ages['18-24']], ['25+', L.ages['25+']]];
 
-  // SYNTHETIC demo numbers from demo.js (same shape as get_public_stats_v2, k = 5, Erbil/Baghdad/Anbar only).
+  // SYNTHETIC demo numbers from demo.js (same shape as get_public_stats_v2, k = 5, Pilot 0: Erbil only, ages 18-24 only).
   // Shown only in demo mode, always with the banner and watermark «بيانات تجريبية للعرض فقط — ليست نتائج حقيقية».
 
   var fmt = function (n, digits) {
@@ -403,6 +405,11 @@
     document.title = demo ? t('demoTitlePrefix') + REAL_TITLE : REAL_TITLE;
     var src = document.getElementById('source');
     if (src) src.textContent = demo ? t('sourceDemo') : REAL_SOURCE;
+    if (demo) {
+      // Demo only: the under-18 (school) phase is postponed, so say so. The real page keeps priv4 as it is.
+      var p4 = document.querySelector('[data-i18n="priv4"]');
+      if (p4) p4.textContent = t('priv4Demo');
+    }
     var v = view(s);
     document.body.classList.toggle('legacy', v.legacy);
     text('traineesLabel', v.legacy ? t('traineesLegacy') : t('traineesVerified'));

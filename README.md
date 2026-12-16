@@ -10,6 +10,8 @@
 
 > Applicant and maintainer: **TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD** (trading as Renewable Energy Power of Iraq / Energco), registered office: Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments. Built to meet the [Digital Public Goods Standard](docs/DPG-STANDARD.md), for an application to the UNICEF Venture Fund. The company name is a trademark and is not covered by the open licences ([NOTICE.md](NOTICE.md)).
 
+**Live demo:** [https://solarmind-lab.energcoiraqit.workers.dev](https://solarmind-lab.energcoiraqit.workers.dev) · statistics page with sample numbers: [https://solarmind-lab.energcoiraqit.workers.dev/stats?demo=1](https://solarmind-lab.energcoiraqit.workers.dev/stats?demo=1). This demo build has no database and records no data. Public repository: [https://github.com/energcoiraqit-del/SolarMind-XR](https://github.com/energcoiraqit-del/SolarMind-XR).
+
 ---
 
 ## In two minutes
@@ -22,7 +24,7 @@
 | **Cost to users** | Free. No account, no advertising, no app store. Nothing is recorded unless the user (or, for 15–17, the class process) allows it. |
 | **Languages** | Arabic (فصحى) and English, from the same content files, kept in step by an automated test. |
 | **Status today** | **Working prototype. Not yet piloted.** Pilot 0 with university students aged 18–24 in Erbil is planned for **3/1–14/1/2027**; the school phase (15–17) is postponed until ethics approval and official permissions are in place. There are **no pilot results yet**, and nothing in this repository claims any. |
-| **Tutor** | **On-device AI semantic search over reviewed text.** A small open multilingual model (`multilingual-e5-small`, MIT) runs in the learner's browser and matches the *meaning* of a free-text question (فصحى, Iraqi dialect or English) to the project's reviewed lesson passages, combined with keyword search. The answer is **always a reviewed passage**: the model ranks passages and never writes text. In the learner build (no tutor server configured — the default and the pilot setting), questions never leave the device. The model files (about 150 MB) are downloaded once from the lab's own host and cached, then work offline; on weak devices or before the download finishes the tutor uses keyword search alone. Tests on 14–15/12/2026 ([report](docs/deploy/semantic-tutor-test-2026-12-15.md)): top-1 accuracy 41% → 67%, top-3 75% → 91% (held-out half: top-1 61%, top-3 88%), Iraqi dialect on a fresh unseen set (16/12/2026): top-1 about 55%, top-3 about 84%, off-topic accepted 2.4%, 0 safety prompts answered in both red-team sets, about 30 ms a question. **No generative (chat) model is used with learners:** the local generative model test of 14/12/2026 was a **no-go** (too slow, and about one answer in four had a factual error). **A generative model is a gated research track, not a learner feature:** in Months 6–9 a stronger open model may be re-tested on a hosted server (budget line A5 if kept); it may be offered only to adults and only if it passes `eval:live` (red-team ≥95%, safety 100%, p90 latency <7 s, human review with no reversed warnings); otherwise it stays off. If not passed by Month 9, the line returns to contingency. |
+| **Tutor** | **On-device AI semantic search over reviewed text.** A small open multilingual model (`multilingual-e5-small`, MIT) runs in the learner's browser and matches the *meaning* of a free-text question (فصحى, Iraqi dialect or English) to the project's reviewed lesson passages, combined with keyword search. The answer is **always a reviewed passage**: the model ranks passages and never writes text. In the learner build (no tutor server configured — the default and the pilot setting), questions never leave the device. The model files (about 150 MB) are downloaded once from the lab's own host and cached, then work offline; on weak devices or before the download finishes the tutor uses keyword search alone. Tests on 14–16/12/2026 ([report](docs/deploy/semantic-tutor-test-2026-12-15.md)): top-1 accuracy 41% → 67%, top-3 75% → 91% (held-out half: top-1 61%, top-3 88%), Iraqi dialect on a fresh unseen set (16/12/2026): top-1 about 55%, top-3 about 84%, off-topic accepted 2.4%, 0 safety prompts answered in both red-team sets, about 30 ms a question. **No generative (chat) model is used with learners:** the local generative model test of 14/12/2026 was a **no-go** (too slow, and about one answer in four had a factual error). **A generative model is a gated research track, not a learner feature:** in Months 6–9 a stronger open model may be re-tested on a hosted server (budget line A5 if kept); it may be offered only to adults and only if it passes `eval:live` (red-team ≥95%, safety 100%, p90 latency <7 s, human review with no reversed warnings); otherwise it stays off. If not passed by Month 9, the line returns to contingency. |
 
 ### Screenshots
 
@@ -45,7 +47,7 @@
 **Requirements:** Node.js 20 or newer, and npm.
 
 ```bash
-git clone [TO FILL: public repository URL] SolarMind-XR
+git clone https://github.com/energcoiraqit-del/SolarMind-XR.git SolarMind-XR
 cd SolarMind-XR
 npm install
 npm run dev
@@ -145,7 +147,7 @@ Open-weight models used with the optional gateway are not part of this repositor
 
 ## Digital Public Good
 
-The project is designed against the [DPG Standard](https://digitalpublicgoods.net/standard/). Indicator-by-indicator evidence: [docs/DPG-STANDARD.md](docs/DPG-STANDARD.md). The repository is not yet public and the project is not yet registered as a DPG.
+The project is designed against the [DPG Standard](https://digitalpublicgoods.net/standard/). Indicator-by-indicator evidence: [docs/DPG-STANDARD.md](docs/DPG-STANDARD.md). The repository is public at https://github.com/energcoiraqit-del/SolarMind-XR (since 16/12/2026); the project is not yet registered as a DPG.
 
 ---
 
@@ -180,3 +182,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUC
 - **دون إنترنت:** يعمل المختبر بلا اتصال بعد الزيارة الأولى.
 - **الخصوصية:** وضع الاستكشاف لا يسجّل شيئاً. لا يُسجَّل من هم بين 15 و17 سنة إلا داخل صف بإشراف مدرّب وبموافقة وليّ الأمر.
 - **الرخص:** الشيفرة برخصة MIT، والمحتوى التعليمي برخصة CC BY 4.0.
+- **المستودع العام والعرض الحي:** المستودع عام منذ 16/12/2026 على https://github.com/energcoiraqit-del/SolarMind-XR. والعرض الحي على https://solarmind-lab.energcoiraqit.workers.dev (وصفحة الإحصاءات بأرقام تجريبية على https://solarmind-lab.energcoiraqit.workers.dev/stats?demo=1)؛ ونسخة العرض هذه بلا قاعدة بيانات ولا تسجّل أي بيانات.

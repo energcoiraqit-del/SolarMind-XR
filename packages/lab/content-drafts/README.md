@@ -10,4 +10,4 @@ A draft entry moves into the lab only after:
    with its intent pattern written in the normalised form, and the tutor tests pass.
 
 Files:
-- `faq-draft-2026-12-16.md` — 40 draft FAQ answers (Arabic + English, question patterns, facts to verify).
+- `faq-draft-2026-12-16.md` — 43 draft FAQ answers (Arabic + English, question patterns, facts to verify).
