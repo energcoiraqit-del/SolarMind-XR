@@ -24,7 +24,7 @@ Do not run any learner until every box is ticked. Keep the evidence in the test 
 
 - [ ] The [college permission letter](../consent/college-permission-letter-en.md) is signed and stamped by the college.
 - [ ] The safeguarding policy and code of conduct are signed; every team member present has signed the code of conduct.
-- [ ] The DPIA (v0.4) covers the 1/2027 pilot with adults and is approved by the director, Dr. Bilal M. Eid (the DPIA approver), with signature and date.
+- [ ] The DPIA (v0.4) covers the 1/2027 pilot with adults and is approved by the director, Dr. Bilal EID (the DPIA approver), with signature and date.
 - [ ] The lab on each laptop was built **without** `VITE_TUTOR_URL` (section 3.6), and check 3 in section 4 confirms that no generative AI model is used.
 - Only for the gated research track (not now; a stronger model re-tested in Months 6–9, adults only, see [07](../proposal/07-workplan-12-months.md) WP 2.7; the team's existing laptops are used only for re-testing, with no learners): `npm test -w packages/tutor-gateway` passes, `npm run eval:live` prints `RESULT: PASS` on each laptop, and an engineer has read 20 model answers and found no wrong fact and no unsafe advice.
 - [ ] The data lead has added the class codes to the statistics database (`public.cohorts`). Codes: **[TO FILL]**. Format: 3 capital letters, a dash, 4 letters or digits (for example `BGD-24A7`). Use a short code-like `name`, for example `Pilot 0 group A 1/2027` (or `Dry run 12/2026` for a team dry run): since migration 5 the database accepts only Latin letters, digits, spaces, dashes and slashes, at most 40 characters, and **never** a college, teacher or student name. Pilot 0 codes are **not** test classes, so their results count as pilot results. Mark only dry-run codes as test classes (`update public.cohorts set is_test = true where code = '<CODE>';`) so that they are left out of the public statistics; **a dry run never uses a Pilot 0 code** (see section 11).
@@ -307,7 +307,7 @@ The test lead:
 
 ## 11. College data is pilot data (decision of 16/12/2026)
 
-- **Pilot results.** Since 16/12/2026 Pilot 0 (3/1–14/1/2027, Erbil) is itself with university students aged 18–24. Data under its class codes are pilot results, reported and labelled "adults 18–24, university students", and never presented as results for children or schools.
+- **Pilot results.** Since 16/12/2026 Pilot 0 is itself with university students aged 18–24; since 21/12/2026 it is one pilot day at a university in Erbil [TO CONFIRM: name and letter], date [TO CONFIRM: date] (no later than 14/1/2027), with several groups the same day. Data under its class codes go to the live pilot database (Supabase, EU Frankfurt, set up and tested 21/12/2026; class code and card number only, no names) and are pilot results (immediate pre/post gain, same day), reported and labelled "adults 18–24, university students", and never presented as results for children or schools.
 - **Dry runs.** A technical dry run by the team uses its own class codes, marked as test classes (`is_test = true`), which the public statistics leave out (since migration 5); a Pilot 0 code is never used in a dry run.
 - **Deleting dry-run rows.** After the dry run the data lead deletes all rows of each dry-run code and closes the code:
 

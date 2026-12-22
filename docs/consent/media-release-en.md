@@ -1,6 +1,6 @@
 # Photo and Video Release Form (optional)
 
-> **The parts for learners aged 15–17 are postponed with the school pilot (15–17) — not used in the 1/2027 pilot.** In the 1/2027 pilot (3/1–14/1/2027, Erbil, university students aged 18–24 only) only the parts for adults (18+) are used. The parts for minors (no faces of minors, guardian signature plus the learner's assent) apply only in the school phase, after the independent ethics committee's written decision and the official permissions [TO CONFIRM: date].
+> **The parts for learners aged 15–17 are postponed with the school pilot (15–17) — not used in the 1/2027 pilot.** In Pilot 0 (one day, Erbil, [TO CONFIRM: date], no later than 14/1/2027; university students aged 18–24 only) only the parts for adults (18+) are used. The parts for minors (no faces of minors, guardian signature plus the learner's assent) apply only in the school phase, after the independent ethics committee's written decision and the official permissions [TO CONFIRM: date].
 
 **SolarMind-XR solar training lab**: **[TO FILL: school, college or centre]**, session date ...... / ...... / ............
 

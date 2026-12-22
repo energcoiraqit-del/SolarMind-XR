@@ -11,6 +11,8 @@
  * 5. Prints the cache name and its file count (and compares it with the list in dist/sw.js). Before going
  *    offline it fetches one file that is kept only on first use (an English drawing) and checks it then
  *    loads with no server.
+ * The GitHub runner's headless Chrome has no WebGL, so there the 3D scene fails to start: the About check then also
+ * proves the HTML parts of the lab survive a device with no WebGL (src/ui/SceneBoundary.tsx, 22/12/2026).
  * Every process it started is stopped by PID (with its children) and the temp profile is deleted.
  *
  * Browser: set CHROME_PATH to choose one; otherwise the usual Edge/Chrome install paths are tried. When no

@@ -1,6 +1,6 @@
 # Guardian Consent Form
 
-> **Postponed with the school pilot (15–17) — not used in the 1/2027 pilot.** The 1/2027 pilot (3/1–14/1/2027, Erbil) is for university students aged 18–24 only and uses the adult information sheet, the adult consent form and the college permission letter. This paper is used only after the independent ethics committee's written decision and the official permissions for the school phase are in place [TO CONFIRM: date].
+> **Postponed with the school pilot (15–17) — not used in the 1/2027 pilot.** Pilot 0 (one day, Erbil, [TO CONFIRM: date], no later than 14/1/2027) is for university students aged 18–24 only and uses the adult information sheet, the adult consent form and the college permission letter. This paper is used only after the independent ethics committee's written decision and the official permissions for the school phase are in place [TO CONFIRM: date].
 
 **SolarMind-XR solar training lab**: training pilot at **[school name]**
 

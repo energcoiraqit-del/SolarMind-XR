@@ -1,6 +1,6 @@
 # Feedback form: counting and scoring for RQ5
 
-**Status:** draft 14/12/2026. Applies to the paper form in [feedback-form-ar.md](feedback-form-ar.md) / [feedback-form-en.md](feedback-form-en.md). Follows the analysis plan of the [pilot protocol](../proposal/10-pilot-protocol.md), section 10, item 6 ("counts per answer on the feedback form; a short summary of the free-text comments, translated") and the results template, section 12 ("useful" agree %, "felt safe" agree %). To be frozen with the protocol, before 3/1/2027.
+**Status:** draft 14/12/2026. Applies to the paper form in [feedback-form-ar.md](feedback-form-ar.md) / [feedback-form-en.md](feedback-form-en.md). Follows the analysis plan of the [pilot protocol](../proposal/10-pilot-protocol.md), section 10, item 6 ("counts per answer on the feedback form; a short summary of the free-text comments, translated") and the results template, section 12 ("useful" agree %, "felt safe" agree %). To be frozen with the protocol, before the pilot day.
 
 ## 1. What is counted
 
@@ -16,7 +16,7 @@ There is **no per-person score** and no total across items. Each item is counted
 
 ## 2. Tallying (done at the host institution, by two people)
 
-1. Open each class envelope after the last session, away from the trainees. Two people count together (for example the trainer and the host staff member in the room), so the count is checked.
+1. Open each class envelope after the group's post-test, away from the trainees. Two people count together (for example the trainer and the host staff member in the room), so the count is checked.
 2. On one **tally sheet per class**, record for items 1–4 the number of ticks on 1, 2, 3, 4, 5, and the number left blank.
 3. **Invalid answers:** two or more ticks on one item, or a tick between boxes, are counted as **blank** for that item only. The rest of the sheet still counts.
 4. Record: sheets collected, sheets fully blank. A fully blank sheet is counted as returned but excluded from all percentages.
@@ -33,7 +33,7 @@ For each item 1–4, with **n = number of valid answers** to that item (blanks e
 - **Median** answer (1–5), for reference.
 - No significance tests; no comparison between groups; descriptive only (single small group, as in the protocol).
 - Results are given for **all pilot classes combined**. A per-class figure is given only if each class has n ≥ 5 on that item.
-- Report the number of blanks per item and the return rate (sheets returned / trainees present in session 4).
+- Report the number of blanks per item and the return rate (sheets returned / trainees present in the group).
 
 **Item 5 (free text):** sort cleaned comments into short themes (for example "liked the 3D", "Soly too fast", "device problems"). Report each theme in plain words; give a number only when the theme has 5 or more comments, otherwise write "a few". Translate a summary into English; do not publish whole comments, and quote at most a few short phrases that cannot identify anyone.
 

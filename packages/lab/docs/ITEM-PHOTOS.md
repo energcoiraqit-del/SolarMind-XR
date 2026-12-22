@@ -18,7 +18,7 @@ Rules (UNICEF / DPG):
 - Backgrounds were cropped.
 - The photos were resized, and their metadata removed.
 
-Licence: **CC BY 4.0** (attribution: "Renewable Energy Power of Iraq / SolarMind-XR"). Full credits: `packages/lab/ASSET-CREDITS.md`.
+Licence: **CC BY 4.0** (attribution: "TAQAT ALIRAQ ALMUTAJADEDA COMPANY / SolarMind-XR"). Full credits: `packages/lab/ASSET-CREDITS.md`.
 
 The photos show the devices' own rating labels. The values on the lab cards follow those labels where they match, but every card value is a teaching example until the cards are approved (see `src/content/ar/items.ts`).
 

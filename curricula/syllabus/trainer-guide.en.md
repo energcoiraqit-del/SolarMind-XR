@@ -14,7 +14,7 @@ This guide sits beside the syllabus files. It does not repeat the learning outco
 | Per-session checklist (print one per session) | [docs/consent/trainer-checklist.md](../../docs/consent/trainer-checklist.md) |
 | Laptop set-up, version check, queue check | [docs/pilot/college-test-runbook.en.md](../../docs/pilot/college-test-runbook.en.md) |
 
-**Pilot 0 is different.** Pilot 0 (3/1–14/1/2027, Erbil, university students aged 18–24 only; the school pilot of ages 15–17 is postponed until the ethics approval and official permissions are complete) follows its own frozen protocol (4 sessions of about 90 minutes, [10-pilot-protocol.md](../../docs/proposal/10-pilot-protocol.md) section 9). This guide is for the syllabus courses: tier 1 is 6 × 45 minutes, tier 2 is 6 × 90 minutes. Tier 3 is outside the grant and outside this guide.
+**Pilot 0 is different.** Pilot 0 (one pilot day, Erbil, [TO CONFIRM: date], no later than 14/1/2027; university students aged 18–24 only; the school pilot of ages 15–17 is postponed until the ethics approval and official permissions are complete) follows its own frozen protocol (several groups the same day, about 1h15 per group, [10-pilot-protocol.md](../../docs/proposal/10-pilot-protocol.md) section 9). This guide is for the syllabus courses: tier 1 is 6 × 45 minutes, tier 2 is 6 × 90 minutes. Tier 3 is outside the grant and outside this guide.
 
 ---
 

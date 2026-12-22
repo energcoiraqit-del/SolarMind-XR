@@ -33,7 +33,7 @@ These files turn the SolarMind Lab (`packages/lab`) into teachable courses for t
 
 ## Licence
 
-Everything in `curricula/`, including this folder, is licensed under **CC BY 4.0** (see [../LICENSE.md](../LICENSE.md)). Credit: *Renewable Energy Power of Iraq / SolarMind-XR*, with a link to the licence and a note of any changes. The safety note in that licence applies: this content is for training in a simulation and does not replace manufacturer instructions, the applicable standards or supervised practical training.
+Everything in `curricula/`, including this folder, is licensed under **CC BY 4.0** (see [../LICENSE.md](../LICENSE.md)). Credit: *TAQAT ALIRAQ ALMUTAJADEDA COMPANY / SolarMind-XR*, with a link to the licence and a note of any changes. The safety note in that licence applies: this content is for training in a simulation and does not replace manufacturer instructions, the applicable standards or supervised practical training.
 
 ## Known gaps (content the lab does not yet cover)
 

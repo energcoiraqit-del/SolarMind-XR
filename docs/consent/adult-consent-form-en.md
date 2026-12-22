@@ -1,6 +1,6 @@
 # Adult Consent Form (18–24)
 
-**SolarMind-XR solar training lab**: 1/2027 pilot (3/1–14/1/2027) at **[TO FILL: university and college name]**, Erbil
+**SolarMind-XR solar training lab**: Pilot 0, one pilot day (**[TO FILL: date, D/M/YYYY]**, no later than 14/1/2027) at **[TO FILL: university and college name]**, Erbil
 
 English version of [adult-consent-form-ar.md](adult-consent-form-ar.md). The Arabic form is the one given to students. Print it on one page. **The university keeps the signed forms**; they are not given to the company. The company receives only a count (for example "18 of 20"), never a name. **Do not write the card number on this form.**
 

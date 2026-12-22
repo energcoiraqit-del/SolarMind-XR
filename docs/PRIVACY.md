@@ -2,12 +2,12 @@
 
 | | |
 |---|---|
-| Organisation | **TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD** (trading as Renewable Energy Power of Iraq) |
+| Organisation | **TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD** |
 | Registered office | Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments. Branches: Erbil, Baghdad, Fallujah |
 | Covers | The SolarMind-XR training lab (`packages/lab`), its training statistics (`packages/impact-backend`) and the paper records of its pilots |
 | Version | 2.0, draft, 16/12/2026 (replaces version 1.x of 14/12/2026) |
-| Approved by (director) | Dr. Bilal M. Eid, signature **..........**, date **[ / / ]** |
-| Data protection lead | the IT lead [name withheld until written consent] **[TO CONFIRM: written acceptance of the role]** |
+| Approved by (director) | Dr. Bilal EID, signature **..........**, date **[ / / ]** |
+| Data protection lead | [name withheld until written consent] **[TO CONFIRM: written acceptance of the role]** |
 | Next review | Every 12 months, before the school phase starts, and whenever recording, hosting or the tutor changes |
 | Arabic text | [PRIVACY.ar.md](PRIVACY.ar.md) (this English text is the reference) |
 
@@ -31,7 +31,7 @@ The earlier `webxr-client` package is legacy; its consent screen and data are de
 
 | Who | Recording allowed |
 |---|---|
-| **1/2027 pilot (3/1–14/1/2027, Erbil): university students aged 18–24 only** | Only after the student has read the information sheet and signed the adult consent form, which the university keeps **(UNICEF: documented consent of every participant)**. The student then enters the class code and card number given by the staff. Forms: [consent/](consent/). |
+| **Pilot 0 (one day, Erbil, [TO CONFIRM: date], no later than 14/1/2027): university students aged 18–24 only** | Only after the student has read the information sheet and signed the adult consent form, which the university keeps **(UNICEF: documented consent of every participant)**. The student then enters the class code and card number given by the staff. Forms: [consent/](consent/). |
 | **Other adults (18+)** outside a class | Only if they opt in on the welcome screen. Saying no changes nothing in the training. |
 | **Ages 15–17 (school phase, postponed)** | Not in the 1/2027 pilot. In the later school phase, only inside a supervised class and only after: **(UNICEF)** the written decision of an independent ethics committee; school or directorate permission; **(UNICEF)** a guardian's signed paper consent kept by the school **and** the learner's own assent; then a class code from the trainer. The database refuses a 15–17 session without a valid, active class code. |
 | **Under 15** | **Never recorded.** Explore mode only: no class code, no consent screen, no gender question. |
@@ -78,7 +78,7 @@ The data is used only to measure learning and reach of the training and to impro
 
 **Measures in place (built):** rate limits on every write and on class-code guesses; neutral class labels (never a school, teacher or student name); deletion by session id alone is closed to visitors; access to raw rows only for named database administrators **[NAMES: TO CONFIRM]**; manual backups encrypted on the database owner's computer, never in the repository, deleted with the records; security headers on the website. Security problems are reported as described in [SECURITY.md](../SECURITY.md).
 
-**Hosting:** PostgreSQL on Supabase, EU region (Frankfurt) before the grant **[TO CONFIRM: region and the provider's data processing agreement]**; during the grant a managed PostgreSQL (budget line E1) **[TO CONFIRM: provider and region]**. The data travels from Iraq to the EU; it is minimal and contains no names. The provider may keep IP addresses in short-lived technical logs; these are never copied into the statistics.
+**Hosting:** PostgreSQL on Supabase, EU region (Frankfurt) before the grant (project set up on 21/12/2026, region eu-central-1) **[TO CONFIRM: the provider's data processing agreement]**; during the grant a managed PostgreSQL (budget line E1) **[TO CONFIRM: provider and region]**. The data travels from Iraq to the EU; it is minimal and contains no names. The provider may keep IP addresses in short-lived technical logs; these are never copied into the statistics.
 
 **On the device (only when recording):** the session id is kept in the tab's session storage; results waiting to be sent (at most 300, pseudonymous) and yes/no pre-/post-test flags are kept in the browser's local storage until sent. Nothing else.
 
@@ -118,5 +118,5 @@ Anyone who suspects a breach or loss of project data tells the data lead at once
 
 ## 11. Contact
 
-- Privacy questions and withdrawal: the data protection lead, **the IT lead [name withheld until written consent] [TO CONFIRM]**, through **[CONTACT CHANNEL: TO FILL]**. Do not post personal data in the public issue tracker.
+- Privacy questions and withdrawal: the data protection lead, **[name withheld until written consent] [TO CONFIRM]**, through **energcoiraq@gmail.com**. Do not post personal data in the public issue tracker.
 - Safeguarding concerns: the channels in [CHILD-SAFEGUARDING.md](CHILD-SAFEGUARDING.md).

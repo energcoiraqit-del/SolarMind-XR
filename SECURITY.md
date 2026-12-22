@@ -1,6 +1,6 @@
 # Security Policy
 
-**Company (legal name):** TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD, trading as Renewable Energy Power of Iraq ("Energco")
+**Company (legal name):** TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD
 **Registered office:** Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments
 **Project:** SolarMind-XR
 
@@ -13,7 +13,7 @@ SolarMind-XR is a prototype. Only the latest commit on `main` is supported. The 
 **Please do not report security problems in public issues.**
 
 - **Primary channel:** GitHub **private vulnerability reporting**. Open the repository on GitHub, go to the **Security** tab and choose **"Report a vulnerability"**. Only the maintainers can see the report. (This channel works once the repository is public and private vulnerability reporting is turned on in its settings.)
-- **Fallback, if you cannot use GitHub:** email **[TO FILL: project security contact email]**.
+- **Fallback, if you cannot use GitHub:** email **energcoiraq@gmail.com**.
 
 Include what you found, how to reproduce it, and the impact. Do not access, change or delete data that is not yours, and do not test against a live database with real trainee data; use a local copy of `packages/impact-backend` (its tests run on PGlite).
 
@@ -31,5 +31,5 @@ We aim to acknowledge reports within **3 working days** and to give a fix plan w
 
 ## Known limitations
 
-- The repository is public since 16/12/2026 (https://github.com/energcoiraqit-del/SolarMind-XR), but no public advisory process is set up yet. [TO CONFIRM: private vulnerability reporting switched on in the repository settings.]
+- The repository is public since 16/12/2026 (https://github.com/energcoiraqit-del/SolarMind-XR), but no public advisory process is set up yet. Private vulnerability reporting was switched on on 22/12/2026.
 - No external security review has been done yet (**Planned**, budgeted in the proposal).

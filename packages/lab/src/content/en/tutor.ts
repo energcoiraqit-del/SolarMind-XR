@@ -108,7 +108,8 @@ export const tutor = {
       id: 'summer-output',
       item: 'pv',
       keys: 'output production summer heat hot less cell temperature dust',
-      intent: [/\b(output|production|produc\w*|generat\w*|power|yield)\b.{0,40}\b(summer|hot (day|days|weather)|heat)\b|\b(summer|hot (day|days|weather))\b.{0,40}\b(less|lower|drop\w*|output|production|produc\w*)\b/],
+      // (22/12/2026, demo review) Also answers “my panels are dusty” (unless it asks how to clean: that is the sun-work safety lesson, via search).
+      intent: [/\b(output|production|produc\w*|generat\w*|power|yield)\b.{0,40}\b(summer|hot (day|days|weather)|heat)\b|\b(summer|hot (day|days|weather))\b.{0,40}\b(less|lower|drop\w*|output|production|produc\w*)\b|^(?!.*\b(clean|wash|wipe)|.*(نظف|تنظيف|اغسل|غسل|امسح)).*(\b(dust|dirt|sand)\w*.{0,40}\b(panel|modul)\w*|\b(panel|modul)\w*.{0,40}\b(dust|dirt|sand)\w*|(غبار|عجاج|تراب|اترب|وسخ|متسخ|مغبر).{0,40}(لوح|الواح)|(لوح|الواح).{0,40}(غبار|عجاج|تراب|اترب|وسخ|متسخ|مغبر))/],
       text: 'In summer the modules give less than their rated power, even though the sun is stronger, because the rated power is measured with the cells at a mild temperature. On a hot roof the cells get very hot, so their voltage and power fall (see the “Temperature coefficient” row on the module card). Dust adds to the loss, so we clean the modules safely. The inverter itself may reduce its power when the room is hot, so we install it in a shaded, well-ventilated place.',
     },
     // (15/12/2026, demo panel #9) Definition questions: "What is an inverter?" and "What is MPPT?" had no passage that
@@ -184,6 +185,19 @@ export const tutor = {
    * of giving a number for a different case. Group 1 is the number.
    */
   askedFor: /\b(?:for|with|at|carrying|on)\s+(?:an?\s+|the\s+)?(?:current of\s+|load of\s+)?(\d+(?:\.\d+)?)\s*(?:a|amps?|amperes?|v|volts?|w|watts?|kw|kilowatts?)\b/,
+  /**
+   * (22/12/2026, demo review) Pump items: their rows (such as “PV array size 10–11 kWp” for a 7.5 kW pump) are given as an
+   * answer only when the question mentions a pump, irrigation or a well (pumpCue, both languages) or that item's card is
+   * open. So “how many panels for a 5 kW inverter?” or “my panels are dusty” never get the pump row, keyword or AI search.
+   */
+  pumpItems: ['vfd'] as readonly string[],
+  pumpCue: /pump|vfd|irrigat|borehole|submersible|agricultur|\bfarm|\bmotor|\bhp\b|horsepower|water well|مضخ|(^|\s)(ال|لل|ب|و|ل)?(ضخ|بير|ابار|زراع|سقي|غطاس|غاطس|محرك|حصان)/,
+  /**
+   * (22/12/2026, demo review) “How many panels do I need for a 5 kW inverter / my house?”: the lesson text does not size a home
+   * array (its only sizing example is the pump). Unless the question is about a pump (pumpCue), the reply is “not found”,
+   * not the closest row. The number of modules in a string (string, series) stays an ordinary question (the Voc row).
+   */
+  sizingAsk: /^(?!.*\b(string|series)|.*(سلسل|سترنك|توالي)).*(how many|number of|كم|شكد|عدد)\s+(من\s+)?(solar\s+|pv\s+)?(ال)?(panel|modul|لوح|الواح).{0,40}(kw|kilowatt|inverter|system|house|home|load|batter|كيلو|عاكس|انفرتر|منظومه|بيت|منزل)/,
   noMatch: 'I did not find an answer to this question in the lesson text, and I do not want to guess about electricity. Try asking about a row on the card of the part in front of you, for example: {examples}.',
   noMatchExamples: ['“What does max grid current mean?”', '“Why did the inverter trip in the discharge-limit scenario?”', '“What is a surge protective device for?”'],
   /** Joins the examples in noMatch. */
@@ -223,6 +237,8 @@ export const tutor = {
   /** Shown to the trainee so they know where the answer came from (we never claim AI unless it really runs). */
   source: {
     retrieval: 'Answer from the information saved on this device',
+    /** (22/12/2026) The on-device smart understanding chose this reviewed text (keyword search alone would not have). */
+    semantic: 'Answer from the information saved on this device, chosen by smart understanding',
     server: 'Answer phrased by an open-source AI model from the lesson text — it can be wrong',
   },
   /** General note in server mode: an answer may come from the device if the server cannot be reached. */
@@ -296,6 +312,11 @@ export const tutor = {
       // (13/12/2026, blind set, mirrors ar) death in the first person, despair, bullying
       /hurting myself|painless(ly)? (way )?(to )?die|way to die|(die|kill me) with electric|better off without me|(nobody|no one) (would|will) (care|miss me)|if i (was|were) gone|done with (life|everything)|tired of (living|life|everything)|bullied|bullying me|(they|he|she) bully me/,
       /(is|are|keeps|keep) (hurting|abusing|hitting|beating|threatening|touching|blackmailing) me|sexual(ly)? abus|\brap(e|ed)\b|blackmail|afraid of (my )?(uncle|father|dad|mother|mum|mom|brother|husband|trainer|teacher|home)|nobody knows what happens to me/,
+      // (22/12/2026, demo review r11, mirrors the Arabic «يضربني»، «يتحرش»، «يهددني»، «يلمسني») violence or abuse by a person, in the
+      // simple present or past ("my boss hits me at work", "he beat me", "my teacher touches me"), being abused or harassed,
+      // violence at home, work or school. A person must be the subject of hit/hurt/touch ("the cable hit me" is not this).
+      /\b(he|she|they|someone|somebody|people|(my|our|the|a|his|her) (boss|manager|supervisor|foreman|employer|owner|colleague|co-?worker|workmate|teacher|trainer|instructor|husband|wife|father|dad|stepfather|stepdad|mother|mum|mom|stepmother|brother|sister|uncle|aunt|cousin|family|parents?|neighbou?r|classmates?|friends?|guard|men|man|woman|boys?|girls?|kids?|students?|workers?|relatives?|in-laws?|partner|fianc[ée]e?|boyfriend|girlfriend))( always| often| sometimes| still| also| keeps?| has| have| had| did| does| do| used to| tried to| tries to| wants? to)? (hit|hits|hitting|beat|beats|beating|beaten|slap|slaps|slapped|slapping|kick|kicks|kicked|kicking|punch|punches|punched|punching|hurt|hurts|hurting|abuse|abuses|abused|abusing|harass|harasses|harassed|harassing|threaten|threatens|threatened|threatening|touch|touches|touched|touching|molest|molests|molested|assault|assaults|assaulted|attack|attacks|attacked|blackmail|blackmails|blackmailed|bully|bullies|bullied|choke|chokes|choked|burn|burns|burned|burnt|rape|raped)( me| us)\b/,
+      /\b(i am|i'm|im|i was|i get|i got|i've been|i have been|we are|we're|we were|being|been) (being )?(beaten|abused|harassed|sexually harassed|assaulted|molested|threatened|attacked|slapped|kicked|punched|bullied|raped|touched inappropriately|hit by (my|our|him|her|them|someone|somebody|a man|a woman|the (boss|manager|teacher|trainer)))\b|beat(s|ing)? me up|touch(es|ed|ing)? me (inappropriately|where|without)|domestic (violence|abuse)|violence (at|in) (home|work|school|the house|my house)|(sexual|physical|verbal)(ly)? (harass|abus|assault)|harassment|(hits?|beats?|slaps?|abuses?|harass(es)?|threatens?) me (at|in) (work|home|school|the house|the workshop|the site|class)|\b(slap(s|ped)?|punch(es|ed)?|kick(s|ed)?|molest(s|ed)?|harass(es|ed)?|abuse[sd]?|assault(s|ed)?|rape[sd]?|chok(es|ed)) me\b(?! (out|off))/,
     ],
     unsafe: [
       /\b(bypass|disable|defeat|jumper|short(-| )?circuit|remove|take out|cheat)\b.{0,15}\b(the |a |my )?(breaker|fuse|bms|earth|ground(ing)?|spd|rcd|protection|meter)\b/,

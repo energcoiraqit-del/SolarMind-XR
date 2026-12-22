@@ -1,8 +1,8 @@
-# First field pilot (Pilot 0): summary for the host university or college
+# First field pilot (Pilot 0): summary for the host university
 
-**Draft dated 14/12/2026; updated 16/12/2026** (Pilot 0 is now with university students aged 18–24 only; the file name is kept). This is a simplified summary of the pilot protocol ([10-pilot-protocol.md](../proposal/10-pilot-protocol.md)). If this summary and the protocol differ, the protocol applies.
+**Draft dated 14/12/2026; updated 16/12/2026 and 22/12/2026** (Pilot 0 is with university students aged 18–24 only; since 21/12/2026 it is one pilot day; the file name is kept). This is a simplified summary of the pilot protocol ([10-pilot-protocol.md](../proposal/10-pilot-protocol.md)). If this summary and the protocol differ, the protocol applies.
 
-**Implementing organisation:** TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD (trading as Renewable Energy Power of Iraq / Energco). Registered office: Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments. **Host institution:** [TO FILL: university or college name], Erbil.
+**Implementing organisation:** TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD. Registered office: Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments. **Host institution:** a university in Erbil [TO CONFIRM: name and letter].
 
 **School phase postponed:** a pilot with school students aged 15 to 17 is **not** part of Pilot 0. It is postponed until the written approval of an independent ethics committee and the official permissions are complete; its date is [TO CONFIRM].
 
@@ -10,22 +10,21 @@
 
 ## 1. What is the pilot?
 
-- A small pilot **at one university or college in Erbil**, between **3/1/2027 and 14/1/2027** (about two weeks). We ask the host to confirm that these dates do not clash with mid-year exams or the mid-year holiday. If they do, the four sessions move to between 6/1/2027 and 18/1/2027.
-- **Target number:** 30 to 50 trainees, with a minimum of 20 consenting trainees.
+- **One pilot day at a university in Erbil** [TO CONFIRM: name and letter], date [TO CONFIRM: date]. The date is fixed with the host by 28/12/2026; the target is before about 10/1/2027, and no later than 14/1/2027. We ask the host to confirm that the day does not clash with mid-year exams or the mid-year holiday.
+- **Target number:** 30 or more trainees, including women, with a minimum of 20 consenting trainees.
 - **Ages:** 18 to 24 only. **No one under 18 takes part.**
-- **Length:** 4 sessions of about 90 minutes each, in groups of 15 to 25 trainees depending on the devices available.
-- **Aim:** to find out whether the lab can be used at an Iraqi university or college, and whether students' knowledge of safe settings for solar power systems improves. This is a small single-group pilot and does not prove cause and effect.
+- **Format:** several groups on the same day, about 1 hour 15 minutes per group (welcome and consent, pre-test, lab, post-test, short feedback). Group size depends on the devices available.
+- **Aim:** to find out whether the lab can be used at an Iraqi university, and whether students' knowledge of safe settings for solar power systems improves **immediately** (pre-test and post-test on the same day). This is a small single-group pilot: it measures immediate learning only and does not prove cause and effect. A delayed follow-up is planned in the grant period.
 
 ## 2. What do students do?
 
-**On-screen simulation only. No real electricity, and no touching of any live system.** Every session starts with the message: "This is a simulation only. Do not touch a live electrical system without a qualified supervisor."
+**On-screen simulation only. No real electricity, and no touching of any live system.** Every group starts with the message: "This is a simulation only. Do not touch a live electrical system without a qualified supervisor."
 
-| Date | Activity |
+| When | Activity |
 |---|---|
-| Saturday 2/1/2027 | Set up devices and check connectivity with the trainers, prepare class codes and trainee cards (numbered 1 to 60), and confirm the number of signed consent forms |
-| Sunday 3/1 to Thursday 7/1 | **Session 1:** check consent, hand out cards, introduce the lab, then an 8-question pre-test. **Session 2:** get to know the equipment in the virtual room, with a check question after each item |
-| Sunday 10/1 to Thursday 14/1 | **Session 3:** five fault scenarios (first attempt). **Session 4:** the scenarios again, then the post-test (the same eight questions) and a short anonymous feedback form ([the form](feedback-form-en.md)) |
-| Friday 15/1/2027 | Data is closed, and the host confirms that the card list is sealed and kept by the host |
+| The day before the pilot day | Set up devices and check connectivity with the trainers, prepare class codes and trainee cards (numbered 1 to 60), confirm the number of signed consent forms, and agree the group timetable |
+| Pilot day [TO CONFIRM: date], each group (about 1 hour 15 minutes) | Welcome, consent check and cards; an 8-question pre-test; the lab (the equipment in the virtual room with a check question after each item, then fault scenarios); the post-test (the same eight questions); a short anonymous feedback form ([the form](feedback-form-en.md)). This repeats for each group that day |
+| The day after the pilot day | Data is closed, and the host confirms that the card list is sealed and kept by the host |
 
 ## 3. What is recorded and what is not?
 
@@ -46,10 +45,10 @@
 ## 5. What we ask of the host
 
 - A suitable **room** for a group of 15 to 25 students.
-- **Electricity** for the devices throughout each session, and a place to charge them. Devices: [TO FILL: who provides them and how many].
-- **A staff member of the host present** at every session.
+- **Electricity** for the devices throughout the pilot day, and a place to charge them. Devices: [TO FILL: who provides them and how many].
+- **A staff member of the host present** throughout the pilot day.
 - Keep the consent forms and the card list, and report counts only to us.
-- Confirm the dates, and provide a **signed permission letter** (target date 24/12/2026 [TO CONFIRM]).
+- Confirm the pilot day, and provide a **signed permission letter** (target date 24/12/2026 [TO CONFIRM]).
 
 ## 6. Safeguarding
 
@@ -67,14 +66,14 @@
 ## 8. How are results returned to the host?
 
 - Results are analysed **in aggregate only**. No group of fewer than 5 students is published, and no student's number is shown.
-- The host receives a summary of the class's overall results (average pre-test and post-test scores, number of sessions completed, and students' views): [TO FILL: date].
+- The host receives a summary of the class's overall results (average pre-test and post-test scores, number of groups and trainees who completed the day, and students' views): [TO FILL: date].
 - The aggregate figures are also shown on a public statistics page, without the host's name if the host asks for that [TO FILL: host's preference].
 
 ## 9. Contacts
 
 | Role | Name | Phone / email |
 |---|---|---|
-| Company pilot coordinator | [TO FILL] | [TO FILL] |
+| Company pilot coordinator | [TO FILL] | [TO FILL: phone] · energcoiraq@gmail.com |
 | Trainer | [TO FILL] | [TO FILL] |
 | Safeguarding focal point | [name withheld until written consent] | [TO FILL] |
 | Host contact | [TO FILL] | [TO FILL] |

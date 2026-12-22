@@ -7,15 +7,15 @@
 
 ## Instructions for the trainer (not printed on the trainee sheet)
 
-1. **When:** at the end of session 4, **after** the post-test, before leaving. About 5 minutes.
-2. **Who:** every trainee who took part in the lab sessions. Anyone who does not want to fill it in does not have to, with no consequence.
+1. **When:** at the end of each group on the pilot day, **after** the post-test, before leaving. About 5 minutes.
+2. **Who:** every trainee who took part in the lab on the pilot day. Anyone who does not want to fill it in does not have to, with no consequence.
 3. **Read aloud:**
    > "This is a short sheet to learn what you think of the lab. **Do not write your name or your card number.** There are no right or wrong answers, and it has nothing to do with your marks. You may leave any question blank. Tick the face that matches your view, then fold the sheet and put it in the box."
 4. **Read each question aloud** for anyone who needs it, without suggesting what they "should" choose.
 5. **Do not stand behind trainees** while they write, and do not read the sheets in the classroom.
-6. **Collection:** a closed box or envelope. After the session, write **on the envelope only**: the class (cohort) code, the date (e.g. 14/1/2027) and the number of sheets. None of this goes on a trainee's sheet.
+6. **Collection:** a closed box or envelope. After the group, write **on the envelope only**: the class (cohort) code, the date (D/M/YYYY) and the number of sheets. None of this goes on a trainee's sheet.
 7. **Never on the sheet:** name, card number, class code, age or sex. The form is not linked to the pre/post test.
-8. **Storage:** the host university or college (Pilot 0; the school in the later school phase) keeps the sheets with the pilot papers. Sheets are not photographed and no images of handwriting are sent to the company. Only the **tally sheet** (totals) reaches the company, as described in the scoring file.
+8. **Storage:** the host university (Pilot 0; the school in the later school phase) keeps the sheets with the pilot papers. Sheets are not photographed and no images of handwriting are sent to the company. Only the **tally sheet** (totals) reaches the company, as described in the scoring file.
 
 ---
 

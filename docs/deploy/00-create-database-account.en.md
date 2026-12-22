@@ -26,7 +26,7 @@ We only need two things from you, both public:
 2. Use the company email, not a personal one. Sign up with email and password, or with GitHub.
    - With email: pick a new strong password and store it in a password manager (e.g. Bitwarden or KeePassXC).
 3. Open the confirmation email and click the link.
-4. Create an **Organization** when asked (e.g. `Renewable Energy Power of Iraq`), plan **Free**.
+4. Create an **Organization** when asked (e.g. `TAQAT ALIRAQ ALMUTAJADEDA COMPANY`), plan **Free**.
 
 [Screenshot: Supabase sign-up page with "Continue with GitHub", then email and password fields and a "Sign up" button.]
 

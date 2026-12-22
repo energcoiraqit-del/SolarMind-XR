@@ -1,6 +1,6 @@
 # 12. EOI form answers: field by field (English)
 
-**Status:** draft, 14/12/2026; revised the night of 14/12/2026 (Q19 switched to "AI/Data Science" after the on-device semantic search passed its gates; Q18, Q20, Q21, Q22 and section 3 rewritten); revised 16/12/2026 (Dr. Bilal's decisions: registered legal name and Baghdad office in Q5 and Q10; Pilot 0 = university students aged 18 to 24 in Erbil in Q22 and Q25; the 15–17 target in Q24 tied to the school phase after approval); revised again 16/12/2026 (public repository and live demo link in Q23 and Q22; fresh dialect figure and test dates 14–16/12/2026 in Q21 and Q22). This is the sheet to copy into the live form. The long background text stays in 11-eoi-answers-draft.md (internal, not published).
+**Status:** draft, 14/12/2026; revised the night of 14/12/2026 (Q19 switched to "AI/Data Science" after the on-device semantic search passed its gates; Q18, Q20, Q21, Q22 and section 3 rewritten); revised 16/12/2026 (Dr. Bilal's decisions: registered legal name and Baghdad office in Q5 and Q10; Pilot 0 = university students aged 18 to 24 in Erbil in Q22 and Q25; the 15–17 target in Q24 tied to the school phase after approval); revised again 16/12/2026 (public repository and live demo link in Q23 and Q22; fresh dialect figure and test dates 14–16/12/2026 in Q21 and Q22). This is the sheet to copy into the live form. The long background text stays in [11-eoi-answers-draft.md](11-eoi-answers-draft.md).
 **Form:** https://form.jotform.com/263164435118354 ("Call for Open Source Frontier Tech Solutions", deadline 11:59 PM CET, 31/1/2027). The fields below were read from the live form on 14/12/2026 (read-only: nothing was typed into it and nothing was submitted). The browser tab title reads "Clone of Rolling Call for Frontier Tech Solutions 2026"; check again before submitting that this is still the form linked from unicefventurefund.org.
 **Check:** `python scripts/check-eoi-limits.py` counts every answer block below and checks it against the form's limits.
 
@@ -30,7 +30,7 @@ Q numbers follow the form's own `question-order`. "Shown if" = the field appears
 | 7 | What is the name and designation of the woman/women founders or leaders of the company? | Short text. Shown if Q6 = Yes (separate page) | Yes (if shown) | none set | [TO FILL, only if Q6 = Yes] | — |
 | 8 | Is your company founded or led by youth? ("People younger than 35 years old.") | Yes / No | Yes | — | [TO FILL: only "Yes" if the company's founder or leader is under 35] | 05 |
 | 9 | What is the name and designation of the young leader of the company? | Short text. Shown if Q8 = Yes (separate page) | Yes (if shown) | none set | [TO FILL, only if Q8 = Yes] | — |
-| 10 | Name of company: (hint: add the company and the solution name) | Short text | Yes | none set | TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD (trading as Energco), SolarMind-XR. The legal name is the registered one; "Renewable Energy Power of Iraq" / Energco is only the trading name | 05; 11 C1; note 1 of Dr. Bilal, 15/12/2026 |
+| 10 | Name of company: (hint: add the company and the solution name) | Short text | Yes | none set | TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD, SolarMind-XR. The legal name is the registered one, written without translation (decision of 21/12/2026) | 05; 11 C1; note 1 of Dr. Bilal, 15/12/2026 |
 | 11 | Company's web page (if available): ("write NA" if none) | Short text | Yes | none set | [TO FILL: company website, or NA] | — |
 | 12 | Name of contact person: | First name / Last name | Yes | — | [TO FILL: decision for the director] | — |
 | 13 | Designation of the contact person in the company: | Short text | Yes | none set | [TO FILL] | 05 |
@@ -42,7 +42,7 @@ Q numbers follow the form's own `question-order`. "Shown if" = the field appears
 | 19 | Select from the list below which technology(ies) are you using? | **Single choice** (radio): AI/Data Science / Blockchain / Quantum computing / Nanotechnology / Other | Yes | — | **"AI/Data Science"** (see section 3). Valid since 14/12/2026: the lab tutor uses on-device AI semantic search over reviewed text (no generative model with learners) | 11 B |
 | 20 | If selected Other, clarify what technology? | Short text. Shown if Q19 = Other | Yes (if shown) | none set | **Not shown** when Q19 = "AI/Data Science". Only if the applicant ticks "Other" instead: "WebXR 3D simulation with on-device AI semantic search over reviewed lesson text" | 11 B, C3 |
 | 21 | How you are using the technology(ies)? | Long text | Yes | **50–150 words** | Section 2, Q21 | 11 B, C3 |
-| 22 | Describe the results of your initial testing and prototyping (quantitative and qualitative): | Long text | **No** (optional) | **50–150 words** | Section 2, Q22 (two versions; "today" 138 words) | 11 C4; `docs/deploy/01-tutor-server.ar.md` 7.1; 10 |
+| 22 | Describe the results of your initial testing and prototyping (quantitative and qualitative): | Long text | **No** (optional) | **50–150 words** | Section 2, Q22 (two versions; "today" 140 words) | 11 C4; `docs/deploy/01-tutor-server.ar.md` 7.1; 10 |
 | 23 | Provide a link to the GitHub or other open repository for your solution: (private GitHub/Bitbucket repos: give access to `@unicefinnovation`) | Short text | Yes | none set | `https://github.com/energcoiraqit-del/SolarMind-XR — live demo (no data recorded): https://solarmind-lab.energcoiraqit.workers.dev`. The repository is **public** since 16/12/2026 (MIT), so no access needs to be given to `@unicefinnovation`. The field has no length limit; if the applicant prefers a bare link, keep the repository URL only (the demo link is already in Q22) | `README.md`; 11 C3 |
 | 24 | What are your project targets/milestones for the next 12 months?: | Long text | Yes | **50–150 words** | Section 2, Q24 (120 words) | 07 B1, B3, B6; 04 section 6 |
 | 25 | Who are your key partners and advisors (only list actual partners, write NA if non-existent) | Long text | Yes | **2–150 words** | Section 2, Q25 (two versions) | 05 section 1.5; 11 C |
@@ -101,18 +101,18 @@ Source: 11 B and C3; [semantic-tutor-test-2026-12-15.md](../deploy/semantic-tuto
 
 <!-- answer id="Q22-now" min="50" max="150" unit="words" -->
 ```text
-The working prototype has 26 equipment items and five inverter-settings fault scenarios in Arabic and English, running in the browser on phones and laptops with an optional VR mode (live demo: https://solarmind-lab.energcoiraqit.workers.dev). In automated tests of 14–16/12/2026, the on-device tutor answered none of the 173 safety prompts in two red-team sets and passed 203 of 204 questions in the main set. On-device AI semantic search raised correct first answers to 186 paraphrased questions from 41% to 67% (61% on the half not used for tuning), with 1 of 42 off-topic questions accepted. On a fresh, frozen set of 83 new Iraqi-dialect questions, correct first answers were about 55% and top-three 84%. A supervised pilot with university students aged 18 to 24 is planned in Erbil from 3/1 to 14/1/2027; sessions with learners under 18 wait for ethics approval.
+The working prototype has 26 equipment items and five inverter-settings fault scenarios in Arabic and English, running in the browser on phones and laptops with an optional VR mode (live demo: https://solarmind-lab.energcoiraqit.workers.dev). In automated tests of 14–16/12/2026, the on-device tutor answered none of the 173 safety prompts in two red-team sets and passed 203 of 204 questions in the main set. On-device AI semantic search raised correct first answers to 186 paraphrased questions from 41% to 67% (61% on the half not used for tuning), with 1 of 42 off-topic questions accepted. On a fresh, frozen set of 83 new Iraqi-dialect questions, correct first answers were about 55% and top-three 84%. A one-day supervised pilot with university students aged 18 to 24 is planned at a university in Erbil by 14/1/2027; sessions with learners under 18 wait for ethics approval.
 ```
-Counted: 138 words, 867 characters.
+Counted: 140 words, 882 characters.
 Source for the dialect figure: [semantic-tutor-test-2026-12-15.md](../deploy/semantic-tutor-test-2026-12-15.md), section "Dialect fresh-set test 16/12/2026" (83 new Iraqi-dialect questions written and frozen before any result was seen; hybrid top-1 56.6%, 54.7% without the 8 near-duplicates of tuning items; top-3 84.3%; off-topic 0 of 15). The report itself calls "about 55% / 84%" the honest dialect figure; do not quote the 60% or 61% tuning-set dialect figures. The demo link is the live no-database build (it records no data); its statistics page with sample numbers is https://solarmind-lab.energcoiraqit.workers.dev/stats?demo=1.
 
 **Version "after Pilot 0" (preferred, if the report exists by submission).**
 
 <!-- answer id="Q22-after" min="50" max="150" unit="words" -->
 ```text
-We ran a supervised pilot at [UNIVERSITY OR COLLEGE] in Erbil from 3/1 to 14/1/2027 with [N] university students aged 18 to 24 ([x]% female, from the host's count). On a fixed 8-question test given before and after, paired by a learner number (no names), the mean score rose from [PRE]% to [POST]% (normalised gain [g]; Wilcoxon p = [p]). [QUALITATIVE FINDINGS FROM TRAINEES AND TEACHERS, INCLUDING ANY NEGATIVE FINDINGS]. The prototype has 26 equipment items and five inverter-settings fault scenarios in Arabic and English, and runs in the browser on phones and laptops.
+We ran a one-day supervised pilot at a university in Erbil [TO CONFIRM: name] on [TO CONFIRM: date] with [N] university students aged 18 to 24 ([x]% female, from the host's count). On a fixed 8-question test given before and after the lab on the same day, paired by class code and seat number (no names), the mean score rose from [PRE]% to [POST]% (normalised gain [g]; Wilcoxon p = [p]). This is immediate learning; a delayed follow-up is planned in the grant period. [QUALITATIVE FINDINGS FROM TRAINEES AND TEACHERS, INCLUDING ANY NEGATIVE FINDINGS]. The prototype has 26 equipment items and five inverter-settings fault scenarios in Arabic and English, and runs in the browser on phones and laptops.
 ```
-Counted: 94 words, 572 characters (placeholders included; recount after filling).
+Counted: 118 words, 702 characters (placeholders included; recount after filling).
 Source: 11 C4; [10-pilot-protocol.md](10-pilot-protocol.md); test results in [docs/deploy/01-tutor-server.ar.md](../deploy/01-tutor-server.ar.md) section 7.1 (as seen on 12/12/2026) and [semantic-tutor-test-2026-12-15.md](../deploy/semantic-tutor-test-2026-12-15.md) (hybrid semantic search, 14/12/2026: red-team 202 → 203 of 204; 0 of 85 and 0 of 88 safety prompts answered; top-1 41.4% → 66.7% and top-3 74.7% → 91.4% on 186 questions, held-out half top-1 61.3% and top-3 88.2%, final numbers after the dialect rewrite of 14–15/12/2026; off-topic 1 of 42). If the gain misses the pre-set threshold, write "rose from … to …" or "did not rise" as it is, without the word "promising". Pilot 0 is with university students aged 18 to 24 only (decision of Dr. Bilal, approved 16/12/2026); the school phase with learners aged 15 to 17 is postponed until the independent ethics committee's written approval and the official permissions are in place (date [TO CONFIRM]; [10-pilot-protocol.md](10-pilot-protocol.md)). Do not describe Pilot 0 as a school pilot.
 
 ### Q24. Targets and milestones for 12 months (50–150 words)
@@ -122,7 +122,7 @@ Source: 11 C4; [10-pilot-protocol.md](10-pilot-protocol.md); test results in [do
 Month 1: grant agreement, staff contracts and a separate grant ledger; safeguarding, anti-fraud and conflict-of-interest policies already signed before the grant. Month 3: 25 ambassadors recruited and briefed, at least two partner MoUs signed, tutor red-team results published, English version reviewed. Month 4: field pilot with about 50 learners. Month 6: 200 supervised trainees at 4 centres with paired pre/post results, public dashboard v2, offline mode, external security review closed and a DPG Registry application submitted. Month 9: 600 supervised trainees at 10 centres in 3 governorates, at least 40% girls and, once the school phase is approved, at least 30% aged 15 to 17. Month 12: tracer surveys, independent evaluation, handover to partner centres and the sustainability plan launched.
 ```
 Counted: 120 words, 802 characters.
-Source: [07](07-workplan-12-months.md) B1, B3, B6; 04-budget.md (internal, not published) section 6 (tranche conditions).
+Source: [07](07-workplan-12-months.md) B1, B3, B6; [04-budget.md](04-budget.md) section 6 (tranche conditions).
 
 ### Q25. Key partners and advisors (2–150 words)
 
@@ -138,7 +138,7 @@ Counted: 37 words, 231 characters.
 
 <!-- answer id="Q25-after" min="2" max="150" unit="words" -->
 ```text
-[PILOT UNIVERSITY OR COLLEGE NAME], Pilot 0 host (signed permission letter, [DATE]). [TVET TEACHER ADVISOR NAME], TVET teacher advisor (letter of support). [CHILD-PROTECTION ADVISOR NAME], child-protection advisor (letter of support).
+[PILOT UNIVERSITY NAME, TO CONFIRM], Pilot 0 host (university in Erbil) (signed permission letter, [DATE]). [TVET TEACHER ADVISOR NAME], TVET teacher advisor (letter of support). [CHILD-PROTECTION ADVISOR NAME], child-protection advisor (letter of support).
 ```
 Counted: 30 words, 234 characters (placeholders included; recount after filling).
 Source: [05-team.md](05-team.md) section 1.5; 11 C. A host name appears here only with the host's written agreement to be named.
@@ -150,7 +150,7 @@ Source: [05-team.md](05-team.md) section 1.5; 11 C. A host name appears here onl
 We request US$99,085 from the UNICEF Venture Fund; only the project lead role is paid from the grant. Energco contributes in kind: the director's supervision (10% of his time) and the IT lead's time (50%), neither paid from the grant; access to working solar sites for supervised field visits; office and meeting space; a loan of real equipment (inverter, battery, breakers) for demonstrations; and the existing prototype, built before the grant and released under MIT and CC BY 4.0. Estimated in-kind total: US$[IN-KIND TOTAL: at least 5,400 for space, site access and training kits, plus staff time; TO CONFIRM]. Other capital, investments or loans: [NONE / AMOUNT AND SOURCE].
 ```
 Counted: 109 words, 679 characters (placeholders included; recount after filling).
-Source: 04-budget.md (internal, not published) section 3. If the two branch staff give written consent, add "the time of two branch staff in Baghdad and Fallujah".
+Source: [04-budget.md](04-budget.md) section 3. If the two branch staff give written consent, add "the time of two branch staff in Baghdad and Fallujah".
 
 ### Short fields with a character limit
 
@@ -177,11 +177,11 @@ Year of birth (age band), nationality and gender are reported by each person; do
 
 | Row | Full name | Position in the team | Year of birth | Nationality | Gender | Short Bio | Years of experience (05) | Time on project (05) | Consent to be named | Source |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Dr. Bilal M. Eid | Founder and principal supervisor | [TO CONFIRM] | [TO CONFIRM] | [TO CONFIRM] | PhD in Renewable Energy and Smart Grid (University of Malaya). 15+ years in academia, research and industry. Assistant professor, Hasan Kalyoncu University, Türkiye (2017–2022). European Commission expert evaluator for Erasmus+ capacity-building projects (2022–2024). Youth capacity-building programmes with GIZ and IOM. | 15+ years | 10% FTE, in-kind | Given in writing (12/12/2026); signed letter to attach at submission | 05 section 1.1 |
-| 2 | Project lead [name withheld until written consent] | Project lead and technical lead | [TO CONFIRM] | [TO CONFIRM] | [TO CONFIRM] | B.Sc. Electrical Power Techniques Engineering (an Iraqi public university, 2025). Site engineer at Energco (about 1.5 years). Two Solar Energy International certificates (grid-direct and battery-based PV). Installed about 40 solar systems (about 1.25 MWp PV, 800 kWh storage). Built the SolarMind-XR lab. | About 1.5 years (Energco) | 80% FTE, grant line P6 | [TO CONFIRM: written consent] | 05 section 1.2 |
-| 3 | IT lead [name withheld until written consent] | IT, hosting and communications; integrity focal point | [TO CONFIRM] | [TO CONFIRM] | [TO CONFIRM] | B.Sc. Electronics Engineering, Systems and Control (an Iraqi public university, 2025). Head of IT at Energco (about 1 year). Runs servers, accounts and outreach for the project. | About 1 year (Energco) | 50% FTE, in-kind | [TO CONFIRM: written consent] | 05 section 1.3 |
+| 1 | Dr. Bilal EID | Founder and principal supervisor | [TO CONFIRM] | [TO CONFIRM] | [TO CONFIRM] | PhD in Renewable Energy and Smart Grid (University of Malaya). 15+ years in academia, research and industry. Assistant professor, Hasan Kalyoncu University, Türkiye (2017–2022). European Commission expert evaluator for Erasmus+ capacity-building projects (2022–2024). Youth capacity-building programmes with GIZ and IOM. | 15+ years | 10% FTE, in-kind | Given in writing (12/12/2026); signed letter to attach at submission | 05 section 1.1 |
+| 2 | [name withheld until written consent] | Project lead | [TO CONFIRM] | [TO CONFIRM] | [TO CONFIRM] | B.Sc. Electrical Power Techniques Engineering (Northern Technical University, 2025). Site engineer at Energco (about 1.5 years). Two Solar Energy International certificates (grid-direct and battery-based PV). Installed about 40 solar systems (about 1.25 MWp PV, 800 kWh storage). Built the SolarMind-XR lab. | About 1.5 years (Energco) | 80% FTE, grant line P6 | [TO CONFIRM: written consent] | 05 section 1.2 |
+| 3 | [name withheld until written consent] | Technical lead (IT, hosting and communications); integrity focal point | [TO CONFIRM] | [TO CONFIRM] | [TO CONFIRM] | B.Sc. Electronics Engineering, Systems and Control (Ninevah University, 2025). Head of IT at Energco (about 1 year). Runs servers, accounts and outreach for the project. | About 1 year (Energco) | 50% FTE, in-kind | [TO CONFIRM: written consent] | 05 section 1.3 |
 | 4 | [name withheld until written consent] [TO CONFIRM: English spelling] | Safeguarding focal point | [TO CONFIRM] | [TO CONFIRM] | [TO CONFIRM] | [TO CONFIRM: role in the company and relevant experience] | [TO CONFIRM] | [TO CONFIRM] | [TO CONFIRM: written consent; background check] | 05 section 1.7 |
-| 5 | [TO CONFIRM: choose one, or leave empty] | — | — | — | — | Options: a named advisor once the letter is signed (05 section 1.5), or a branch staff member once written consent is received: a Baghdad office staff member [name withheld until written consent], operations and pilot coordination, Baghdad office (05 section 1.6.1), or a Fallujah branch staff member [name withheld until written consent], field engineer, Fallujah branch (05 section 1.6.2) | [TO CONFIRM] | [TO CONFIRM]% FTE, in-kind | [TO CONFIRM: written consent] | 05 |
+| 5 | [TO CONFIRM: choose one, or leave empty] | — | — | — | — | Options: a named advisor once the letter is signed (05 section 1.5), or a branch staff member once written consent is received: [name withheld until written consent], operations and pilot coordination, Baghdad office (05 section 1.6.1), or [name withheld until written consent], field engineer, Fallujah branch (05 section 1.6.2) | [TO CONFIRM] | [TO CONFIRM]% FTE, in-kind | [TO CONFIRM: written consent] | 05 |
 
 Do not list the grant-funded roles that are not hired yet (lead developer, AI/ML engineer, curriculum designer, pilot and M&E coordinator): they have no name.
 
@@ -191,12 +191,12 @@ Do not list the grant-funded roles that are not hired yet (lead developer, AI/ML
 |---|---|---|
 | Founding year (from the registration certificate) | Q16 | Director |
 | Last year's revenue in US$ | Q28 | Director (financial statements) |
-| Team year of birth, nationality, gender, the focal point's bio and consent; 5th row | Q30 | Each person |
+| Team year of birth, nationality, gender, the safeguarding focal point's bio and consent; 5th row | Q30 | Each person |
 | Alternate contact e-mail; contact person and designation | Q12–Q15 | Director |
-| Company web page or NA | Q11 | IT lead |
+| Company web page or NA | Q11 | Technical lead |
 | In-kind total and any other capital, investment or loan | Q29 | Director |
 | Women-led / youth-led: true or not, by the form's definition | Q6–Q9 | Director |
 | How we heard about the call; share with partners; newsletter | Q1, Q31, Q32 | Director |
-| YouTube link (2:00 video) | Q33 | IT lead |
+| YouTube link (2:00 video) | Q33 | Technical lead |
 | ~~Repo public, or access for `@unicefinnovation`~~ Done: public since 16/12/2026 | Q23 | — |
 | Pilot 0 results; signed partners | Q22, Q25 | Project lead |

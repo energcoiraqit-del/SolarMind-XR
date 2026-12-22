@@ -7,7 +7,7 @@ The following educational content is licensed under the **Creative Commons Attri
 3. the lab's explainer pages in **`packages/lab/public/explainers/**`**: their text, figures and interactions (the embedded Anatomy kit runtime stays under its own MIT licence and the embedded Cairo font under the SIL OFL 1.1);
 4. the team's photos and textures in `packages/lab/public/items/` and `packages/lab/public/textures/` (see [packages/lab/ASSET-CREDITS.md](../packages/lab/ASSET-CREDITS.md)).
 
-Copyright (c) 2026 TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD, trading as Renewable Energy Power of Iraq (Energco)
+Copyright (c) 2026 TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD
 
 You are free to:
 
@@ -16,7 +16,7 @@ You are free to:
 
 Under the following term:
 
-- **Attribution:** you must give appropriate credit to *Renewable Energy Power of Iraq (Energco) / SolarMind-XR*, provide a link to the license, and indicate if changes were made.
+- **Attribution:** you must give appropriate credit to *TAQAT ALIRAQ ALMUTAJADEDA COMPANY (Energco) / SolarMind-XR*, provide a link to the license, and indicate if changes were made.
 
 Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
 

@@ -14,7 +14,7 @@
 | Assessment | Fixed 8-question form, pre and post ([10-pilot-protocol.md](../../docs/proposal/10-pilot-protocol.md) section 8); per-item checks; first-try success on scenarios |
 | Mastery | Post-test ≥ 80% = **at least 7 of 8** |
 
-**Relation to Pilot 0.** Pilot 0 (3/1–14/1/2027, Erbil) is with university students aged 18–24 only and follows its own frozen protocol (4 sessions × about 90 minutes). The school pilot (15–17) is postponed until the ethics approval and the official permissions are complete [TO CONFIRM: date]. This syllabus is for the grant cohorts from Month 4 onward. The order of activities is the same: pre-test first, items, scenarios, post-test last. [TO CONFIRM with the partner schools before the school phase.]
+**Relation to Pilot 0.** Pilot 0 (one pilot day, Erbil, [TO CONFIRM: date], no later than 14/1/2027) is with university students aged 18–24 only and follows its own frozen protocol (several groups the same day, about 1h15 per group). The school pilot (15–17) is postponed until the ethics approval and the official permissions are complete [TO CONFIRM: date]. This syllabus is for the grant cohorts from Month 4 onward. The order of activities is the same: pre-test first, items, scenarios, post-test last. [TO CONFIRM with the partner schools before the school phase.]
 
 ## 2. Course aim
 

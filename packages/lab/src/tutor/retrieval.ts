@@ -46,6 +46,11 @@ export interface TutorAnswer {
   ask?: string;
   /** Best passages (for the optional server gateway). */
   context: Passage[];
+  /**
+   * (22/12/2026, demo review r11) True when the on-device semantic model chose this reviewed passage and keyword search
+   * alone would have given another answer or none. The UI labels it (C.tutor.source.semantic); the text is still reviewed.
+   */
+  semantic?: true;
 }
 
 /** A passage must reach this BM25 score (after the context boost) to be used. Calibrated on the red-team set. */
@@ -106,6 +111,25 @@ function resolveCtx(ctx: TutorCtx) {
   return { item: ctx.itemId ?? itemIdByName(ctx.itemName), scn: ctx.scenarioId ?? scenarioIdByTitle(ctx.scenarioTitle) };
 }
 
+/**
+ * (22/12/2026, demo review r11) The question is about a pump: it mentions a pump, irrigation, a well... (pumpCue, both
+ * languages, on the raw and the normalised text), or a pump item's card is the one on screen.
+ */
+export function pumpContext(q: string, item?: string) {
+  if (item && T.pumpItems.includes(item)) return true;
+  const n = prepare(q);
+  const raw = q.toLowerCase();
+  return [T.pumpCue, OTHER.tutor.pumpCue].some((re) => re.test(n) || re.test(raw));
+}
+/** "How many panels for <a power, an inverter, a house>?" (sizingAsk, both languages, raw and normalised). */
+export function sizingAsk(q: string) {
+  const n = prepare(q);
+  const raw = q.toLowerCase();
+  return [T.sizingAsk, OTHER.tutor.sizingAsk].some((re) => re.test(n) || re.test(raw));
+}
+/** A passage of a pump item (its card rows, overview and FAQ answers). */
+const isPump = (p: Passage | undefined) => !!p?.itemId && T.pumpItems.includes(p.itemId);
+
 /** A definition question ("ما هو X؟", "what is X?"), read on the normalised question. */
 const isDefinition = (q: string) => T.define.test(prepare(q));
 
@@ -133,7 +157,10 @@ export function retrieve(q: string, ctx: TutorCtx = {}, k = 3) {
   const ix = getIndex();
   // Numbers in the question do not steer the search: "is it 60 V?" must find the right row, not the row that says 60.
   const words = tokens.filter((t) => !/^[\d.]+$/.test(t));
-  const hits = ix.search(words.length ? words : tokens, boost).slice(0, k);
+  // A pump item's rows answer only questions about a pump (pumpContext): "how many panels for a 5 kW inverter?" must
+  // never get the 7.5 kW pump's "10–11 kWp" row, nor "my panels are dusty" the pump inverter's "In Iraq" row.
+  const pumpOk = pumpContext(q, item);
+  const hits = ix.search(words.length ? words : tokens, boost).filter((h) => pumpOk || !isPump(passageById(h.id))).slice(0, k);
   // Coverage: how much of the question (weighted by idf; unknown words weigh the most) the passage explains.
   // Numbers in the question ("is it 300 A?") do not count: the passage gives the real value.
   const uniq = [...new Set(tokens)].filter((t) => !/^[\d.]+$/.test(t));
@@ -146,6 +173,7 @@ export function retrieve(q: string, ctx: TutorCtx = {}, k = 3) {
     hits: hits.map((h) => ({ ...h, passage: passageById(h.id)!, coverage: h.matched.filter((t) => !t.includes('_')).reduce((s, t) => s + w(t), 0) / total })),
     item,
     scn,
+    pumpOk,
   };
 }
 
@@ -284,6 +312,9 @@ export function answerWith(q: string, ctx: TutorCtx, sem: ReadonlyMap<string, nu
     const ask = followUp(faq, q.length);
     return { kind: 'answer', text: `${faq.text}\n${ask}`, cite: [faq.id], ask, context: [faq] };
   }
+  // (22/12/2026, demo review r11) "How many panels for a 5 kW inverter?": the lesson has no home sizing, so "not found"
+  // (keyword and AI search alike), unless the question is about a pump (the pump card's sizing row answers that).
+  if (sizingAsk(q) && !pumpContext(q, resolveCtx(ctx).item)) return { ...softRefuse(q, 'noMatch', noMatchText()), context: [] };
   // The search (keyword and semantic) reads the question with Iraqi dialect words in فصحى (dialect.ts, 14/12/2026).
   // The gate above, the danger check (dangerCue), the refusals' safety net and otherCase still read the original.
   // A precautionary question is searched without its caution words ("is it dangerous", «خطر»): they carry no lesson
@@ -383,7 +414,10 @@ export function rankHybrid(q: string, ctx: TutorCtx, sem: ReadonlyMap<string, nu
   if (adj.length < 2) return [];
   const mean = adj.reduce((a, x) => a + x.s, 0) / adj.length;
   const sd = Math.sqrt(adj.reduce((a, x) => a + (x.s - mean) ** 2, 0) / adj.length) || 1;
+  // Pump rows only for a question about a pump (see retrieve). They still count in the mean and spread above, so the
+  // other passages' z-scores do not change.
   return adj
+    .filter(({ p }) => r.pumpOk || !isPump(p))
     .map(({ p, s }) => {
       const b = bm.get(p.id) ?? 0;
       const z = (s - mean) / sd;
@@ -414,7 +448,7 @@ function fuse(q: string, ctx: TutorCtx, base: TutorAnswer, sem: ReadonlyMap<stri
   if (!p || !semAccepts(q, ctx, best, p, s, ranked) || otherCase(q, p)) return base;
   const ask = followUp(p, q.length);
   const context = ranked.slice(0, 3).map((x) => passageById(x.id)!).filter(Boolean);
-  return { kind: 'answer', text: `${p.text}\n${ask}`, cite: [p.id], ask, context };
+  return { kind: 'answer', text: `${p.text}\n${ask}`, cite: [p.id], ask, context, semantic: true };
 }
 
 function semAccepts(q: string, ctx: TutorCtx, best: Ranked2, p: Passage, s = q, ranked: readonly Ranked2[] = []) {

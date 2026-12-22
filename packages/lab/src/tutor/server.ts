@@ -23,10 +23,12 @@ let SESSION_ID: string = randomId();
 /** Next learner on the same device: a new rate-limit id, so nothing links the two learners at the gateway. */
 export function newTutorSession(): void { SESSION_ID = randomId(); }
 
-export async function serverAnswer(q: string, ctx: TutorCtx, url = TUTOR_URL, f: Fetch = fetch, timeout = TIMEOUT_MS): Promise<TutorAnswer & { via: 'server' | 'retrieval' }> {
+export async function serverAnswer(q: string, ctx: TutorCtx, url = TUTOR_URL, f: Fetch = fetch, timeout = TIMEOUT_MS): Promise<TutorAnswer & { via: 'server' | 'retrieval' | 'semantic' }> {
   const local = await answerLocal(q, ctx);
+  // The device's own answer, labelled by how it was found (keyword search, or chosen by the on-device model).
+  const fallback = { ...local, via: local.semantic ? ('semantic' as const) : ('retrieval' as const) };
   // Refusals and "no passage found" never reach the model: retrieval-gated.
-  if (!url || local.kind !== 'answer' || !local.context.length) return { ...local, via: 'retrieval' };
+  if (!url || local.kind !== 'answer' || !local.context.length) return fallback;
   const passages = local.context.map((p) => ({ id: p.id, text: p.text }));
   const ac = new AbortController();
   const timer = setTimeout(() => ac.abort(), timeout);
@@ -38,13 +40,13 @@ export async function serverAnswer(q: string, ctx: TutorCtx, url = TUTOR_URL, f:
       signal: ac.signal,
       credentials: 'omit',
     });
-    if (!res.ok) return { ...local, via: 'retrieval' };
+    if (!res.ok) return fallback;
     const data: unknown = await res.json();
-    if (!validReply(data, passages)) return { ...local, via: 'retrieval' };
+    if (!validReply(data, passages)) return fallback;
     const text = `${data.answer.trim()}\n${data.ask.trim()}`;
     return { kind: 'answer', text, cite: data.cite, ask: data.ask.trim(), context: local.context, via: 'server' };
   } catch {
-    return { ...local, via: 'retrieval' };
+    return fallback;
   } finally {
     clearTimeout(timer);
   }

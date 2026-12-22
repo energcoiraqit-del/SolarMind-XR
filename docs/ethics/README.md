@@ -1,10 +1,10 @@
 # Independent ethics review / المراجعة الأخلاقية المستقلة
 
-**Status (16/12/2026):** request drafted, not sent. Updated after Dr. Bilal M. Eid's decision of 15/12/2026, approved by the project lead on 16/12/2026.
+**Status (16/12/2026):** request drafted, not sent. Updated after Dr. Bilal EID's decision of 15/12/2026, approved by the project lead on 16/12/2026.
 
 ## What changed
 
-- **1/2027 pilot (3/1–14/1/2027, Erbil): university students aged 18–24 only.** They are adults: no guardian consent and no child-ethics committee are needed for them. They read the [adult information sheet](../consent/adult-info-sheet-en.md) and sign the [adult consent form](../consent/adult-consent-form-en.md), which the university keeps.
+- **Pilot 0 (one pilot day, Erbil, [TO CONFIRM: date], no later than 14/1/2027): university students aged 18–24 only.** They are adults: no guardian consent and no child-ethics committee are needed for them. They read the [adult information sheet](../consent/adult-info-sheet-en.md) and sign the [adult consent form](../consent/adult-consent-form-en.md), which the university keeps.
 - **School phase (15–17): postponed** until the independent ethics committee's written decision and the official permissions are in place. Its date is [TO CONFIRM]. The project's goal of reaching children and youth during the funded 12 months stays: the school phase follows once it is approved.
 
 ## Rule for children (UNICEF condition, unchanged)
@@ -80,13 +80,13 @@ Print the Markdown files as PDF or on paper; do not send repository links alone 
 
 ## ملخص بالعربية
 
-**ما الذي تغيّر:** تجربة 1/2027 (3/1–14/1/2027، أربيل) للطلاب الجامعيين بعمر 18–24 فقط، وهم بالغون، فلا تلزمهم موافقة أولياء الأمور ولا لجنة أخلاقيات الأطفال، ويقرؤون [ورقة معلومات البالغين](../consent/adult-info-sheet-ar.md) ويوقّعون [استمارة موافقتهم](../consent/adult-consent-form-ar.md) التي تحفظها الجامعة. أما **مرحلة المدارس (15–17) فمؤجَّلة** حتى يصل القرار المكتوب للجنة الأخلاقيات المستقلة وتكتمل الموافقات الرسمية، وموعدها [للتأكيد]. ويبقى هدف المشروع في الوصول إلى الأطفال والشباب خلال أشهر التمويل الاثني عشر: تأتي مرحلة المدارس بعد الموافقة.
+**ما الذي تغيّر:** التجربة الأولى (يوم تجريبي واحد، أربيل، [للتأكيد: التاريخ]، في موعد أقصاه 14/1/2027) للطلاب الجامعيين بعمر 18–24 فقط، وهم بالغون، فلا تلزمهم موافقة أولياء الأمور ولا لجنة أخلاقيات الأطفال، ويقرؤون [ورقة معلومات البالغين](../consent/adult-info-sheet-ar.md) ويوقّعون [استمارة موافقتهم](../consent/adult-consent-form-ar.md) التي تحفظها الجامعة. أما **مرحلة المدارس (15–17) فمؤجَّلة** حتى يصل القرار المكتوب للجنة الأخلاقيات المستقلة وتكتمل الموافقات الرسمية، وموعدها [للتأكيد]. ويبقى هدف المشروع في الوصول إلى الأطفال والشباب خلال أشهر التمويل الاثني عشر: تأتي مرحلة المدارس بعد الموافقة.
 
 **قاعدة الأطفال (شرط من شروط اليونيسف، لم يتغير):** تشترط سياسة اليونيسف للأخلاقيات في أنشطة الأدلة (POLICY/OSE/2026/001، الفقرتان 4.13 و4.14) **مراجعة أخلاقية مستقلة** قبل جمع أي بيانات من الأطفال (أو استعمال الذكاء الاصطناعي في تفسير النتائج) في أي نشاط تموّله اليونيسف. لذلك يبقى **الشرط القاطع**: لا يبدأ أي عمل مسجَّل مع أي شخص دون 18 سنة قبل وصول **القرار المكتوب** للجنة وتطبيق شروطها، ولا يكفي إذن المدرسة وحده أبداً.
 
 **التدريب الأساسي على الأخلاقيات (شرط من شروط اليونيسف للأنشطة الممولة، الفقرة 3.12.2):** كل من يجمع بيانات أولية من المشاركين يكمل تدريباً أساسياً على أخلاقيات البحث (دورة من دورات اليونيسف على منصة Agora أو ما يعادلها) [للتأكيد: الدورة ورابطها]. ويُستحسن ذلك أيضاً قبل تجربة 1/2027.
 
-**هل تُستحسن مراجعة أخلاقية لتجربة الجامعة للبالغين؟** تقدير صادق يقرره قائد المشروع والمدير:
+**هل تُستحسن مراجعة أخلاقية لتجربة الجامعة للبالغين؟** تقدير صادق يقرره مسؤول المشروع والمدير:
 - **ليست شرطاً من شروط اليونيسف لهذه التجربة**، لأنها تجري قبل أي تمويل من اليونيسف ومع بالغين فقط.
 - **قد تشترطها تعليمات الجامعة نفسها**: كثير من الجامعات تشترط أن تراجع لجنة أخلاقيات البحث فيها، أو تُعفي كتابةً، أي دراسة تجمع بيانات من طلبتها. ولا نعرف تعليمات الجامعة المعنية في أربيل [للتأكيد مع الجامعة]. ويسأل [كتاب الكلية](../consent/college-permission-letter-ar.md) (البند 12) عن ذلك صراحةً، فإن كان الجواب نعم فلا تبدأ التجربة إلا بعد المراجعة أو الإعفاء.
 - **مستحسنة وإن لم تُشترط**: مراجعة قصيرة أو إعفاء مكتوب من لجنة الجامعة يجعل أدلة التجربة أكثر مصداقية عند مراجعي اليونيسف، بكلفة قليلة. وهذا اقتراح لا شرط، ولا ينبغي أن يؤخر التجربة إن لم تشترطه الجامعة.

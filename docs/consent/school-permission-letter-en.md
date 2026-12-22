@@ -1,13 +1,13 @@
 # School / Directorate Permission Letter (template)
 
-> **Postponed with the school pilot (15–17) — not used in the 1/2027 pilot.** The 1/2027 pilot (3/1–14/1/2027, Erbil) is for university students aged 18–24 only and uses the adult information sheet, the adult consent form and the college permission letter. This paper is used only after the independent ethics committee's written decision and the official permissions for the school phase are in place [TO CONFIRM: date].
+> **Postponed with the school pilot (15–17) — not used in the 1/2027 pilot.** Pilot 0 (one day, Erbil, [TO CONFIRM: date], no later than 14/1/2027) is for university students aged 18–24 only and uses the adult information sheet, the adult consent form and the college permission letter. This paper is used only after the independent ethics committee's written decision and the official permissions for the school phase are in place [TO CONFIRM: date].
 
 English version of [school-permission-letter-ar.md](school-permission-letter-ar.md). Print on company letterhead. Fill in the fields in brackets.
 
 ---
 
 **To:** **[General Directorate of Vocational Education / Directorate of Education, ... Governorate / Principal, ... School]**
-**From:** TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD (trading as Renewable Energy Power of Iraq), SolarMind-XR project; registered office: Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments
+**From:** TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD, SolarMind-XR project; registered office: Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments
 **Date:** ...... / ...... / ............
 **Subject:** Request for permission to run a training pilot of the "Solar Lab" program
 

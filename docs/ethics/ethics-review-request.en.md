@@ -5,7 +5,7 @@ English version of [ethics-review-request.ar.md](ethics-review-request.ar.md). T
 ---
 
 **To:** The Chair, **[TO FILL: name of the research ethics committee]**, **[TO FILL: college / university]**, **[TO FILL: city]**
-**From:** TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD (trading as Renewable Energy Power of Iraq), SolarMind-XR project; registered office: Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments
+**From:** TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD, SolarMind-XR project; registered office: Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments
 **Date:** ...... / ...... / ............
 **Our reference:** **[TO FILL]**
 **Subject:** Request for ethics review of a small feasibility study of an open-source solar training lab with vocational school students aged 15–17 in [TO CONFIRM: Erbil, Baghdad or Fallujah]
@@ -18,7 +18,7 @@ We ask the committee to review the protocol of the study described below and to 
 
 SolarMind-XR is a free, open-source virtual training lab. The trainee walks through a 3D training hall (on a computer, phone or virtual-reality headset), learns hybrid solar equipment (inverter, LiFePO4 battery, solar panel, DC breaker, surge protection device, cable and measuring instruments), and solves inverter-settings fault scenarios. A guide called "Soly" explains each item from reviewed lesson text. The lab is a **simulation only**: no live electrical work takes place.
 
-**Before this phase.** The project's first pilot is with **adult university students aged 18–24 in Erbil** (3/1–14/1/2027), with an information sheet and a signed consent form for each participant. A summary of its results is attached when available [TO FILL]. The school phase described here follows only after the committee's decision.
+**Before this phase.** The project's first pilot is with **adult university students aged 18–24 in Erbil** (one pilot day, [TO CONFIRM: date], no later than 14/1/2027; same-day pre/post test, so it measures immediate learning only), with an information sheet and a signed consent form for each participant. A summary of its results is attached when available [TO FILL]. The school phase described here follows only after the committee's decision.
 
 The study is a **single-group pre-test / post-test feasibility study**, with no control group, and it cannot prove cause and effect.
 
@@ -99,10 +99,10 @@ The company develops the lab and also evaluates it, and it intends to use the re
 
 | Role | Name | Contact |
 |---|---|---|
-| Director, signatory | Dr. Bilal M. Eid | **[TO FILL]** |
+| Director, signatory | Dr. Bilal EID | **[TO FILL]** |
 | Project lead (day-to-day contact) | [name withheld until written consent] | **[TO FILL]** |
 | Safeguarding focal point | [name withheld until written consent] [TO CONFIRM] | **[TO FILL]** |
-| Data protection lead | IT lead [name withheld until written consent] [TO CONFIRM] | **[TO FILL]** |
+| Data protection lead | [name withheld until written consent] [TO CONFIRM] | **[TO FILL]** |
 
 ## 12. Attachments
 
@@ -120,8 +120,8 @@ The company develops the lab and also evaluates it, and it intends to use the re
 
 Yours sincerely,
 
-**Dr. Bilal M. Eid**
-Director, TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD [TO CONFIRM: exact title]
+**Dr. Bilal EID**
+Authorized Director, TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD
 
 Signature: ....................................  Date: ...... / ...... / ............
 

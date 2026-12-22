@@ -34,8 +34,8 @@ Times are cumulative. "VO (AR)" is read by the narrator; "Subtitle (EN)" is burn
 | 7 | 1:17–1:29 | 12 s | Soly's chat: type "Can I use a 60 A cable?" (in Arabic; a paraphrase in other words also works); the answer and **its source label** in close-up; then an off-topic question and the polite refusal. | ويفهم برنامج ذكاء اصطناعي صغير على الجهاز السؤال المكتوب، فيجد نصّ الدرس المراجَع المناسب، ولا يؤلّف إجابة، ويعتذر عمّا هو خارج الدرس. | A small on-device AI understands each typed question and finds the reviewed lesson text; it never invents answers, and declines anything off-topic. |
 | 8 | 1:29–1:36 | 7 s | The lab on a phone (screen capture of the phone, not the hand holding it), the joystick walking. Optional 3 s of the WebXR view if a headset capture exists. | ويعمل في المتصفح، وعلى هاتف عادي، وبنظارة الواقع الافتراضي. | It runs in a browser, on an ordinary phone, and in a VR headset. |
 | 9 | 1:36–1:43 | 7 s | "End session": press once, then confirm with "End session now" (or press and hold for 2 seconds until the bar fills); the lab returns to the start screen. | على الحاسوب المشترك يُنهي المدرّب الجلسة بضغطة وتأكيد، فيبدأ المتدرّب التالي من جديد. | Shared laptops: a trainer presses and confirms to end; the next learner starts fresh. |
-| 10 | 1:43–1:55 | 12 s | Plain text cards on the dark background (no logo): "Prototype. Pilot 0: 3/1–14/1/2027." / "Code: MIT · Content: CC BY 4.0". | هذا نموذج أولي يعمل. تبدأ تجربته الأولى مع المتدرّبين في 3/1/2027، والشيفرة والمحتوى مفتوحان للجميع. | This is a working prototype. Its first pilot with trainees starts on 3/1/2027. The code and content are open to all. |
-| 11 | 1:55–2:00 | 5 s | End card: "SolarMind-XR", the public repository URL (only once it is public), "Renewable Energy Power of Iraq (Energco)" in text, music credit line. | — | — |
+| 10 | 1:43–1:55 | 12 s | Plain text cards on the dark background (no logo): "Prototype. Pilot 0: one day, Erbil, by 14/1/2027." / "Code: MIT · Content: CC BY 4.0". | هذا نموذج أولي يعمل. تُجرى تجربته الأولى مع المتدرّبين قبل 14/1/2027، والشيفرة والمحتوى مفتوحان للجميع. | This is a working prototype. Its first pilot with trainees is planned before 14/1/2027. The code and content are open to all. |
+| 11 | 1:55–2:00 | 5 s | End card: "SolarMind-XR", the public repository URL (only once it is public), "TAQAT ALIRAQ ALMUTAJADEDA COMPANY (Energco)" in text, music credit line. | — | — |
 
 **Total: 120 seconds (2:00).** If a voice-over line runs longer than its shot, trim the spare picture at the start or end of the next shot (shot 4 down to 13 s, shot 6 down to 23 s) and keep the total at 2:00; never cut shot 10.
 
@@ -50,7 +50,7 @@ Times are cumulative. "VO (AR)" is read by the narrator; "Subtitle (EN)" is burn
 
 ### 2.2 Timing check (14/12/2026)
 
-**Method.** Rates for a calm pitch: Arabic VO **2.2 words/s**, English subtitle **2.5 words/s**. Words = space-separated words (Arabic prefixes such as و، ب، ل are not split off). Numbers and the product name are counted as spoken: "SolarMind-XR" = 4 words; in Arabic 15, 18 and 24 = 2 words each and 3/1/2027 = 7; in English 24 = 2 and 3/1/2027 = 5. A line is **flagged** when its spoken time is over **90%** of its slot. Before = text before this check; after = text in the table above.
+**Method.** Rates for a calm pitch: Arabic VO **2.2 words/s**, English subtitle **2.5 words/s**. Words = space-separated words (Arabic prefixes such as و، ب، ل are not split off). Numbers and the product name are counted as spoken: "SolarMind-XR" = 4 words; in Arabic 15, 18 and 24 = 2 words each and 14/1/2027 = 8; in English 24 = 2 and 14/1/2027 = 5. A line is **flagged** when its spoken time is over **90%** of its slot. Before = text before this check; after = text in the table above.
 
 | # | Slot | AR words before → after | AR time before → after | AR % of slot | EN words before → after | EN time before → after | EN % of slot | Change |
 |---|---|---|---|---|---|---|---|---|
@@ -63,7 +63,7 @@ Times are cumulative. "VO (AR)" is read by the narrator; "Subtitle (EN)" is burn
 | 7 | 12 s | 21 → 22 | 9.5 → 10.0 s | 80% → 83% | 21 → 22 | 8.4 → 8.8 s | 70% → 73% | Rewritten 14/12/2026 for on-device AI semantic search (finds reviewed text, never invents) |
 | 8 | 7 s | 7 → 9 | 3.2 → 4.1 s | 45% → 58% | 11 → 14 | 4.4 → 5.6 s | 63% → 80% | Lengthened: now also says "browser" (moved from shot 2) |
 | 9 | 7 s | 14 → 13 | 6.4 → 5.9 s | **91%** → 84% | 19 → 14 | 7.6 → 5.6 s | **109%** → 80% | Both shortened ("press and confirm" kept) |
-| 10 | 12 s | 15 (21 spoken) | 9.5 s | 80% | 21 (25 spoken) | 10.0 s | 83% | None |
+| 10 | 12 s | 15 (21 spoken) → 15 (22 spoken) | 9.5 → 10.0 s | 80% → 83% | 21 (25 spoken) → 22 (26 spoken) | 10.0 → 10.4 s | 83% → 87% | Pilot line updated 22/12/2026 (one-day pilot, by 14/1/2027) |
 | 11 | 5 s | — | — | — | — | — | — | End card, no VO |
 | **Total** | **120 s** | | **≈ 81 s of VO** | | | **≈ 81 s** | | No line is now over 90% |
 
@@ -110,6 +110,6 @@ When recording: if a take runs over 95% of its slot, read it again more calmly; 
 | English subtitles checked by an English reader | [TO CONFIRM] | `.srt` matches the VO |
 | Music chosen and licence recorded | Editor | Credits list complete |
 | Safeguarding check of the final cut against section 3 | Safeguarding focal point | Written OK with date |
-| Final export and upload (unlisted until the EOI is submitted) | IT lead | Link pasted into 11-eoi-answers-draft.md (internal, not published) as [VIDEO LINK] |
+| Final export and upload (unlisted until the EOI is submitted) | IT lead | Link pasted into [11-eoi-answers-draft.md](../proposal/11-eoi-answers-draft.md) as [VIDEO LINK] |
 
 Publishing the video publicly is a separate decision for the director.

@@ -42,7 +42,7 @@ The **600 supervised trainees** are reached through ~50 ambassadors and 10 partn
 
 | Period | Phase | Sites | New supervised trainees | Cumulative | Notes |
 |---|---|---|---:|---:|---|
-| Pre-grant, 3/1–14/1/2027 | Pilot 0 | 1 university or college in Erbil | 30–50 (university students aged 18–24) | (not counted) | Arabic; see [10-pilot-protocol.md](10-pilot-protocol.md) |
+| Pre-grant, one day ([TO CONFIRM: date], no later than 14/1/2027) | Pilot 0 | 1 university in Erbil [TO CONFIRM: name and letter] | Target 30 or more, including women (university students aged 18–24) | (not counted) | Arabic; see [10-pilot-protocol.md](10-pilot-protocol.md) |
 | Months 1–3 | P1–P4 | 0 → 2 centres | 0 | 0 | College usability tests with adult volunteers (not counted); 25 ambassadors vetted and trained |
 | Month 4 | P5 field pilot | 2 centres | 50 | 50 | First ambassador-supported cohort (~50 learners); school cohorts with ages 15–17 only after ethics approval and official permissions [TO CONFIRM] |
 | Month 5 | P5 | 3 centres | 70 | 120 | |
@@ -53,7 +53,7 @@ The **600 supervised trainees** are reached through ~50 ambassadors and 10 partn
 | Months 10–12 | P6 | 10 centres | 0 counted | 600 | Partner-run sessions reported, not counted |
 | Months 1–12 (open use) | all | any | 1,000 anonymous adult opt-in sessions | | 18–24 only; under-18s outside a cohort are never recorded |
 
-Splits of the 600: tier 1 (15–17) **≥180**, in the school phase after approval; tier 2 (18–24) **≤420**; female **≥240 (≥40%)**; displaced/returnee areas **≥100**. Monthly figures are planning targets, to be reviewed after Pilot 0 [TO CONFIRM]. The total of 600 is the basis for the cost per trainee in 04-budget.md (internal, not published).
+Splits of the 600: tier 1 (15–17) **≥180**, in the school phase after approval; tier 2 (18–24) **≤420**; female **≥240 (≥40%)**; displaced/returnee areas **≥100**. Monthly figures are planning targets, to be reviewed after Pilot 0 [TO CONFIRM]. The total of 600 is the basis for the cost per trainee in [04-budget.md](04-budget.md).
 
 ## 4. The young-engineers framing (indirect benefit to children)
 

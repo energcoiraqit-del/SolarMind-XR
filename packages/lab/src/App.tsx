@@ -19,6 +19,7 @@ import { EraseMyData } from './ui/EraseMyData';
 import { TestMe } from './ui/TestMe';
 import { SettingsButton, useCaptionView } from './ui/SettingsPanel';
 import { EXPLORE_ONLY_AGE, afterAge, ageOptions } from './ui/ageOptions';
+import { SceneBoundary } from './ui/SceneBoundary';
 import { endLearnerSession, ask, choose, closeStationPanel, getState, openViewer, enterLab, selectItem, freeTextAllowed, isStationOpen, stopRecording, quizReady, quizScore, pickScenario, resetDefaults, resetInverter, setChatOpen, setMode, setValue, toggleMute, useLab, walkToZone } from './store';
 
 /*
@@ -699,7 +700,8 @@ export default function App() {
   return (
     // A-22: the whole screen is the main landmark; the lab view has a visually hidden h1 (the start screen has its own).
     <main className={`app${chatOpen ? ' chat-open' : ''}${panelShown ? ' near-station' : ''}${selected ? ' card-open' : ''}`}>
-      <Suspense fallback={null}><LabScene /></Suspense>
+      {/* No WebGL (or any other 3D start-up error) must not remove the start screen and panels (ui/SceneBoundary.tsx). */}
+      <SceneBoundary><Suspense fallback={null}><LabScene /></Suspense></SceneBoundary>
       {phase === 'age' && <AgeGate onAbout={() => setAbout(true)} />}
       {about && <Suspense fallback={null}><About onClose={() => setAbout(false)} /></Suspense>}
       {explain !== false && <Suspense fallback={null}><Explain page={explain} onPick={setExplain} onClose={() => setExplain(false)} /></Suspense>}

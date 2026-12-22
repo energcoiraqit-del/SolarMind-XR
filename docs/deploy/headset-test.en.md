@@ -4,7 +4,7 @@ Written 14/12/2026 from the code. **Not run yet: no real headset test has been d
 
 **Who runs it:** the project lead with the data lead (two adults). **Testers are adult staff only. No learner and no child wears the headset during this test.**
 
-**When:** before any headset is used with learners: in Pilot 0 (3/1–14/1/2027) if a headset is used there, otherwise before the first ambassador demo. Run it again after every new lab build or headset system update.
+**When:** before any headset is used with learners: in Pilot 0 (one day, Erbil, [TO CONFIRM: date], no later than 14/1/2027) if a headset is used there, otherwise before the first ambassador demo. Run it again after every new lab build or headset system update.
 
 **Result:** the headset may be used with learners only when every row in the results table (section 8) passes. If a row fails, Pilot 0 runs on tablets and phones only; the headset is for motivation, not assessment ([13-hardware-options.md](../proposal/13-hardware-options.md), section 3, row O2), so the measured outcomes do not depend on it.
 

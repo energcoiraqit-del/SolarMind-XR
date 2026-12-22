@@ -23,8 +23,11 @@ import { answerLocal, serverAnswer, TUTOR_URL, type TutorCtx } from './tutor/ind
  */
 export type TutorContext = TutorCtx;
 
-/** Where one answer actually came from: the server model, or the on-device reviewed text. */
-export type TutorVia = 'server' | 'retrieval';
+/**
+ * Where one answer actually came from: the server model, or the on-device reviewed text found by keyword search
+ * ('retrieval') or chosen by the on-device semantic model ('semantic', 22/12/2026).
+ */
+export type TutorVia = 'server' | 'retrieval' | 'semantic';
 export interface TutorReply { text: string; via: TutorVia }
 
 export interface TutorProvider {
@@ -91,7 +94,8 @@ export const retrievalTutor: TutorProvider = {
     return (await answerLocal(q, ctx)).text;
   },
   async replyWithSource(q, ctx) {
-    return { text: (await answerLocal(q, ctx)).text, via: 'retrieval' };
+    const a = await answerLocal(q, ctx);
+    return { text: a.text, via: a.semantic ? 'semantic' : 'retrieval' };
   },
 };
 

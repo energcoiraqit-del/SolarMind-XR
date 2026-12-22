@@ -61,7 +61,7 @@ Never paste them into Cloudflare either. The build refuses a secret key (`packag
 
 ### Route A: connect a GitHub repository
 
-**Do not start before the public-repository decision:** decision 5 in `docs/proposal/12-eoi-form-answers.md` / `.ar.md` (section "Decisions needed from the project lead"): make the repository public, or give read access to UNICEF's account. Technically Cloudflare can read a private repository too, but a project is tied to one repository, so connect the final one once.
+**Decided 16/12/2026: the repository is public.** (Original note:) **Do not start before the public-repository decision:** decision 5 in `docs/proposal/12-eoi-form-answers.md` / `.ar.md` (section "Decisions needed from the project lead"): make the repository public, or give read access to UNICEF's account. Technically Cloudflare can read a private repository too, but a project is tied to one repository, so connect the final one once.
 
 1. **Workers & Pages → Create → Pages → Connect to Git** (to confirm).
 2. Install Cloudflare's GitHub app for **the SolarMind-XR repository only**.

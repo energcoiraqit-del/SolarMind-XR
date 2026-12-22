@@ -5,15 +5,15 @@
 
 | | |
 |---|---|
-| Organisation (controller) | **TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD** (trading as Renewable Energy Power of Iraq), Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments |
-| Owner | Data protection lead **the IT lead [name withheld until written consent] [TO CONFIRM: written acceptance of the role]** |
-| Approver | Director **Dr. Bilal M. Eid**, signature **..........**, date **[ / / ]** |
+| Organisation (controller) | **TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD**, Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments |
+| Owner | Data protection lead **[name withheld until written consent] [TO CONFIRM: written acceptance of the role]** |
+| Approver | Director **Dr. Bilal EID**, signature **..........**, date **[ / / ]** |
 | Review | Before the 1/2027 pilot, before the school phase, after each pilot, and whenever recording, hosting or the tutor changes |
 | Arabic text | [DPIA.ar.md](DPIA.ar.md) (full translation; this English text is the reference) |
 
 **Why a DPIA.** It is part of the UNICEF contract condition on data protection (General Terms 5.6 and 5.7: a data protection policy and security and privacy measures). It is done because the project processes learner data with new technology (VR and an on-device AI search in the tutor), publishes outcomes, and will later include children aged 15–17. The policy itself is [PRIVACY.md](PRIVACY.md). How the lab and its tutor work is described in [packages/lab/README.md](../packages/lab/README.md); this assessment covers only the processing of personal data.
 
-**Scope of v0.4 (revised 16/12/2026).** (1) **1/2027 pilot** (3/1–14/1/2027, Erbil): **university students aged 18–24 only**, with an information sheet and a signed adult consent form kept by the university. (2) **School phase (15–17): postponed** until the independent ethics committee's written decision and the official permissions are in place; the date is [TO CONFIRM]. (3) No model that writes text is used with learners; the tutor shows only reviewed lesson passages, chosen on the device by keyword search and an on-device AI semantic search. (4) Statistics are hosted on Supabase (free plan) before the grant and on a managed PostgreSQL (budget line E1) during the grant.
+**Scope of v0.4 (revised 16/12/2026).** (1) **Pilot 0** (one pilot day, Erbil, [TO CONFIRM: date], no later than 14/1/2027): **university students aged 18–24 only**, with an information sheet and a signed adult consent form kept by the university. (2) **School phase (15–17): postponed** until the independent ethics committee's written decision and the official permissions are in place; the date is [TO CONFIRM]. (3) No model that writes text is used with learners; the tutor shows only reviewed lesson passages, chosen on the device by keyword search and an on-device AI semantic search. (4) Statistics are hosted on Supabase (free plan) before the grant and on a managed PostgreSQL (budget line E1) during the grant.
 
 **Rule on AI (UNICEF EOI condition: open-source solution).** No closed or cloud AI model (for example Claude or ChatGPT) is used with learners or with learner data, for testing or otherwise. Staff may use closed models only for development work that contains no learner data. Any use of a model that writes text with learners would need a new DPIA version and the director's written approval **before** use.
 
@@ -59,7 +59,7 @@ Sent by `packages/lab/src/telemetry/transports.ts` to the functions in `packages
 
 ### 1c. Hosting
 
-- **Supabase:** free plan, region Frankfurt (`eu-central-1`) [TO CONFIRM: project created on 13/12/2026; region; data processing agreement and sub-processor list accepted]. Supabase Inc. is a US company; data goes from Iraq to the EU. Free-plan limits (to check): the project pauses after about a week without activity and has no downloadable daily backups [TO CONFIRM].
+- **Supabase:** free plan, region Frankfurt (`eu-central-1`) (live pilot project set up and tested on 21/12/2026, region eu-central-1) [TO CONFIRM: data processing agreement and sub-processor list accepted]. Supabase Inc. is a US company; data goes from Iraq to the EU. Free-plan limits (to check): the project pauses after about a week without activity and has no downloadable daily backups [TO CONFIRM].
 - **During the grant:** managed PostgreSQL (budget line E1) [TO CONFIRM: provider, region and data processing agreement; this DPIA is updated before the move].
 
 ### 1d. Who has access
@@ -128,7 +128,7 @@ Likelihood / severity: L = low, M = medium, H = high. "Residual" is after the me
 | Backend: locked tables, under-18 class-code rule, k=5 public statistics, rate limits, `erase_session`, `withdraw_learner`, neutral class labels, `delete_session` closed to visitors | Built (ten migrations, with tests); applied to the hosted project [TO CONFIRM (G9)] |
 | Lab: explore mode by default, neutral age list, under-15 explore only, class-code check, seat number, no gender question for under-18s, stop recording, "Delete my data", "End session" | Built; not yet field-tested |
 | On-device tutor (keyword + semantic search over reviewed text) | Built and tested 14/12/2026 |
-| Adult information sheet, consent form and university permission letter (ar/en) | Written (draft); to be filled and signed before 3/1/2027 |
+| Adult information sheet, consent form and university permission letter (ar/en) | Written (draft); to be filled and signed before the pilot day |
 | School-phase forms (guardian consent, assent script, school permission letter) | Written; **postponed with the school phase** |
 | Data protection lead's written acceptance | [TO CONFIRM] |
 | Automatic retention job | Planned |

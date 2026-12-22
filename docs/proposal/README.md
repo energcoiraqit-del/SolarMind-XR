@@ -2,21 +2,21 @@
 
 **Status:** drafts, 12/12/2026; revised 13/12/2026 (round 7: 26 items, three-person core team, budget reconciled with the hosting guide, pilot protocol v0.3). These documents prepare the EOI (deadline 31/1/2027 23:59 CET) and the later RFP. They describe the **current lab** (`packages/lab`) and the plans decided on 12/12/2026. Anything not yet built is marked as planned or "in progress (target date)".
 
-**Applicant:** TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD (trading as Renewable Energy Power of Iraq / Energco); registered office: Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments. The company name appears in these documents only as the applicant. Inside the lab it appears only on the "About" screen.
+**Applicant:** TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD; registered office: Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments. The company name appears in these documents only as the applicant. Inside the lab it appears only on the "About" screen.
 
 | # | Document | What it covers |
 |---|---|---|
 | 01 | [Need statement](01-need-statement.md) | The problem in Iraq, with cited public sources; "data needed" where no figure was found |
 | 02 | [Theory of change](02-theory-of-change.md) | Results chain, two pathways (direct and indirect) mapped to the three audience tiers, young-engineers framing, assumptions, indicator table (incl. ambassadors) |
 | 03 | [Target groups](03-target-groups.md) | Three tiers (school 15–17, college 18–24, professional outside the grant); "most vulnerable" in equity terms; reach per month (600 by Month 9) |
-| 04 | Budget (internal, not published) + CSV (internal, not published) | US$99,085 over 12 months (revised 14/12/2026; US$915 under the US$100,000 cap); in-kind contribution; cost per trainee; tranches |
+| 04 | [Budget](04-budget.md) + [CSV](04-budget.csv) | US$99,085 over 12 months (revised 14/12/2026; US$915 under the US$100,000 cap); in-kind contribution; cost per trainee; tranches |
 | 05 | [Team](05-team.md) | Named core members (only the project lead grant-paid; director and IT lead in-kind); ~50 ambassadors; roles to hire; named external support to confirm; advisors; conflict of interest |
 | 06 | [Competitors](06-competitors.md) | Matrix with sources; differentiators; complementarity |
 | 07 | [Workplan](07-workplan-12-months.md) | Pre-submission plan to 31/1/2027 (Pilot 0, college tests); six phases (P1–P6) with Gantt and mermaid chart; WBS; reach per month (source table); ~50 ambassadors |
 | 08 | [Risk register](08-risk-register.md) | 30 risks with scores, owners, triggers and mitigations |
 | 09 | [Sustainability](09-sustainability.md) | Free DPG plus ring-fenced paid services; paid professional track outside the grant; Phase 1 set-up; open-governance commitment |
-| 10 | [Pilot protocol](10-pilot-protocol.md) | 3/1–14/1/2027, Erbil, university students aged 18–24 (school phase 15–17 postponed until ethics approval), fixed 8-question pre/post form paired by learner number, ERIC ethics, results template |
-| 11 | EOI answers (draft) (internal, not published) | Draft answers for the six criteria and the four scoring areas |
+| 10 | [Pilot protocol](10-pilot-protocol.md) | One pilot day, Erbil, [TO CONFIRM: date], no later than 14/1/2027; university students aged 18–24; immediate same-day pre/post gain (school phase 15–17 postponed until ethics approval), fixed 8-question pre/post form paired by learner number, ERIC ethics, results template |
+| 11 | [EOI answers (draft)](11-eoi-answers-draft.md) | Draft answers for the six criteria and the four scoring areas |
 | 12 | [EOI form answers](12-eoi-form-answers.md) | Answers for the live form, within its word limits (checked by `scripts/check-eoi-limits.py`) |
 | 13 | [Hardware options](13-hardware-options.md) | Options A/B/C for the hardware phase, with budget effect; not decided |
 
@@ -25,7 +25,7 @@
 | Item | Value |
 |---|---|
 | Age range | 15–24 (15–17 recorded only in supervised cohorts). Under-15s: explore mode only, nothing recorded, not a target group (decision of 12/12/2026) |
-| Pilot 0 (pre-grant) | University students aged 18–24 in Erbil, 30–50 trainees (minimum 20), 3/1–14/1/2027, Arabic; the school phase (ages 15–17) starts only after the independent ethics committee's written approval and the official permissions; its date is [TO CONFIRM]; not grant-funded and not counted in the 600 |
+| Pilot 0 (pre-grant) | One pilot day at a university in Erbil [TO CONFIRM: name and letter], date [TO CONFIRM: date] (to be fixed with the host by 28/12/2026; target before about 10/1/2027, no later than 14/1/2027); university students aged 18–24, target 30 or more including women (minimum 20), several groups of about 1h15 each, Arabic; the school phase (ages 15–17) starts only after the independent ethics committee's written approval and the official permissions; its date is [TO CONFIRM]; not grant-funded and not counted in the 600 |
 | Field pilot (grant Phase 5) | Month 4: first ambassador-supported cohort, about 50 learners (counted in the 600); school cohorts only after ethics approval |
 | 12-month reach | 600 supervised trainees: 200 by the end of Month 6, 600 by the end of Month 9 (monthly table in 07 section B3); 10 centres, 3 governorates; ≥40% female (≥240); ≥30% aged 15–17 (≥180) in the school phase after approval, 18–24 ≤420; ≥4 centres in priority areas; displaced/returnee areas ≥1 centre and ≥100 trainees; plus 1,000 anonymous adult opt-in sessions (separate) |
 | Ambassadors | About 50 paid ambassadors (25 trained by Month 3, 50 by Month 7), about 4 sessions each (about 200 sessions), sign the code of conduct before contact with learners (background checks and PSEA training as UNICEF recommends); not counted in the 600 |
@@ -50,7 +50,7 @@
 - [ ] Re-check every cited figure and URL.
 - [ ] Insert the pilot results into 10 and 11.
 - [ ] Align the README, PRIVACY and DPG documents with these numbers (female target and age range).
-- [x] **Pilot dates decided:** 3/1–14/1/2027 (two Sunday–Thursday weeks; 12/12/2026).
+- [x] **Pilot design decided (21/12/2026):** one pilot day in Erbil, no later than 14/1/2027 (replaces the earlier two-week, four-session plan). [TO CONFIRM: date and host letter.]
 - [x] **Pilot 0 population decided:** university students aged 18–24 in Erbil only; school phase (15–17) postponed until ethics approval and official permissions (16/12/2026).
 - [x] **Legal name and registered office decided** (Baghdad; 16/12/2026). Official Arabic name as on the registration certificate: [TO CONFIRM].
 - [x] **Female target decided:** ≥40%, measured from the school's aggregate girls/boys count in school classes and from the optional gender question for adults (12/12/2026).

@@ -1,9 +1,9 @@
 # Live demo script: 30 minutes (English)
 
-**Status:** draft, 14/12/2026; updated 15/12/2026 (opt-in model download, semantic-search dates, consent wording without a backend); updated 16/12/2026 (live demo URL, public repository, fresh dialect figure, no live model download). Based on an internal demo review, the lab code in `packages/lab`, [README.md](../../README.md), 11-eoi-answers-draft.md (internal, not published), [07-workplan-12-months.md](../proposal/07-workplan-12-months.md) (B3) and 04-budget.md (internal, not published). Arabic version: [live-demo-script.ar.md](live-demo-script.ar.md).
+**Status:** draft, 14/12/2026; updated 15/12/2026 (opt-in model download, semantic-search dates, consent wording without a backend); updated 16/12/2026 (live demo URL, public repository, fresh dialect figure, no live model download). Based on an internal demo review, the lab code in `packages/lab`, [README.md](../../README.md), [11-eoi-answers-draft.md](../proposal/11-eoi-answers-draft.md), [07-workplan-12-months.md](../proposal/07-workplan-12-months.md) (B3) and [04-budget.md](../proposal/04-budget.md). Arabic version: [live-demo-script.ar.md](live-demo-script.ar.md).
 
 **Ground rules for the presenter**
-- Say only what the repository shows. Anything that needs the pilot is marked **[AFTER PILOT]**: say "we will know after Pilot 0 (3/1–14/1/2027)" and nothing more.
+- Say only what the repository shows. Anything that needs the pilot is marked **[AFTER PILOT]**: say "we will know after Pilot 0 (one day, Erbil, no later than 14/1/2027)" and nothing more.
 - Say "AI" for the tutor only in this sense: **on-device AI semantic search over reviewed text**. A small model on the laptop matches the meaning of the question to reviewed lesson passages (with keyword search); every answer is a reviewed passage, it never writes new text or chats, and the question never leaves the device. **No generative (chat) model is used with learners.** Never call the tutor a chatbot.
 - Never show a real class code, a real seat card, a learner's face or a database key on screen.
 - If something breaks, say what broke, switch to the backup (section 4) and carry on. Do not improvise numbers.
@@ -19,7 +19,7 @@
 |---|---|---|
 | The working tree is clean and tagged | `git status --porcelain` prints nothing; `git describe --tags --always --dirty` | A tag or a commit id **without `-dirty`** |
 | The build version is clean | Build, open **About the lab**, read "Version:" | `lab-0.1.0+<commit>` with **no `-dirty` and no `-d`** at the end |
-| The same commit is the one in the EOI and the run sheet | Compare with 11-eoi-answers-draft.md (internal, not published) C3 and `docs/pilot/run-sheet.md` | Same commit id |
+| The same commit is the one in the EOI and the run sheet | Compare with [11-eoi-answers-draft.md](../proposal/11-eoi-answers-draft.md) C3 and `docs/pilot/run-sheet.md` | Same commit id |
 | Tests pass on that commit | `npm test` | All green; write the count on the presenter's note card |
 
 **Never demo a `-dirty` build.** `vite.config.ts` `appVersion()` adds `-dirty` (or `-d`) whenever `git status --porcelain` is not empty. A dirty build cannot be traced to code a panelist can read. If the only build available is dirty, stop and commit/tag first (this is the team's job, not the presenter's on the day).
@@ -28,7 +28,7 @@
 
 | Variable | Demo value | Why |
 |---|---|---|
-| `VITE_SUPABASE_URL` | empty | No live database exists yet. Do not connect a database during a demo. |
+| `VITE_SUPABASE_URL` | empty | The live pilot database (set up and tested 21/12/2026) is for the pilot only. Do not connect a database during a demo. |
 | `VITE_SUPABASE_ANON_KEY` | empty | Same. Never a service key. |
 | `VITE_TELEMETRY` | `mock` | Statistics stay in browser memory and nothing is sent, so section 2.2 can show the consent question and the "Anonymous recording" badge. Without it (and with no database) the build cannot record anything, so since 15/12/2026 the consent screen does not ask for agreement: it says plainly that nothing is recorded on this device and offers only **Continue**. |
 | `VITE_TUTOR_URL` | **Empty.** The local model failed its test on 14/12/2026 (1.4). Set `http://127.0.0.1:8787/v1/tutor` only if a later model passes | Empty = on-device tutor only (keyword search plus on-device AI semantic search over reviewed text), labelled "Answer from the information saved on this device". |
@@ -64,8 +64,8 @@ Local fallback build: `npm run fetch-model -w @solarmind/lab` (fetches the on-de
 - Browser: a **dedicated clean profile**, the same one used to preload the model (not a private window: it does not keep the preloaded model), zoom 100%, 1280×720 or larger, notifications off, bookmarks bar hidden, no other tabs.
 - Close chat apps, e-mail and anything that can pop up a name or a message.
 - Laptop on mains power; sleep off. Speakers tested (Soly speaks aloud; the mute button is in the top bar).
-- Tabs ready, in this order: (1) the lab, `https://solarmind-lab.energcoiraqit.workers.dev` (model already preloaded, see 1.3), (2) `https://solarmind-lab.energcoiraqit.workers.dev/stats?demo=1`, (3) the proposal budget summary 04-budget.md (internal, not published) section 1, (4) [CHILD-SAFEGUARDING.md](../CHILD-SAFEGUARDING.md) section 6.
-- A printed one-page note card: the commit id, the test count, the red-team numbers (if any), US$99,085, 600 / 200 / 10 / ~50, 3/1–14/1/2027.
+- Tabs ready, in this order: (1) the lab, `https://solarmind-lab.energcoiraqit.workers.dev` (model already preloaded, see 1.3), (2) `https://solarmind-lab.energcoiraqit.workers.dev/stats?demo=1`, (3) the proposal budget summary [04-budget.md](../proposal/04-budget.md) section 1, (4) [CHILD-SAFEGUARDING.md](../CHILD-SAFEGUARDING.md) section 6.
+- A printed one-page note card: the commit id, the test count, the red-team numbers (if any), US$99,085, 600 / 200 / 10 / ~50, Pilot 0: one day, Erbil, [TO CONFIRM: date], no later than 14/1/2027.
 - A timer visible to the presenter.
 
 ---
@@ -77,7 +77,7 @@ Clicks are in **bold**, words to say are in quotes. Labels are the English inter
 ### 2.1 Minutes 0–2: the problem and honest status
 - Screen: the lab start screen in English (language button at the top, or `?lang=en`).
 - Say: "Iraq's grid supplies about 18 GW against a peak that could pass 34 GW (IEA 2025), so rooftop solar with batteries and generators is spreading fast. Beginners cannot safely learn by making mistakes on live hybrid systems. This lab lets 15–24-year-old vocational trainees practise those mistakes in a simulation."
-- Say: "Honest status: this is a working prototype. It has **not** been piloted yet. Pilot 0 is 3/1–14/1/2027 in Erbil, with university students aged 18–24. The school phase with ages 15–17 waits for the ethics approval and official permissions. The repository is public since 16/12/2026 at https://github.com/energcoiraqit-del/SolarMind-XR."
+- Say: "Honest status: this is a working prototype. It has **not** been piloted yet. Pilot 0 is one pilot day at a university in Erbil, no later than 14/1/2027, with university students aged 18–24. The school phase with ages 15–17 waits for the ethics approval and official permissions. The repository is public since 16/12/2026 at https://github.com/energcoiraqit-del/SolarMind-XR."
 
 ### 2.2 Minutes 2–4: age gate and consent
 - **Choose your age → Under 15 → Next.** Say: "Under 15 is not a target group. They get explore mode only: nothing is recorded, no class code, no gender question, no text box for the tutor."
@@ -164,7 +164,7 @@ Clicks are in **bold**, words to say are in quotes. Labels are the English inter
    "This demo runs commit [COMMIT], shown in About as `lab-0.1.0+[COMMIT]` with no `-dirty` suffix. The build adds `-dirty` whenever the working tree is not clean, and every recorded session carries that version, so pilot data can be matched to a build. Today's demo records nothing (no-database demo build)."
 
 3. **Where is your pilot data?**
-   "We do not have any yet. Pilot 0 is 3/1–14/1/2027 in Erbil with university students aged 18–24, report target 22/1/2027; the school phase with ages 15–17 is postponed until the ethics approval and official permissions. The protocol is pre-registered in `docs/proposal/10-pilot-protocol.md`: a fixed 8-question form before and after, paired by class and an anonymous learner number. We will call the results 'promising' only if the median gain has a 95% CI above 0 and the normalised gain is at least 0.3. n, pre/post and gain: **[AFTER PILOT]**. If the threshold is not met, we report the results as they are."
+   "We do not have any yet. Pilot 0 is one pilot day at a university in Erbil, no later than 14/1/2027, with university students aged 18–24, report target 22/1/2027; the school phase with ages 15–17 is postponed until the ethics approval and official permissions. The protocol is pre-registered in `docs/proposal/10-pilot-protocol.md`: a fixed 8-question form before and after the lab on the same day, paired by class code and an anonymous seat number. So it measures immediate learning only; a delayed follow-up is planned in the grant period. We will call the results 'promising' only if the median gain has a 95% CI above 0 and the normalised gain is at least 0.3. n, pre/post and gain: **[AFTER PILOT]**. If the threshold is not met, we report the results as they are."
 
 4. **Show us the AI working offline.**
    Say: "The on-device tutor, including its small AI search model, works offline once the model is cached; I can switch off Wi-Fi and ask a question in other words. It finds reviewed text; it does not generate answers. We tested the generative 1.5B model on a CPU laptop on 14/12/2026 and it failed our gate (red-team 92.6% against 95%, median about 17–18 s against 8 s), so we do not show it and learners do not use it." Read the numbers from the report; never estimate them aloud.

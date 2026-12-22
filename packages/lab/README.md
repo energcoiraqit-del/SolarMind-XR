@@ -121,7 +121,7 @@ Hard-coded Arabic still remains in a few scene files (for example `scene/Station
 ## Licences
 
 - **Code:** MIT (root [LICENSE](../../LICENSE)).
-- **Educational content:** the lesson content in `src/content/**` (cards, explanations, scenarios, quiz, tutor and interface wording) and the explainer pages in `public/explainers/**` are licensed under **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**, attribution "Renewable Energy Power of Iraq / SolarMind-XR". See [curricula/LICENSE.md](../../curricula/LICENSE.md).
+- **Educational content:** the lesson content in `src/content/**` (cards, explanations, scenarios, quiz, tutor and interface wording) and the explainer pages in `public/explainers/**` are licensed under **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**, attribution "TAQAT ALIRAQ ALMUTAJADEDA COMPANY / SolarMind-XR". See [curricula/LICENSE.md](../../curricula/LICENSE.md).
 - **Team photos and textures:** CC BY 4.0, see [ASSET-CREDITS.md](ASSET-CREDITS.md).
 - **Logo** (`public/brand/`): trademark, not open-licensed.
 - **Third-party components** (three, drei, fiber, xr, React, Cairo font, Anatomy kit runtime): see [NOTICE.md](../../NOTICE.md).

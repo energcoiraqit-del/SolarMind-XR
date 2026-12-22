@@ -2,7 +2,7 @@
 
 The process follows [../PRIVACY.md](../PRIVACY.md) and [../CHILD-SAFEGUARDING.md](../CHILD-SAFEGUARDING.md). Children under 15 are never recruited; if one opens the lab, it runs in explore mode only, records nothing and shows no code, consent or gender question.
 
-## 1/2027 pilot (3/1–14/1/2027, Erbil): university students aged 18–24 only
+## Pilot 0 (one pilot day, Erbil, [TO CONFIRM: date], no later than 14/1/2027): university students aged 18–24 only
 
 These are the papers in use. Adults consent for themselves: no guardian form and no child-ethics committee are needed for them.
 

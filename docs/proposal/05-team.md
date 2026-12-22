@@ -4,39 +4,39 @@
 
 The REOI gives 30 of 100 points to "suitability of the team and key personnel". Each person reports their own age bracket and gender. Do not adjust them to fit.
 
-**Team today:** three core people at TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD (trading as Renewable Energy Power of Iraq / Energco), a company registered in Iraq with its registered office in Baghdad (Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments) and branches in Erbil, Baghdad and Fallujah, plus two company staff at the Baghdad office and the Fallujah branch (section 1.6, added 13/12/2026, written consent pending).
-- The project is supervised by Dr. Bilal M. Eid (PhD, renewable energy and smart grid; former assistant professor) and led day to day by the project lead [name withheld until written consent], who built the lab.
-- The project lead and the IT lead are engineering graduates from 2025 with field experience.
-- A Baghdad office staff member [name withheld until written consent] (Baghdad) [consent to be named: TO CONFIRM] and a Fallujah branch staff member [name withheld until written consent] (Fallujah) [consent to be named: TO CONFIRM] give the project a presence in three governorates: Erbil, Baghdad and Anbar (Fallujah).
-- The grant funds the project lead role (line P6) and the roles marked GAP below, plus stipends for about 50 ambassadors (section 1.9; see 04-budget.md (internal, not published)).
+**Team today:** three core people at TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD, a company registered in Iraq with its registered office in Baghdad (Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments) and branches in Erbil, Baghdad and Fallujah, plus two company staff at the Baghdad office and the Fallujah branch (section 1.6, added 13/12/2026, written consent pending).
+- The project is supervised by Dr. Bilal EID (PhD, renewable energy and smart grid; former assistant professor) and led day to day by [name withheld until written consent], who built the lab.
+- The project lead and the technical lead are engineering graduates from 2025 with field experience.
+- [name withheld until written consent] (Baghdad) [consent to be named: TO CONFIRM] and [name withheld until written consent] (Fallujah) [consent to be named: TO CONFIRM] give the project a presence in three governorates: Erbil, Baghdad and Anbar (Fallujah).
+- The grant funds the project lead role (line P6) and the roles marked GAP below, plus stipends for about 50 ambassadors (section 1.9; see [04-budget.md](04-budget.md)).
 
 ## 1. Core team
 
 ### 1.1 Founder and principal supervisor (principal investigator)
 | Field | Entry |
 |---|---|
-| Name | Dr. Bilal M. Eid |
+| Name | Dr. Bilal EID |
 | Role | Founder and principal supervisor of SolarMind-XR. He had the original idea. He reviews and approves the scientific and technical content, chairs the quarterly review, and signs the reports to UNICEF. As the legal manager or authorised signatory of the Iraqi applicant company (see "Link to the applicant" below) he signs the contract, the safeguarding, anti-fraud and conflict-of-interest policies and the financial documents, and he handles the project's finance and company papers. Day-to-day delivery is led by the project lead (1.2). |
 | Position | Manager, Energco consultation company (Istanbul and Erbil), since 6/2022 (as listed in his CV) |
-| Link to the applicant | Legal manager or authorised signatory of the Iraqi applicant company, TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD (trading as Renewable Energy Power of Iraq / Energco; registered office: Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments). He signs for the company and handles finance and company papers (statement of the project team, 13/12/2026). [TO CONFIRM: attach the Iraqi registration certificate and the signatory authorisation, with English translations.] The Istanbul/Erbil consultation company is **not** the applicant. |
+| Link to the applicant | Legal manager or authorised signatory of the Iraqi applicant company, TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD(registered office: Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments). He signs for the company and handles finance and company papers (statement of the project team, 13/12/2026). [TO CONFIRM: attach the Iraqi registration certificate and the signatory authorisation, with English translations.] The Istanbul/Erbil consultation company is **not** the applicant. |
 | Education | PhD, Renewable Energy and Smart Grid, University of Malaya, Malaysia (2012–2016). M.Sc., Electrical Energy and Power Systems, University of Malaya (2009–2011). B.Sc., Electrical Engineering (Power and Machines), Sana'a University (2003–2008) |
 | Teaching and research | Assistant Professor, Hasan Kalyoncu University, Gaziantep, Türkiye (2017–2022): taught power electronics, power systems and renewable energy; worked on curriculum development and ABET accreditation. Head of the university's built-environment research and innovation centre (2019–2020). Postdoctoral fellow, then research assistant, University of Malaya (2010–2017): smart-grid and PV projects. Scopus h-index 8. |
 | Evaluation and funding | Expert evaluator for the European Commission, Erasmus+ capacity-building projects (2022–2024). Principal investigator on a TUBITAK 1002 grant (2019–2020). Secured US$40,000 for student technology projects (Teknofest 2024). |
 | Youth programmes | Designed mentorship and capacity-building programmes for students and young professionals with GIZ, Spark, Bina and IOM. Founder and president of the Technology Entrepreneurs Community, Istanbul (2024–present). |
 | Experience | 15+ years in academia, research and industry |
-| Time on project | 10% FTE (supervision), **in-kind** (not charged to the grant; see 04-budget.md (internal, not published) section 3) |
+| Time on project | 10% FTE (supervision), **in-kind** (not charged to the grant; see [04-budget.md](04-budget.md) section 3) |
 | Age bracket / gender | [TO FILL] / [TO FILL] |
 | Consent to be named | Given in writing (WhatsApp message to the project lead, 12/12/2026); a signed consent letter will be attached at submission |
 | CV | Attached separately at submission (the version attached will have personal contact details and date of birth removed) |
 | Owns in the workplan | Scientific quality and content approval; the quarterly review; partner and university relations; sign-off of reports and finance |
 
-### 1.2 Project lead and technical lead (day-to-day delivery)
+### 1.2 Project lead (day-to-day delivery)
 | Field | Entry |
 |---|---|
-| Name | Project lead [name withheld until written consent] |
-| Role | Project lead for day-to-day delivery and technical lead. He designed and built the SolarMind-XR lab (content, scenarios, tutor rules) and is the solar engineering reviewer. He reports to the principal supervisor (1.1). |
+| Name | [name withheld until written consent] |
+| Role | Project lead for day-to-day delivery. He designed and built the SolarMind-XR lab (content, scenarios, tutor rules) and is the solar engineering reviewer. He reports to the principal supervisor (1.1). |
 | Position | Site engineer, Energco (about 1.5 years) |
-| Education | B.Sc. Electrical Power Techniques Engineering, an Iraqi public university, 2025 |
+| Education | B.Sc. Electrical Power Techniques Engineering, Technical Engineering College of Mosul, Northern Technical University, 2025 |
 | Certificates | Solar Energy International (SEI, USA): two certificates, grid-direct PV and battery-based PV ([COURSE CODES AND CERTIFICATE LINKS: TO ATTACH]) |
 | Field record | About 40 solar systems installed: about 1.25 MWp of PV in total, and about 800 kWh of battery energy storage (BESS) |
 | Training | Training programme with GIZ ([ROLE AND YEAR: TO CONFIRM]) |
@@ -48,11 +48,11 @@ The REOI gives 30 of 100 points to "suitability of the team and key personnel". 
 ### 1.3 IT and communications
 | Field | Entry |
 |---|---|
-| Name | IT lead [name withheld until written consent] |
+| Name | [name withheld until written consent] |
 | Role | IT, hosting and accounts; outreach and communication materials |
 | Position | Head of IT, Energco (about 1 year) |
-| Education | B.Sc. Electronics Engineering, Systems and Control Department, an Iraqi public university, 2025 |
-| Time on project | 50% FTE, **in-kind** (pay does not fit under the cap; see 04-budget.md (internal, not published)) |
+| Education | B.Sc. Electronics Engineering, Systems and Control Department, Ninevah University, 2025 |
+| Time on project | 50% FTE, **in-kind** (pay does not fit under the cap; see [04-budget.md](04-budget.md)) |
 | Integrity focal point | Named integrity focal point under the [anti-fraud policy](../ANTI-FRAUD.md) (decision of 14/12/2026). He is not the payment approver |
 | Age bracket / gender | [TO FILL] / [TO FILL] |
 | CV / LinkedIn | [CV LINK] |
@@ -121,7 +121,7 @@ Added 13/12/2026 at the request of the project lead. Both are Energco staff. **T
 #### 1.6.1 Operations and pilot coordination, Baghdad
 | Field | Entry |
 |---|---|
-| Name | Baghdad office staff member [name withheld until written consent] [TO CONFIRM: English spelling of the full name] [consent to be named: TO CONFIRM] |
+| Name | [name withheld until written consent] [consent to be named: TO CONFIRM] |
 | Position | Project manager, Energco Baghdad office |
 | Proposed role | Operations and pilot coordination in Baghdad: contact with schools and vocational centres, session logistics, paper consent forms kept by the school, local scheduling. Not a technical or content role |
 | Education / experience | [TO CONFIRM: degree, years of project-management experience] |
@@ -134,7 +134,7 @@ Added 13/12/2026 at the request of the project lead. Both are Energco staff. **T
 #### 1.6.2 Field engineer, Fallujah branch (Anbar)
 | Field | Entry |
 |---|---|
-| Name | Fallujah branch staff member [name withheld until written consent] [TO CONFIRM: English spelling of the full name] [consent to be named: TO CONFIRM] |
+| Name | [name withheld until written consent] [consent to be named: TO CONFIRM] |
 | Position | Engineer, Energco Fallujah branch |
 | Proposed role | Field engineer for Anbar: technical support at partner sites, support to ambassadors and centre teachers during sessions, and a second technical review of item cards and scenarios against real installations |
 | Education / experience | [TO CONFIRM: degree, university, year, field record] |
@@ -147,7 +147,7 @@ Added 13/12/2026 at the request of the project lead. Both are Energco staff. **T
 ### 1.7 Safeguarding focal point (no deputy at this stage)
 | Field | Entry |
 |---|---|
-| Focal point | **[name withheld until written consent]**, named by the project lead on 14/12/2026 [TO CONFIRM: English spelling, role in the company, written consent, background check]. The focal point **must not be Dr. Bilal M. Eid or the project lead [name withheld until written consent]**, so that reports do not go to the people in charge of the project and its delivery. |
+| Focal point | **[name withheld until written consent]** ([الاسم محجوب حتى الموافقة المكتوبة]), named by the project lead on 14/12/2026 [TO CONFIRM: English spelling, role in the company, written consent, background check]. The focal point **must not be Dr. Bilal EID or [name withheld until written consent]**, so that reports do not go to the people in charge of the project and its delivery. |
 | Deputy | Not appointed at this stage (decision of 14/12/2026); a concern about the focal point goes directly to UNICEF |
 | Training | Recommended (UNICEF recommendation): UNICEF Agora PSEA course (free; https://agora.unicef.org/course/info.php?id=7380; Arabic version: [TO CONFIRM]) [DATE: TO CONFIRM]; training by the child-protection advisor (1.5) |
 | Ambassadors | Handles any concern about an ambassador (section 1.9) |
@@ -156,9 +156,9 @@ Added 13/12/2026 at the request of the project lead. Both are Energco staff. **T
 ### 1.8 Finance and administration
 | Field | Entry |
 |---|---|
-| Responsible | Dr. Bilal M. Eid signs and handles finance and company papers (see 1.1) |
+| Responsible | Dr. Bilal EID signs and handles finance and company papers (see 1.1) |
 | Bookkeeping | [NAME: TO CONFIRM] (may be in-kind from the company). Two signatures are recommended for large payments |
-| Integrity focal point | the IT lead [name withheld until written consent] (see 1.3) |
+| Integrity focal point | [name withheld until written consent] (see 1.3) |
 | Owns | Grant ledger, quarterly reports, audit (line F1) |
 
 ### 1.9 Ambassadors (about 50; no names in this document)
@@ -183,7 +183,7 @@ Added 14/12/2026, following the director's decision of 13/12/2026 and [07-workpl
 |---|---|---|---|
 | AI safety / ML evaluation | The tutor gives electrical-safety information to minors | Contract an engineer (P5) plus an external red-team (A2) | Month 1 (the evaluation set starts before submission) |
 | Pedagogy / TVET | Test validity and curriculum fit | Recruit a TVET teacher (P3) plus a TVET advisor | Month 1 |
-| Safeguarding | Work with 15–17-year-olds (school phase, after ethics approval and official permissions); ~50 ambassadors in contact with learners | Focal point named (14/12/2026; [TO CONFIRM] consent; background check recommended); no deputy at this stage; recommended ambassador checks and briefing (S3, S5) | **Focal point and policies before Pilot 0 (3/1/2027)**; ambassadors before their first session |
+| Safeguarding | Work with 15–17-year-olds (school phase, after ethics approval and official permissions); ~50 ambassadors in contact with learners | Focal point named (14/12/2026; [TO CONFIRM] consent; background check recommended); no deputy at this stage; recommended ambassador checks and briefing (S3, S5) | **Focal point and policies before Pilot 0 (the pilot day, [TO CONFIRM: date])**; ambassadors before their first session |
 | Ambassadors | Reach of 600 supervised trainees by Month 9 | About 50 in two waves (section 1.9) | Months 2–7 |
 | Software engineering depth | Small core team; no named software or AI engineer yet | Contracted part-time developer and AI reviewer (1.5) before submission; lead developer (P1) in month 1 | Before submission / month 1 |
 
@@ -201,8 +201,8 @@ Added 14/12/2026, following the director's decision of 13/12/2026 and [07-workpl
 
 | Role | Backup |
 |---|---|
-| Principal supervisor (Dr. Bilal M. Eid) | the project lead [name withheld until written consent] for delivery; a company deputy for signatures [TO CONFIRM]; all decisions and credentials documented in the repo wiki and a shared vault |
-| Lead developer | Project lead [name withheld until written consent] and the AI/ML engineer (P5) for urgent fixes; the code is public, documented and tested |
+| Principal supervisor (Dr. Bilal EID) | [name withheld until written consent] for delivery; a company deputy for signatures [TO CONFIRM]; all decisions and credentials documented in the repo wiki and a shared vault |
+| Lead developer | [name withheld until written consent] and the AI/ML engineer (P5) for urgent fixes; the code is public, documented and tested |
 | AI/ML engineer | The tutor falls back to on-device retrieval only, which needs no server |
 | Pilot coordinator | The project lead; the centre's own teacher at each partner site |
 | Safeguarding focal point | No deputy at this stage: a concern about the focal point, or raised while she is absent, goes directly to UNICEF; a deputy may be named later [TO CONFIRM] |
@@ -211,25 +211,25 @@ Added 14/12/2026, following the director's decision of 13/12/2026 and [07-workpl
 ## 5. Organisation chart
 
 ```
-                 Founder and principal supervisor: Dr. Bilal M. Eid
-                 Project and technical lead: [name withheld until written consent]    IT and communications: [name withheld until written consent]
+                 Founder and principal supervisor: Dr. Bilal EID
+                 Project lead: [name withheld until written consent]    Technical lead: [name withheld until written consent]
                  |          |           |              \
    Lead developer   AI/ML engineer   Curriculum     Pilot & M&E coordinator
                                       designer               |
                                                       ~50 ambassadors (two waves), with the centre teachers
                                                              |
-                                  Branch staff: Baghdad office staff member (operations) [name withheld until written consent],
-                                                Fallujah branch staff member (field engineer) [name withheld until written consent]
+                                  Branch staff: [name withheld until written consent] (Baghdad operations),
+                                                [name withheld until written consent] (Fallujah field engineer)
                                   [consent to be named: TO CONFIRM for both]
 
    Independent of delivery line:  Safeguarding focal point (no deputy at this stage)
-   Integrity focal point (anti-fraud): the IT lead [name withheld until written consent]
+   Integrity focal point (anti-fraud): [name withheld until written consent]
    Advisors (letters of support): TVET, child protection, open source/AI, electrical safety, ethics
 ```
 
 ## 6. Governance and conflict of interest
 
-- **Who decides.** The principal supervisor (Dr. Bilal M. Eid) approves scientific content, reports and finance, and signs for the company. The project lead decides day-to-day delivery. Changes to the curriculum, the tutor guardrails or the data policy need sign-off from the relevant advisor.
+- **Who decides.** The principal supervisor (Dr. Bilal EID) approves scientific content, reports and finance, and signs for the company. The project lead ([name withheld until written consent]) decides day-to-day delivery. Changes to the curriculum, the tutor guardrails or the data policy need sign-off from the relevant advisor.
 - **The conflict of interest with Energco's commercial business.** Energco sells solar services and equipment. To keep the DPG neutral:
   1. No manufacturer or Energco brand, model number, logo or QR code appears in the lab. The company name appears only on the "About" screen.
   2. Trainees' data is never used for marketing, and Energco never receives contact details. The app collects none.

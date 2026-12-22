@@ -36,7 +36,7 @@ SolarMind-XR runs **before** physical kits, not instead of them. A trainee who h
 - No full electrical solver in the lab yet. The scenarios use simplified, test-backed maths. The older `packages/physics-engine` solver is not yet connected to the lab.
 - No offline mode yet.
 - No generative (chat) tutor for learners. The on-device tutor is AI semantic search plus keyword search over reviewed text, and always answers with a reviewed passage; a generative open model is only a gated research track for adults (no-go on 14/12/2026).
-- No evidence of learning gains yet. The pilot runs on 3/1–14/1/2027.
+- No evidence of learning gains yet. Pilot 0 is one pilot day in Erbil ([TO CONFIRM: date], no later than 14/1/2027) and will show immediate same-day pre/post gain only.
 - A small team compared with funded competitors.
 
 ## Sources (accessed 12/12/2026)

@@ -2,7 +2,7 @@
 
 > Arabic translation: [ANTI-FRAUD.ar.md](ANTI-FRAUD.ar.md) (the English text is the reference).
 
-**Company (legal name):** TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD, trading as Renewable Energy Power of Iraq ("Energco")
+**Company (legal name):** TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD
 **Registered office:** Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments
 **Project:** SolarMind-XR
 
@@ -10,8 +10,8 @@
 |---|---|
 | Version | 0.2 (DRAFT, not yet adopted) |
 | Drafted / revised | 12/12/2026 / 16/12/2026 |
-| Adopted by (director) | **Dr. Bilal M. Eid**, director [TO CONFIRM: exact title], signature **[ ]**, date **[ / / ]** |
-| Integrity focal point | **the IT lead [name withheld until written consent]** |
+| Adopted by (director) | **Dr. Bilal EID**, Authorized Director, signature **[ ]**, date **[ / / ]** |
+| Integrity focal point | **[name withheld until written consent]**, IT lead |
 | Next review | 12 months after adoption, or after any confirmed case |
 
 > **Status.** Draft. It takes effect when the director signs it, together with the [child-safeguarding policy](CHILD-SAFEGUARDING.md) and the [conflict-of-interest policy](CONFLICT-OF-INTEREST.md). Not yet reviewed by a lawyer. It follows the **UNICEF Policy on Anti-Fraud and Corruption (POLICY/DFAM/2025/001)** and the UNICEF General Terms and Conditions. Where a UNICEF agreement sets stricter rules, the agreement wins.
@@ -58,7 +58,7 @@ This policy applies to the company's directors, staff, contractors, consultants 
 ## 6. Reporting a concern
 
 - Anyone can report a suspicion in good faith; proof is not needed.
-- **Channels:** the integrity focal point **[CONTACT: TO FILL]**; the director **[CONTACT: TO FILL]** (unless the concern is about the director); an anonymous channel **[TO FILL]**.
+- **Channels:** the integrity focal point, [name withheld until written consent], and the director, both through **energcoiraq@gmail.com** (a concern about the director goes to the integrity focal point or to UNICEF only); reports without a name are accepted at the same address, or directly to UNICEF OIAI (below).
 - **UNICEF:** for UNICEF-funded work, the company reports any suspected or confirmed fraud or corruption to the UNICEF Office of Internal Audit and Investigations (OIAI) at **integrity1@unicef.org**. Anyone may also report there directly, including anonymously. [TO CONFIRM: any further channel named in the UNICEF agreement.]
 - **No retaliation** against anyone who reports in good faith. A knowingly false report is a disciplinary matter.
 - The reporter's identity is shared only with those who must know.
@@ -81,8 +81,8 @@ This policy applies to the company's directors, staff, contractors, consultants 
 
 | | Name | Signature | Date |
 |---|---|---|---|
-| Director | **Dr. Bilal M. Eid** | **[ ]** | **[ / / ]** |
-| Integrity focal point | **the IT lead [name withheld until written consent]** | **[ ]** | **[ / / ]** |
+| Director | **Dr. Bilal EID** | **[ ]** | **[ / / ]** |
+| Integrity focal point | **[name withheld until written consent]** | **[ ]** | **[ / / ]** |
 
 **Acknowledgement** (one per person, kept on file):
 

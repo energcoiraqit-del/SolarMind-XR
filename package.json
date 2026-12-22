@@ -4,7 +4,7 @@
   "private": true,
   "description": "Open-source physics-based WebXR Digital Twin and Socratic Tutor for comprehension-based youth training in hybrid solar PV, LiFePO4 storage and generator integration.",
   "license": "MIT",
-  "author": "TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD (trading as Renewable Energy Power of Iraq)",
+  "author": "TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD",
   "type": "module",
   "workspaces": [
     "packages/*"

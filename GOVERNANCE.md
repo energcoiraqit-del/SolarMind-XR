@@ -4,19 +4,19 @@
 
 ## Ownership
 
-SolarMind-XR is developed and copyrighted by **TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD**, trading as Renewable Energy Power of Iraq (طاقة العراق المتجددة, "Energco"), a private company registered in Iraq (registered office: Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments). The code is released under the MIT licence and the educational content under CC BY 4.0, so anyone may use, adapt and redistribute them. The company name and logo are trademarks and are not covered by these licences.
+SolarMind-XR is developed and copyrighted by **TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD**, a private company registered in Iraq (registered office: Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments). The code is released under the MIT licence and the educational content under CC BY 4.0, so anyone may use, adapt and redistribute them. The company name and logo are trademarks and are not covered by these licences.
 
 ## Roles
 
 | Role | Who | Responsibilities |
 |---|---|---|
-| Director and principal supervisor | **Dr. Bilal M. Eid** | Approves scientific and technical content; signs the policies, the contract, the reports to UNICEF and the financial documents |
-| Project lead (project and technical lead) | **the project lead [name withheld until written consent]** | Roadmap, releases, day-to-day decisions, UNICEF reporting (drafts for the director's signature) |
+| Director and principal supervisor | **Dr. Bilal EID** | Approves scientific and technical content; signs the policies, the contract, the reports to UNICEF and the financial documents |
+| Project lead | **[name withheld until written consent]** | Roadmap, releases, day-to-day decisions, UNICEF reporting (drafts for the director's signature) |
 | Maintainers | **[NAMES: TO FILL]** | Review and merge pull requests, triage issues, keep CI green |
 | Content reviewer (qualified electrical engineer) | **[NAME: TO FILL]** | Approves engineering content in lessons, scenarios and explainers |
 | Safeguarding and PSEA focal point | **[name withheld until written consent]** [TO CONFIRM: written consent and background check] | See [docs/CHILD-SAFEGUARDING.md](docs/CHILD-SAFEGUARDING.md); must approve changes affecting minors, consent or the tutor. **No deputy at this stage (decision of 14/12/2026):** a concern about the focal point herself goes directly to UNICEF ([UNICEF Iraq reporting contact: TO CONFIRM], see CHILD-SAFEGUARDING section 6) |
-| Integrity focal point (anti-fraud) | **the IT lead [name withheld until written consent]** | Receives fraud and conflict-of-interest reports under [docs/ANTI-FRAUD.md](docs/ANTI-FRAUD.md) |
-| Data protection lead | **the IT lead [name withheld until written consent]** [TO CONFIRM] | Owns [docs/PRIVACY.md](docs/PRIVACY.md) and [docs/DPIA.md](docs/DPIA.md); must approve any change to data collection |
+| Integrity focal point (anti-fraud) | **[name withheld until written consent]** | Receives fraud and conflict-of-interest reports under [docs/ANTI-FRAUD.md](docs/ANTI-FRAUD.md) |
+| Data protection lead | **[name withheld until written consent]** [TO CONFIRM] | Owns [docs/PRIVACY.md](docs/PRIVACY.md) and [docs/DPIA.md](docs/DPIA.md); must approve any change to data collection |
 | Contributors | anyone | See [CONTRIBUTING.md](CONTRIBUTING.md) |
 
 Two signatures are recommended for large payments.

@@ -2,17 +2,17 @@
 
 > Arabic translation for staff and partners: [CHILD-SAFEGUARDING.ar.md](CHILD-SAFEGUARDING.ar.md) (the English text remains the reference).
 
-**SolarMind-XR**, TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD (trading as Renewable Energy Power of Iraq)
+**SolarMind-XR**, TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD
 
 | | |
 |---|---|
 | Version | 0.2 (DRAFT, not yet adopted); shortened on 16/12/2026 to the UNICEF conditions plus the few items needed to carry them out |
 | First drafted | 12/12/2026 |
 | Registered office | Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments |
-| Adopted by (director) | **Dr. Bilal M. Eid**, director of the applicant company [TO CONFIRM: exact title], signature **[ ]**, date **[ / / ]** |
+| Adopted by (director) | **Dr. Bilal EID**, Authorized Director of the applicant company, signature **[ ]**, date **[ / / ]** |
 | Next review | 12 months after adoption, after any incident, and before any new kind of activity |
 
-> **Status.** This is a draft. It takes effect when the director signs it, and it is signed before the first pilot session. The pilot of 3/1–14/1/2027 in Erbil is with **university students aged 18–24 only**. The school pilot (ages 15–17) is **postponed** until the independent ethics approval and the official permissions are complete [TO CONFIRM: date]; the project's aim to reach children and young people during the funded 12 months stays, with the school phase after approval.
+> **Status.** This is a draft. It takes effect when the director signs it, and it is signed before the pilot day. Pilot 0 (one day, Erbil, [TO CONFIRM: date], no later than 14/1/2027) is with **university students aged 18–24 only**. The school pilot (ages 15–17) is **postponed** until the independent ethics approval and the official permissions are complete [TO CONFIRM: date]; the project's aim to reach children and young people during the funded 12 months stays, with the school phase after approval.
 
 **Basis.** UNICEF requires the company to have its own safeguarding policy, **no less stringent than UNICEF's Safeguarding Policy (2025)**, with a code of conduct for staff, contractors and volunteers ([UNICEF Safeguarding Policy](https://www.unicef.org/documents/safeguarding-policy), para. 6), to take all appropriate measures to prevent sexual exploitation and abuse, and to report incidents to UNICEF ([UNICEF General Terms and Conditions](https://www.unicef.org/supply/media/23451/file/UNICEF-GTCs-Services-10-Mar-2025.pdf), clauses 2.12, 7.7 and 7.8). Where the UNICEF agreement is stricter than this policy, the agreement applies. This policy sits alongside the company's [anti-fraud policy](ANTI-FRAUD.md) and [conflict-of-interest policy](CONFLICT-OF-INTEREST.md).
 
@@ -62,8 +62,8 @@ UNICEF recommends risk-based screening ([UNICEF Safeguarding Policy](https://www
 
 | Role | Name | Contact |
 |---|---|---|
-| Safeguarding and PSEA focal point | **[name withheld until written consent]** [TO CONFIRM: English spelling, written consent] | **[PHONE OR MESSAGING APP / EMAIL: TO FILL]** |
-| Senior manager responsible (director) | **Dr. Bilal M. Eid** | **[ ]** |
+| Safeguarding and PSEA focal point | **[name withheld until written consent]** ([الاسم محجوب حتى الموافقة المكتوبة]) [TO CONFIRM: English spelling, written consent] | **[PHONE OR MESSAGING APP / EMAIL: TO FILL]** |
+| Senior manager responsible (director) | **Dr. Bilal EID** | **[ ]** |
 
 The focal point is neither the director nor the project lead. There is **no deputy** at this stage: a concern about the focal point is reported **directly to UNICEF** within 24 hours (section 7). The focal point receives reports, keeps the confidential incident log, and liaises with UNICEF and with referral services.
 
@@ -93,7 +93,7 @@ The channels are explained to every participant in the consent papers.
 ## 8. Disclosure and referral
 
 - Safety first. Listen calmly, do not ask leading questions, do not investigate, and do not promise secrecy. The focal point, not the trainer, decides on referral.
-- Referral to child-protection and GBV services is coordinated with UNICEF, using the [referral directory](safeguarding/referral-directory.md). The section for the pilot city is verified with the local child-protection coordination and UNICEF before the first pilot day (2/1/2027), re-verified every 6 months, and a paper copy is at every session.
+- Referral to child-protection and GBV services is coordinated with UNICEF, using the [referral directory](safeguarding/referral-directory.md). The section for the pilot city is verified with the local child-protection coordination and UNICEF before the pilot day (by the day before it [TO CONFIRM: date]), re-verified every 6 months, and a paper copy is at every session.
 - Referrals are confidential and share the minimum information.
 
 ## 9. Investigation and corrective action (UNICEF condition)

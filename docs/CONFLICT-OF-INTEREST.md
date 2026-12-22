@@ -2,7 +2,7 @@
 
 > Arabic translation: [CONFLICT-OF-INTEREST.ar.md](CONFLICT-OF-INTEREST.ar.md) (the English text is the reference).
 
-**Company (legal name):** TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD, trading as Renewable Energy Power of Iraq ("Energco")
+**Company (legal name):** TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD
 **Registered office:** Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments
 **Project:** SolarMind-XR
 
@@ -10,7 +10,7 @@
 |---|---|
 | Version | 0.2 (DRAFT, not yet adopted) |
 | Drafted / revised | 12/12/2026 / 16/12/2026 |
-| Adopted by (director) | **Dr. Bilal M. Eid**, director [TO CONFIRM: exact title], signature **[ ]**, date **[ / / ]** |
+| Adopted by (director) | **Dr. Bilal EID**, Authorized Director, signature **[ ]**, date **[ / / ]** |
 | Next review | 12 months after adoption |
 
 > **Status.** Draft. It takes effect when the director signs it, together with the [child-safeguarding policy](CHILD-SAFEGUARDING.md) and the [anti-fraud policy](ANTI-FRAUD.md). Not yet reviewed by a lawyer. Where a UNICEF agreement sets stricter rules, the agreement wins.
@@ -39,7 +39,7 @@ A conflict is not wrongdoing in itself. Hiding it is.
 
 ## 4. Commercial neutrality
 
-> **Requires the director's full acceptance before signing.** The rules in this section and in section 6 limit the company's own commercial activity.
+> **Accepted in full by the director on 22/12/2026.** The rules in this section and in section 6 limit the company's own commercial activity.
 
 1. No manufacturer or company brand, logo or product appears in the lab; the company name appears only on the "About" screen.
 2. No marketing to trainees, and trainee data is never used for marketing.
@@ -49,7 +49,7 @@ A conflict is not wrongdoing in itself. Hiding it is.
 ## 5. Declaring
 
 - Anyone with a conflict declares it in writing to the director as soon as it arises, and steps out of the decision; someone else decides. The decision is recorded.
-- The director's own conflicts are recorded in the same way, and another authorised person of the company decides [TO CONFIRM: who].
+- The director's own conflicts are recorded in the same way, and [name withheld until written consent] decides (decision of the director, 22/12/2026).
 
 ## 6. Procurement
 
@@ -66,7 +66,7 @@ A conflict is not wrongdoing in itself. Hiding it is.
 
 | | Name | Signature | Date |
 |---|---|---|---|
-| Director | **Dr. Bilal M. Eid** | **[ ]** | **[ / / ]** |
+| Director | **Dr. Bilal EID** | **[ ]** | **[ / / ]** |
 
 **Acknowledgement** (one per person, kept on file):
 
