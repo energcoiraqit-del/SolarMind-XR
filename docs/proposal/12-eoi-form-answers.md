@@ -140,7 +140,7 @@ Counted: 37 words, 231 characters.
 ```text
 [PILOT UNIVERSITY NAME, TO CONFIRM], Pilot 0 host (university in Erbil) (signed permission letter, [DATE]). [TVET TEACHER ADVISOR NAME], TVET teacher advisor (letter of support). [CHILD-PROTECTION ADVISOR NAME], child-protection advisor (letter of support).
 ```
-Counted: 30 words, 234 characters (placeholders included; recount after filling).
+Counted: 33 words, 257 characters (placeholders included; recount after filling).
 Source: [05-team.md](05-team.md) section 1.5; 11 C. A host name appears here only with the host's written agreement to be named.
 
 ### Q29. Capital and other contributions (2–150 words)
