@@ -170,7 +170,8 @@ test('Q22: every number placeholder is filled, word count within 50-150, thresho
   assert.match(q.text, /rose from 41\.7% to 74\.0%/);
   assert.match(q.text, /normalised gain 0\.53; Wilcoxon p = 0\.006/);
   assert.match(q.text, /12 trainees had both tests/);
-  assert.doesNotMatch(q.text.replace(/\[QUALITATIVE[^\]]*\]/, ''), /\[[^\]]+\]/);
+  // Host name and date are filled by hand ([TO CONFIRM: ...]); every other placeholder must be filled.
+  assert.doesNotMatch(q.text.replace(/\[QUALITATIVE[^\]]*\]/, '').replace(/\[TO CONFIRM: (?:name|date)\]/g, ''), /\[[^\]]+\]/);
   assert.equal(q.words, countWords(q.text));
   assert.ok(q.ok);
   assert.equal(q.roomForQualitative, tpl.max - q.wordsWithoutQualitative);
