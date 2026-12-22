@@ -5,7 +5,7 @@
 The REOI gives 30 of 100 points to "suitability of the team and key personnel". Each person reports their own age bracket and gender. Do not adjust them to fit.
 
 **Team today:** three core people at TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD, a company registered in Iraq with its registered office in Baghdad (Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments) and branches in Erbil, Baghdad and Fallujah, plus two company staff at the Baghdad office and the Fallujah branch (section 1.6, added 13/12/2026, written consent pending).
-- The project is supervised by Dr. Bilal Eid (PhD, renewable energy and smart grid; former assistant professor) and led day to day by [name withheld until written consent], who built the lab.
+- The project is supervised by Bilal Eid (PhD, renewable energy and smart grid; former assistant professor) and led day to day by [name withheld until written consent], who built the lab.
 - The project lead and the technical lead are engineering graduates from 2025 with field experience.
 - [name withheld until written consent] (Baghdad) [consent to be named: TO CONFIRM] and [name withheld until written consent] (Fallujah) [consent to be named: TO CONFIRM] give the project a presence in three governorates: Erbil, Baghdad and Anbar (Fallujah).
 - The grant funds the project lead role (line P6) and the roles marked GAP below, plus stipends for about 50 ambassadors (section 1.9; see [04-budget.md](04-budget.md)).
@@ -15,7 +15,7 @@ The REOI gives 30 of 100 points to "suitability of the team and key personnel". 
 ### 1.1 Founder and principal supervisor (principal investigator)
 | Field | Entry |
 |---|---|
-| Name | Dr. Bilal Eid |
+| Name | Bilal Eid |
 | Role | Founder and principal supervisor of SolarMind-XR. He had the original idea. He reviews and approves the scientific and technical content, chairs the quarterly review, and signs the reports to UNICEF. As the legal manager or authorised signatory of the Iraqi applicant company (see "Link to the applicant" below) he signs the contract, the safeguarding, anti-fraud and conflict-of-interest policies and the financial documents, and he handles the project's finance and company papers. Day-to-day delivery is led by the project lead (1.2). |
 | Position | Manager, Energco consultation company (Istanbul and Erbil), since 6/2022 (as listed in his CV) |
 | Link to the applicant | Legal manager or authorised signatory of the Iraqi applicant company, TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD(registered office: Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments). He signs for the company and handles finance and company papers (statement of the project team, 13/12/2026). [TO CONFIRM: attach the Iraqi registration certificate and the signatory authorisation, with English translations.] The Istanbul/Erbil consultation company is **not** the applicant. |
@@ -147,7 +147,7 @@ Added 13/12/2026 at the request of the project lead. Both are Energco staff. **T
 ### 1.7 Safeguarding focal point (no deputy at this stage)
 | Field | Entry |
 |---|---|
-| Focal point | **[name withheld until written consent]** ([الاسم محجوب حتى الموافقة المكتوبة]), named by the project lead on 14/12/2026 [TO CONFIRM: English spelling, role in the company, written consent, background check]. The focal point **must not be Dr. Bilal Eid or [name withheld until written consent]**, so that reports do not go to the people in charge of the project and its delivery. |
+| Focal point | **[name withheld until written consent]** ([الاسم محجوب حتى الموافقة المكتوبة]), named by the project lead on 14/12/2026 [TO CONFIRM: English spelling, role in the company, written consent, background check]. The focal point **must not be Bilal Eid or [name withheld until written consent]**, so that reports do not go to the people in charge of the project and its delivery. |
 | Deputy | Not appointed at this stage (decision of 14/12/2026); a concern about the focal point goes directly to UNICEF |
 | Training | Recommended (UNICEF recommendation): UNICEF Agora PSEA course (free; https://agora.unicef.org/course/info.php?id=7380; Arabic version: [TO CONFIRM]) [DATE: TO CONFIRM]; training by the child-protection advisor (1.5) |
 | Ambassadors | Handles any concern about an ambassador (section 1.9) |
@@ -156,7 +156,7 @@ Added 13/12/2026 at the request of the project lead. Both are Energco staff. **T
 ### 1.8 Finance and administration
 | Field | Entry |
 |---|---|
-| Responsible | Dr. Bilal Eid signs and handles finance and company papers (see 1.1) |
+| Responsible | Bilal Eid signs and handles finance and company papers (see 1.1) |
 | Bookkeeping | [NAME: TO CONFIRM] (may be in-kind from the company). Two signatures are recommended for large payments |
 | Integrity focal point | [name withheld until written consent] (see 1.3) |
 | Owns | Grant ledger, quarterly reports, audit (line F1) |
@@ -201,7 +201,7 @@ Added 14/12/2026, following the director's decision of 13/12/2026 and [07-workpl
 
 | Role | Backup |
 |---|---|
-| Principal supervisor (Dr. Bilal Eid) | [name withheld until written consent] for delivery; a company deputy for signatures [TO CONFIRM]; all decisions and credentials documented in the repo wiki and a shared vault |
+| Principal supervisor (Bilal Eid) | [name withheld until written consent] for delivery; a company deputy for signatures [TO CONFIRM]; all decisions and credentials documented in the repo wiki and a shared vault |
 | Lead developer | [name withheld until written consent] and the AI/ML engineer (P5) for urgent fixes; the code is public, documented and tested |
 | AI/ML engineer | The tutor falls back to on-device retrieval only, which needs no server |
 | Pilot coordinator | The project lead; the centre's own teacher at each partner site |
@@ -211,7 +211,7 @@ Added 14/12/2026, following the director's decision of 13/12/2026 and [07-workpl
 ## 5. Organisation chart
 
 ```
-                 Founder and principal supervisor: Dr. Bilal Eid
+                 Founder and principal supervisor: Bilal Eid
                  Project lead: [name withheld until written consent]    Technical lead: [name withheld until written consent]
                  |          |           |              \
    Lead developer   AI/ML engineer   Curriculum     Pilot & M&E coordinator
@@ -229,7 +229,7 @@ Added 14/12/2026, following the director's decision of 13/12/2026 and [07-workpl
 
 ## 6. Governance and conflict of interest
 
-- **Who decides.** The principal supervisor (Dr. Bilal Eid) approves scientific content, reports and finance, and signs for the company. The project lead ([name withheld until written consent]) decides day-to-day delivery. Changes to the curriculum, the tutor guardrails or the data policy need sign-off from the relevant advisor.
+- **Who decides.** The principal supervisor (Bilal Eid) approves scientific content, reports and finance, and signs for the company. The project lead ([name withheld until written consent]) decides day-to-day delivery. Changes to the curriculum, the tutor guardrails or the data policy need sign-off from the relevant advisor.
 - **The conflict of interest with Energco's commercial business.** Energco sells solar services and equipment. To keep the DPG neutral:
   1. No manufacturer or Energco brand, model number, logo or QR code appears in the lab. The company name appears only on the "About" screen.
   2. Trainees' data is never used for marketing, and Energco never receives contact details. The app collects none.

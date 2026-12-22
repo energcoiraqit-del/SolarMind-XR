@@ -6,7 +6,7 @@
 | Registered office | Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments. Branches: Erbil, Baghdad, Fallujah |
 | Covers | The SolarMind-XR training lab (`packages/lab`), its training statistics (`packages/impact-backend`) and the paper records of its pilots |
 | Version | 2.0, draft, 16/12/2026 (replaces version 1.x of 14/12/2026) |
-| Approved by (director) | Dr. Bilal Eid, signature **..........**, date **[ / / ]** |
+| Approved by (director) | Bilal Eid, signature **..........**, date **[ / / ]** |
 | Data protection lead | [name withheld until written consent] **[TO CONFIRM: written acceptance of the role]** |
 | Next review | Every 12 months, before the school phase starts, and whenever recording, hosting or the tutor changes |
 | Arabic text | [PRIVACY.ar.md](PRIVACY.ar.md) (this English text is the reference) |

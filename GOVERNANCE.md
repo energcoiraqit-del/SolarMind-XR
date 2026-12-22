@@ -10,7 +10,7 @@ SolarMind-XR is developed and copyrighted by **TAQAT ALIRAQ ALMUTAJADEDA COMPANY
 
 | Role | Who | Responsibilities |
 |---|---|---|
-| Director and principal supervisor | **Dr. Bilal Eid** | Approves scientific and technical content; signs the policies, the contract, the reports to UNICEF and the financial documents |
+| Director and principal supervisor | **Bilal Eid** | Approves scientific and technical content; signs the policies, the contract, the reports to UNICEF and the financial documents |
 | Project lead | **[name withheld until written consent]** | Roadmap, releases, day-to-day decisions, UNICEF reporting (drafts for the director's signature) |
 | Maintainers | **[NAMES: TO FILL]** | Review and merge pull requests, triage issues, keep CI green |
 | Content reviewer (qualified electrical engineer) | **[NAME: TO FILL]** | Approves engineering content in lessons, scenarios and explainers |

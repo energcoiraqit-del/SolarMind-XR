@@ -99,7 +99,7 @@ The company develops the lab and also evaluates it, and it intends to use the re
 
 | Role | Name | Contact |
 |---|---|---|
-| Director, signatory | Dr. Bilal Eid | **[TO FILL]** |
+| Director, signatory | Bilal Eid | **[TO FILL]** |
 | Project lead (day-to-day contact) | [name withheld until written consent] | **[TO FILL]** |
 | Safeguarding focal point | [name withheld until written consent] [TO CONFIRM] | **[TO FILL]** |
 | Data protection lead | [name withheld until written consent] [TO CONFIRM] | **[TO FILL]** |
@@ -120,7 +120,7 @@ The company develops the lab and also evaluates it, and it intends to use the re
 
 Yours sincerely,
 
-**Dr. Bilal Eid**
+**Bilal Eid**
 Authorized Director, TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD
 
 Signature: ....................................  Date: ...... / ...... / ............

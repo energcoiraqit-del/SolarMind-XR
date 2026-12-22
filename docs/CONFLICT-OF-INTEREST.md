@@ -10,7 +10,7 @@
 |---|---|
 | Version | 0.2 (DRAFT, not yet adopted) |
 | Drafted / revised | 12/12/2026 / 16/12/2026 |
-| Adopted by (director) | **Dr. Bilal Eid**, Authorized Director, signature **[ ]**, date **[ / / ]** |
+| Adopted by (director) | **Bilal Eid**, Authorized Director, signature **[ ]**, date **[ / / ]** |
 | Next review | 12 months after adoption |
 
 > **Status.** Draft. It takes effect when the director signs it, together with the [child-safeguarding policy](CHILD-SAFEGUARDING.md) and the [anti-fraud policy](ANTI-FRAUD.md). Not yet reviewed by a lawyer. Where a UNICEF agreement sets stricter rules, the agreement wins.
@@ -66,7 +66,7 @@ A conflict is not wrongdoing in itself. Hiding it is.
 
 | | Name | Signature | Date |
 |---|---|---|---|
-| Director | **Dr. Bilal Eid** | **[ ]** | **[ / / ]** |
+| Director | **Bilal Eid** | **[ ]** | **[ / / ]** |
 
 **Acknowledgement** (one per person, kept on file):
 
