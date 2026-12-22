@@ -167,7 +167,7 @@ With the measures above, the residual risk is **low** (low to medium for hosting
 | 13/12/2026 | `cohort_attempts`, withdrawal route (`withdraw_learner`, `withdrawal_log`), fairer class-code limit | project team |
 | 14/12/2026 | v0.3: college tests with adults; Supabase free tier; full data map; rule against closed or cloud AI with learners | project team |
 | 14/12/2026 | v0.4: on-device AI semantic search in the tutor (A2); no generative model with learners | project team |
-| 16/12/2026 | v0.4 revised after Dr. Bilal's decisions: 1/2027 pilot with university students aged 18–24 in Erbil only; school phase (15–17) postponed until ethics approval; follow-up survey removed (L, risk 15); generative-track rows merged (B, risk 7); operational and product items moved out (risks 28, 30; G2–G5, G8); class-code log retention corrected to 1 hour (risk 17); legal name and registered office added | project team (draft for approval) |
+| 16/12/2026 | v0.4 revised after Bilal Eid's decisions: 1/2027 pilot with university students aged 18–24 in Erbil only; school phase (15–17) postponed until ethics approval; follow-up survey removed (L, risk 15); generative-track rows merged (B, risk 7); operational and product items moved out (risks 28, 30; G2–G5, G8); class-code log retention corrected to 1 hour (risk 17); legal name and registered office added | project team (draft for approval) |
 
 **Go / no-go record** (one row per check):
 

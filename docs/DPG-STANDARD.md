@@ -2,7 +2,7 @@
 
 How SolarMind-XR meets the nine indicators of the [Digital Public Goods Standard](https://github.com/DPGAlliance/DPG-Standard/blob/main/standard.md) (version 1.1.6, 4/9/2024), with the evidence that exists **in this repository today** (12/12/2026; updated 14/12/2026, including the on-device semantic search added that night; updated 16/12/2026 for the public repository and live demo) and what is still missing. The main application is the training lab in `packages/lab`; `webxr-client` and `workshop` are legacy packages. The repository is **public** since 16/12/2026 at https://github.com/energcoiraqit-del/SolarMind-XR (MIT); a live no-database demo runs at https://solarmind-lab.energcoiraqit.workers.dev (records no data). "Planned" means not built yet.
 
-**Status of the Standard for this grant:** meeting the DPG Standard is a UNICEF **recommendation**, not an EOI or contract condition (Dr. Bilal's review, approved 16/12/2026); the open-source licences themselves (MIT, CC BY 4.0) and the repository link remain EOI conditions.
+**Status of the Standard for this grant:** meeting the DPG Standard is a UNICEF **recommendation**, not an EOI or contract condition (Bilal Eid's review, approved 16/12/2026); the open-source licences themselves (MIT, CC BY 4.0) and the repository link remain EOI conditions.
 
 **Overall:** the repository is public since 16/12/2026, so the project can apply to the DPG Registry once the open items below are closed. Indicator 2 is now met; indicators 7, 8 and 9 are still open (partly met).
 

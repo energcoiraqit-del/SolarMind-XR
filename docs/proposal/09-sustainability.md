@@ -1,6 +1,6 @@
 # 09. Sustainability: how a for-profit company keeps a free Digital Public Good alive
 
-**Status:** draft, 12/12/2026; revised 13/12/2026 (round 7: hosting costs from our own guide); revised 14/12/2026 (sustainability set-up in Phase 1, the paid professional track (tier 3) placed outside the grant, ambassadors after the grant); revised 16/12/2026 (internal governance commitments added by our team (advisory group, 30-day notice, continuity pledge, governance charter, buyer and paying-client targets) removed by Dr. Bilal's decision). **No revenue figures are claimed.** All prices and volumes are placeholders until we validate them with real buyers.
+**Status:** draft, 12/12/2026; revised 13/12/2026 (round 7: hosting costs from our own guide); revised 14/12/2026 (sustainability set-up in Phase 1, the paid professional track (tier 3) placed outside the grant, ambassadors after the grant); revised 16/12/2026 (internal governance commitments added by our team (advisory group, 30-day notice, continuity pledge, governance charter, buyer and paying-client targets) removed by Bilal Eid's decision). **No revenue figures are claimed.** All prices and volumes are placeholders until we validate them with real buyers.
 
 ## 1. The principle
 
