@@ -6,7 +6,7 @@
 |---|---|
 | Version | 0.2 (draft, not yet approved) |
 | Drafted | 14/12/2026; revised 16/12/2026 |
-| Status of the rules | A **UNICEF recommendation**, not a UNICEF condition: the rules below are what the company proposes to adopt. This policy was written after the papers were sent to Dr. Bilal EID, so it needs his explicit review before approval. |
+| Status of the rules | A **UNICEF recommendation**, not a UNICEF condition: the rules below are what the company proposes to adopt. This policy was written after the papers were sent to Dr. Bilal Eid, so it needs his explicit review before approval. |
 | Approved by (director) | **[ ]**, signature **[ ]**, date **[ / / ]** |
 | Owner | Safeguarding and PSEA focal point, with the content reviewer (see section 8) |
 | Next review | 12 months after approval, or after any incident (section 8) |

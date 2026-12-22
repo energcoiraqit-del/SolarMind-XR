@@ -7,7 +7,7 @@
 |---|---|
 | Organisation (controller) | **TAQAT ALIRAQ ALMUTAJADEDA COMPANY FOR TRADING AND MAINTENANCE OF AIR CONDITIONING AND ELECTRICAL SYSTEMS LTD**, Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments |
 | Owner | Data protection lead **[name withheld until written consent] [TO CONFIRM: written acceptance of the role]** |
-| Approver | Director **Dr. Bilal EID**, signature **..........**, date **[ / / ]** |
+| Approver | Director **Dr. Bilal Eid**, signature **..........**, date **[ / / ]** |
 | Review | Before the 1/2027 pilot, before the school phase, after each pilot, and whenever recording, hosting or the tutor changes |
 | Arabic text | [DPIA.ar.md](DPIA.ar.md) (full translation; this English text is the reference) |
 

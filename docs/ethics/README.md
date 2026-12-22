@@ -1,6 +1,6 @@
 # Independent ethics review / المراجعة الأخلاقية المستقلة
 
-**Status (16/12/2026):** request drafted, not sent. Updated after Dr. Bilal EID's decision of 15/12/2026, approved by the project lead on 16/12/2026.
+**Status (16/12/2026):** request drafted, not sent. Updated after Dr. Bilal Eid's decision of 15/12/2026, approved by the project lead on 16/12/2026.
 
 ## What changed
 

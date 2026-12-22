@@ -8,7 +8,7 @@ Arabic version: [pilot0-readiness.ar.md](pilot0-readiness.ar.md). Written 14/12/
 
 **Status words:** "not done" = no evidence in the repository; "drafted, unsigned" = the text exists in the repository but nobody has signed or used it. Change a status only when the evidence in the "Evidence" column exists.
 
-**Owners** (as named in the documents): Director = Dr. Bilal EID · Project lead = [name withheld until written consent] · Focal point = safeguarding and PSEA focal point, [name withheld until written consent] [TO CONFIRM: written consent] · Data lead = data protection lead, [name withheld until written consent] [TO CONFIRM] · Host = the host university, and the host contact named in the letter · Ethics committee = the independent ethics reviewer for the school phase ([TO CONFIRM: a committee in Baghdad, Erbil or Anbar], see [../ethics/README.md](../ethics/README.md)). There is **no deputy focal point** (decision of 14/12/2026); a concern about the focal point goes directly to UNICEF.
+**Owners** (as named in the documents): Director = Dr. Bilal Eid · Project lead = [name withheld until written consent] · Focal point = safeguarding and PSEA focal point, [name withheld until written consent] [TO CONFIRM: written consent] · Data lead = data protection lead, [name withheld until written consent] [TO CONFIRM] · Host = the host university, and the host contact named in the letter · Ethics committee = the independent ethics reviewer for the school phase ([TO CONFIRM: a committee in Baghdad, Erbil or Anbar], see [../ethics/README.md](../ethics/README.md)). There is **no deputy focal point** (decision of 14/12/2026); a concern about the focal point goes directly to UNICEF.
 
 ---
 

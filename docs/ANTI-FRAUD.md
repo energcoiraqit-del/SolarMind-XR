@@ -10,7 +10,7 @@
 |---|---|
 | Version | 0.2 (DRAFT, not yet adopted) |
 | Drafted / revised | 12/12/2026 / 16/12/2026 |
-| Adopted by (director) | **Dr. Bilal EID**, Authorized Director, signature **[ ]**, date **[ / / ]** |
+| Adopted by (director) | **Dr. Bilal Eid**, Authorized Director, signature **[ ]**, date **[ / / ]** |
 | Integrity focal point | **[name withheld until written consent]**, IT lead |
 | Next review | 12 months after adoption, or after any confirmed case |
 
@@ -81,7 +81,7 @@ This policy applies to the company's directors, staff, contractors, consultants 
 
 | | Name | Signature | Date |
 |---|---|---|---|
-| Director | **Dr. Bilal EID** | **[ ]** | **[ / / ]** |
+| Director | **Dr. Bilal Eid** | **[ ]** | **[ / / ]** |
 | Integrity focal point | **[name withheld until written consent]** | **[ ]** | **[ / / ]** |
 
 **Acknowledgement** (one per person, kept on file):

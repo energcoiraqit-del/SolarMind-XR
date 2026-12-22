@@ -9,7 +9,7 @@
 | Version | 0.2 (DRAFT, not yet adopted); shortened on 16/12/2026 to the UNICEF conditions plus the few items needed to carry them out |
 | First drafted | 12/12/2026 |
 | Registered office | Iraq – Baghdad – Al-Mansour – Al-Ruwad Street – Khalid Building – next to Mshmsha Refreshments |
-| Adopted by (director) | **Dr. Bilal EID**, Authorized Director of the applicant company, signature **[ ]**, date **[ / / ]** |
+| Adopted by (director) | **Dr. Bilal Eid**, Authorized Director of the applicant company, signature **[ ]**, date **[ / / ]** |
 | Next review | 12 months after adoption, after any incident, and before any new kind of activity |
 
 > **Status.** This is a draft. It takes effect when the director signs it, and it is signed before the pilot day. Pilot 0 (one day, Erbil, [TO CONFIRM: date], no later than 14/1/2027) is with **university students aged 18–24 only**. The school pilot (ages 15–17) is **postponed** until the independent ethics approval and the official permissions are complete [TO CONFIRM: date]; the project's aim to reach children and young people during the funded 12 months stays, with the school phase after approval.
@@ -63,7 +63,7 @@ UNICEF recommends risk-based screening ([UNICEF Safeguarding Policy](https://www
 | Role | Name | Contact |
 |---|---|---|
 | Safeguarding and PSEA focal point | **[name withheld until written consent]** ([الاسم محجوب حتى الموافقة المكتوبة]) [TO CONFIRM: English spelling, written consent] | **[PHONE OR MESSAGING APP / EMAIL: TO FILL]** |
-| Senior manager responsible (director) | **Dr. Bilal EID** | **[ ]** |
+| Senior manager responsible (director) | **Dr. Bilal Eid** | **[ ]** |
 
 The focal point is neither the director nor the project lead. There is **no deputy** at this stage: a concern about the focal point is reported **directly to UNICEF** within 24 hours (section 7). The focal point receives reports, keeps the confidential incident log, and liaises with UNICEF and with referral services.
 
