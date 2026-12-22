@@ -4,6 +4,8 @@
  */
 export const ui = {
   appTitle: 'SolarMind Lab',
+  /** (22/12/2026) One calm line when the device cannot show the 3D view (no WebGL, or the scene failed to start). */
+  no3d: 'This device does not support the 3D view. You can still use the lessons, cards and tutor as usual.',
 
   gate: {
     title: 'Solar Energy Lab',

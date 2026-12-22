@@ -20,6 +20,7 @@ import { TestMe } from './ui/TestMe';
 import { SettingsButton, useCaptionView } from './ui/SettingsPanel';
 import { EXPLORE_ONLY_AGE, afterAge, ageOptions } from './ui/ageOptions';
 import { SceneBoundary } from './ui/SceneBoundary';
+import { No3dNotice, hasWebGL } from './ui/No3dNotice';
 import { endLearnerSession, ask, choose, closeStationPanel, getState, openViewer, enterLab, selectItem, freeTextAllowed, isStationOpen, stopRecording, quizReady, quizScore, pickScenario, resetDefaults, resetInverter, setChatOpen, setMode, setValue, toggleMute, useLab, walkToZone } from './store';
 
 /*
@@ -671,6 +672,8 @@ export default function App() {
   const near = useLab((s) => s.nearStation && s.stationPanel);
   const inXR = useLab((s) => s.inXR);
   const [vr, setVr] = useState(false);
+  // 22/12/2026: no WebGL 2 → no 3D chunk at all and one calm line instead; a scene crash later shows the same line.
+  const [no3d, setNo3d] = useState(() => !hasWebGL());
   useEffect(() => { navigator.xr?.isSessionSupported('immersive-vr').then(setVr).catch(() => setVr(false)); }, []);
   const open = useLab(isStationOpen);
   const chatOpen = useLab((s) => s.chatOpen);
@@ -700,8 +703,9 @@ export default function App() {
   return (
     // A-22: the whole screen is the main landmark; the lab view has a visually hidden h1 (the start screen has its own).
     <main className={`app${chatOpen ? ' chat-open' : ''}${panelShown ? ' near-station' : ''}${selected ? ' card-open' : ''}`}>
-      {/* No WebGL (or any other 3D start-up error) must not remove the start screen and panels (ui/SceneBoundary.tsx). */}
-      <SceneBoundary><Suspense fallback={null}><LabScene /></Suspense></SceneBoundary>
+      {/* No WebGL (or any other 3D start-up error) must not remove the start screen and panels (ui/SceneBoundary.tsx);
+          the trainee is told once, calmly, that the lessons, cards and tutor still work (ui/No3dNotice.tsx). */}
+      {no3d ? <No3dNotice /> : <SceneBoundary onFail={() => setNo3d(true)}><Suspense fallback={null}><LabScene /></Suspense></SceneBoundary>}
       {phase === 'age' && <AgeGate onAbout={() => setAbout(true)} />}
       {about && <Suspense fallback={null}><About onClose={() => setAbout(false)} /></Suspense>}
       {explain !== false && <Suspense fallback={null}><Explain page={explain} onPick={setExplain} onClose={() => setExplain(false)} /></Suspense>}

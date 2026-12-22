@@ -24,8 +24,17 @@ describe('3D scene error boundary', () => {
     err.mockRestore();
   });
 
+  it('a crash tells App (onFail), so the "no 3D on this device" line is shown', () => {
+    const onFail = vi.fn();
+    const b = new SceneBoundary({ children: 'scene', onFail });
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+    b.componentDidCatch(new Error('Error creating WebGL context.'));
+    err.mockRestore();
+    expect(onFail).toHaveBeenCalledOnce();
+  });
+
   it('App wraps the lazily loaded 3D scene (and only the scene) in the boundary', () => {
-    expect(APP).toMatch(/<SceneBoundary><Suspense fallback=\{null\}><LabScene \/><\/Suspense><\/SceneBoundary>/);
-    expect(APP.match(/<SceneBoundary>/g)).toHaveLength(1);
+    expect(APP).toMatch(/<SceneBoundary onFail=\{\(\) => setNo3d\(true\)\}><Suspense fallback=\{null\}><LabScene \/><\/Suspense><\/SceneBoundary>/);
+    expect(APP.match(/<SceneBoundary[ >]/g)).toHaveLength(1);
   });
 });

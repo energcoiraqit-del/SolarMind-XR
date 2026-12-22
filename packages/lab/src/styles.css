@@ -472,3 +472,10 @@ button.rec-badge{cursor:pointer}
 .set-hint{margin:0;color:var(--mut);font-size:.8125rem}
 .set-pop .btn{min-height:40px}
 @media (max-width:760px){.app.near-station .set-pop{bottom:auto;top:0}}
+
+/* ---------- No 3D on this device (22/12/2026, ui/No3dNotice.tsx): one calm line; it never takes a click ---------- */
+.no3d{position:absolute;top:72px;left:50%;transform:translateX(-50%);z-index:9;width:min(460px,calc(100% - 2 * var(--gap)));margin:0;padding:8px 14px;background:var(--glass-solid);border:1px solid var(--glass-line);border-inline-start:4px solid var(--acc);border-radius:12px;box-shadow:var(--shadow);color:var(--ink);font-size:14px;line-height:1.6;text-align:start;pointer-events:none}
+.app:has(.gate) .no3d{top:var(--gap)}
+.app:has(.no3d) .gate{padding-top:calc(var(--gap) + 76px)}
+.app:has(.no3d) .gate-card{max-height:100%}
+@media (max-width:760px){.no3d{top:110px;font-size:13px}.app:has(.gate) .no3d{top:var(--gap)}}

@@ -23,11 +23,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -38,7 +38,7 @@ jobs:
       # Same paths and key as deploy-pages.yml, so either workflow can reuse the other's copy. A new pin
       # changes the key and fetches afresh. Restored AFTER npm ci (npm ci empties node_modules).
       - name: Cache the tutor model files
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             packages/lab/node_modules/.cache/solarmind-model
@@ -59,7 +59,7 @@ jobs:
 
       - name: Keep the evaluation results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: eval-semantic
           path: packages/lab/eval-semantic.json

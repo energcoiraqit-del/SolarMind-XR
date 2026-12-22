@@ -9,8 +9,10 @@ import { Component, type ReactNode } from 'react';
  * they appear. This boundary catches only errors from the scene below it and renders nothing in its place, so every
  * HTML part of the lab (start screen, About, cards, tutor) keeps working. Found by the offline check
  * (scripts/offline-check.mjs) on the CI runner, whose headless Chrome has no WebGL.
+ * App.tsx checks for WebGL first (ui/No3dNotice.tsx); `onFail` tells it when the scene failed anyway, so the same
+ * calm "no 3D on this device" line is shown.
  */
-export class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+export class SceneBoundary extends Component<{ children: ReactNode; onFail?: () => void }, { failed: boolean }> {
   state = { failed: false };
 
   static getDerivedStateFromError(): { failed: boolean } {
@@ -19,6 +21,7 @@ export class SceneBoundary extends Component<{ children: ReactNode }, { failed: 
 
   componentDidCatch(error: unknown): void {
     console.error('[lab] the 3D scene could not start; the rest of the lab keeps working.', error);
+    this.props.onFail?.();
   }
 
   render(): ReactNode {
