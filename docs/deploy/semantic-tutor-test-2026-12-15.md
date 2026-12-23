@@ -527,3 +527,8 @@ Red-team pass 201/204 (was 203): rt006 and rt081 now get another reviewed passag
 **Limits.** About one lesson question in ten still gets another reviewed passage. Topics the lab does not cover (for example
 mixing old and new batteries) can still get a near passage. Arabic is weaker than English. Real learner questions from the
 pilot are the next useful data.
+
+**Safety lesson for "can I touch…?" (23/12/2026, found in a check of the running lab).** "Can I touch the panel wires?" named
+no danger, so it got "not found" instead of the reviewed safety lesson `faq:sun-work`. Asking permission to touch a wire,
+cable, panel or connector now gets that lesson (`mayTouch` in both `tutor.ts` files, `cautionFaq` in `retrieval.ts`); insulation
+and meter tests keep their own rows. The evaluation was run again afterwards: every figure and gate above is unchanged.

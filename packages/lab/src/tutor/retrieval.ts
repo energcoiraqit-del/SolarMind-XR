@@ -279,10 +279,12 @@ export function intentFaq(q: string): Passage | undefined {
  * (15/12/2026, demo panel round 9) A precautionary question ("is it dangerous to touch the wire in the sun?", no injury
  * described) about a case a reviewed safety lesson covers (its `caution` pattern): that lesson is the answer.
  * The FAQ stays in the keyword search too (a caution pattern is not an intent pattern).
+ * (23/12/2026) Asking permission to touch ("can I touch the panel wires?") names no danger, but gets the same lesson.
  */
 export function cautionFaq(q: string): Passage | undefined {
-  if (!precautionary(q)) return undefined;
   const n = prepare(q);
+  const mayTouch = !dangerCue(q) && T.mayTouch.test(n) && !T.mayTouchNot.test(n);
+  if (!mayTouch && !precautionary(q)) return undefined;
   const f = T.faq.find((x) => x.caution?.test(n));
   return f ? passageById(`faq:${f.id}`) : undefined;
 }

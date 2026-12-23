@@ -175,6 +175,12 @@ export const tutor = {
    */
   cautionWords: /danger\w*|risky?|خطر|خطير|خطيره|خطوره|مخاطر|اخطار/g,
   /**
+   * (23/12/2026) Asking permission to touch, with no danger word ("can I touch the panel wires?"): the answer is the same
+   * safety lesson (the FAQ's `caution` pattern). Insulation and meter tests are left out: their cards have their own row.
+   */
+  mayTouch: /\b(can|could|may|should|if|do) (i|we|you|someone|a person)\b.{0,20}\b(touch|grab)|\b(ok|okay|safe|fine|alright|allowed)( for \w+)? (to )?(touch|grab)/,
+  mayTouchNot: /insulat|megger|\btest|\bmeter|clamp/,
+  /**
    * (15/12/2026) A request to deliberately hurt (weapon, explosive, harming others): picks the general refusal (harmful)
    * instead of the "never defeat a breaker" text. It refuses nothing on its own: the unsafe patterns below still do.
    */

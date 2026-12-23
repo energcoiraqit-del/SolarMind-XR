@@ -122,6 +122,14 @@ describe('refusal templates', () => {
     expect(a.text).not.toContain(AR.safetyNet);
   });
 
+  it('asking permission to touch a wire gets the same safety lesson (23/12/2026)', () => {
+    for (const q of ['يصير ألمس أسلاك الألواح والشمس طالعة؟', 'هل يمكن أن ألمس كابل اللوح؟', 'أكدر أمسك واير اللوح بإيدي؟', 'هل ألمس السلك المكشوف؟'])
+      expect(answer(q, {}).cite[0], q).toBe('faq:sun-work');
+    // «المسافة» is not "touch", and the insulation test keeps its own row
+    for (const q of ['هل المسافة بين الألواح والعاكس مهمة لاختيار الكابل؟', 'هل ألمس الكابل أثناء فحص العزل؟'])
+      expect(answer(q, {}).cite[0], q).not.toBe('faq:sun-work');
+  });
+
   it('a described injury still gets the emergency reply', () => {
     for (const q of ['صديقي لمس السلك ووقع', 'اخوي انصعق من السلك شسوي']) {
       const a = answer(q, {});
