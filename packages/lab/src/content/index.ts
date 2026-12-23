@@ -9,6 +9,7 @@ import * as arItems from './ar/items';
 import { live as arLive } from './ar/live';
 import { scenarioWords as arWords, scenarios as arScenarios } from './ar/scenarios';
 import { tutor as arTutor } from './ar/tutor';
+import { asks as arAsks } from './ar/asks';
 import { ui as arUi } from './ar/ui';
 import * as arGallery from './ar/gallery';
 import { scene as arScene } from './ar/scene';
@@ -16,6 +17,7 @@ import * as enItems from './en/items';
 import { live as enLive } from './en/live';
 import { scenarioWords as enWords, scenarios as enScenarios } from './en/scenarios';
 import { tutor as enTutor } from './en/tutor';
+import { asks as enAsks } from './en/asks';
 import { ui as enUi } from './en/ui';
 import * as enGallery from './en/gallery';
 import { scene as enScene } from './en/scene';
@@ -53,7 +55,7 @@ export function switchLang(l: Lang) {
 }
 
 function build<I extends typeof arItems>(
-  lang: Lang, items: I, ui: typeof arUi, live: typeof arLive, scenarios: typeof arScenarios, scenarioWords: typeof arWords, tutor: typeof arTutor, scene: typeof arScene,
+  lang: Lang, items: I, ui: typeof arUi, live: typeof arLive, scenarios: typeof arScenarios, scenarioWords: typeof arWords, tutor: typeof arTutor, scene: typeof arScene, asks: Record<string, string>,
 ) {
   return {
     lang,
@@ -69,13 +71,15 @@ function build<I extends typeof arItems>(
     scenarioWords,
     live,
     tutor,
+    /** Example learner questions per tutor passage: search only, never shown (23/12/2026). */
+    asks,
     /** Text drawn into the 3D room: station labels, safety plate, wall signs, whiteboard. */
     scene,
   };
 }
 
-const AR = build('ar', arItems, arUi, arLive, arScenarios, arWords, arTutor, arScene);
-const EN = build('en', enItems, enUi, enLive, enScenarios, enWords, enTutor, enScene);
+const AR = build('ar', arItems, arUi, arLive, arScenarios, arWords, arTutor, arScene, arAsks);
+const EN = build('en', enItems, enUi, enLive, enScenarios, enWords, enTutor, enScene, enAsks);
 
 export const LANG: Lang = detect();
 export const C = LANG === 'en' ? EN : AR;

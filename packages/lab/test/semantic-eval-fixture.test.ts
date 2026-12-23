@@ -102,3 +102,42 @@ describe('fresh dialect set (frozen)', () => {
     expect(fresh.cases.filter((c) => tuning.has(c.q)).map((c) => c.id)).toEqual(['fd-064']);
   });
 });
+
+/**
+ * 23/12/2026: held-out set for the example questions (content/<lang>/asks.ts), written by someone who saw only the
+ * passages, used once for the before/after comparison and never for tuning. Frozen like the set above.
+ */
+describe('held-out set of 23/12/2026 (frozen) and the example questions', () => {
+  const FILE = resolve(__dirname, 'fixtures/semantic-eval-heldout-2026-12-23.json');
+  const held = JSON.parse(readFileSync(FILE, 'utf8')) as Case[];
+
+  it('is unchanged since it was frozen', async () => {
+    const { createHash } = await import('node:crypto');
+    expect(createHash('sha256').update(readFileSync(FILE)).digest('hex')).toBe('ae88e46d3a0c90f2512736fa905e9dc648abf4a53dc90b01aa681d63818cf2c1');
+  });
+
+  it('has unique cases whose expected ids are real passages', () => {
+    expect(new Set(held.map((c) => c.id)).size).toBe(held.length);
+    expect(held.flatMap((c) => c.expect.filter((id) => !arIds.has(id) || !enIds.has(id)))).toEqual([]);
+  });
+
+  it('every example question belongs to a real passage, in both languages, and copies no evaluation question', async () => {
+    const { CONTENT } = await import('../src/content');
+    const fresh = JSON.parse(readFileSync(resolve(__dirname, 'fixtures/semantic-eval-dialect-fresh.json'), 'utf8')) as { cases: Case[] };
+    const evalQs = new Set([...cases, ...fresh.cases, ...held].map((c) => c.q));
+    expect(Object.keys(CONTENT.ar.asks).sort()).toEqual(Object.keys(CONTENT.en.asks).sort());
+    for (const lang of ['ar', 'en'] as const) {
+      const ids = lang === 'ar' ? arIds : enIds;
+      for (const [id, qs] of Object.entries(CONTENT[lang].asks)) {
+        expect(ids.has(id), id).toBe(true);
+        for (const q of qs.split('|')) {
+          expect(q.trim(), id).toBe(q);
+          expect(q.length, id).toBeGreaterThan(5);
+          expect(evalQs.has(q), q).toBe(false);
+        }
+      }
+      // Every card row and scenario passage has examples (item overviews do not need them).
+      expect([...ids].filter((id) => !/^item:[^:]+$/.test(id) && !CONTENT[lang].asks[id])).toEqual([]);
+    }
+  });
+});

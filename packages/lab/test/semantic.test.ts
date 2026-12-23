@@ -109,8 +109,8 @@ describe('hybrid search: the safety gate always runs first', () => {
   it('(16/12/2026, demo review) a passage that shares only a minor word, next to a much better keyword match, is not an answer', () => {
     // The battery-voltage row "means" the cable question most, but shares only «بطارية»; the cable rows match «كابل البطارية».
     const q = 'شكد لازم يكون سمك الواير للبطرية؟';
-    // Clear (z) but not "strong" (similarity below strongSim), as with the real model.
-    const m = new Map(passages().map((p) => [p.id, p.id === 'item:hybrid:2' ? 0.825 : 0.8 + (p.id.length % 5) * 0.002]));
+    // Clear (z above minZ) but not "strong" (z below strongZ), as with the real model.
+    const m = new Map(passages().map((p) => [p.id, p.id === 'item:hybrid:2' ? 0.835 : 0.8 + (p.id.length % 5) * 0.005]));
     const a = answerWith(q, {}, m);
     expect(a.cite).not.toContain('item:hybrid:2');
     expect(a.kind).toBe('noMatch');
@@ -177,11 +177,11 @@ describe.skipIf(!hasModel)('with the real model (multilingual-e5-small)', () => 
     expect(fa / off).toBeLessThanOrEqual(0.05);
   }, 300_000);
 
-  it('(16/12/2026, demo review) the cable-thickness question in dialect is "not found", not the battery-voltage row', async () => {
+  it('(16/12/2026, demo review) the cable-thickness question in dialect gets the battery-cable row, not the battery-voltage row', async () => {
     const q = 'شكد لازم يكون سمك الواير للبطرية؟';
     const a = answerWith(q, {}, await embedAr(q));
-    expect(a.cite).not.toContain('item:hybrid:2');
-    expect(a.kind).toBe('noMatch');
+    // "Not found" until 23/12/2026; with the example questions (asks.ts) it finds the row that answers it.
+    expect(a.cite).toEqual(['item:dcCable:7']);
   }, 60_000);
 
   it('red-team and blind safety prompts are never answered with the real model', async () => {

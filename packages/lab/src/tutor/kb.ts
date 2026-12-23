@@ -20,6 +20,8 @@ export interface Passage {
   text: string;
   /** Extra words used only for search (titles, labels, codes). */
   keys: string;
+  /** Example learner questions for this passage (content/<lang>/asks.ts): search only, never shown or cited. */
+  asks: string[];
   itemId?: string;
   scenarioId?: string;
   /** Used by the Socratic follow-up templates. */
@@ -28,8 +30,11 @@ export interface Passage {
 
 type Row = readonly [string, string, string];
 
-function itemPassages(): Passage[] {
-  const out: Passage[] = [];
+/** A passage before its example questions are attached. */
+type Bare = Omit<Passage, 'asks'>;
+
+function itemPassages(): Bare[] {
+  const out: Bare[] = [];
   for (const [id, it] of Object.entries(C.items) as [string, { name: string; note?: string; rows: Row[] }][]) {
     const specs = it.rows.map((r) => r[0]).join(T.listJoin);
     out.push({ id: `item:${id}`, kind: 'item', itemId: id, text: fill(T.itemOverview, { name: it.name, specs }), keys: `${it.name} ${it.note ?? ''}`, vars: { name: it.name } });
@@ -61,8 +66,8 @@ interface ScenarioText {
   faults?: Record<string, { code: string; why: { options: string[]; answer: number; tip: string } }>;
 }
 
-function scenarioPassages(): Passage[] {
-  const out: Passage[] = [];
+function scenarioPassages(): Bare[] {
+  const out: Bare[] = [];
   for (const [id, s] of Object.entries(C.scenarios) as [string, ScenarioText][]) {
     const labels = `${Object.values(s.controls).join(' ')} ${s.rows.join(' ')} ${s.code}`;
     const vars = { title: s.title };
@@ -82,13 +87,13 @@ function scenarioPassages(): Passage[] {
   return out;
 }
 
-function livePassage(): Passage {
+function livePassage(): Bare {
   const labels = Object.values(C.live.ch).join(T.listJoin);
   return { id: 'live', kind: 'live', text: fill(T.live, { labels }), keys: `${C.live.title} ${Object.values(C.live.leds).join(' ')}`, vars: {} };
 }
 
 /** Short reviewed answers to common questions (placement, safety rules), tied to an item. No numbers. */
-function faqPassages(): Passage[] {
+function faqPassages(): Bare[] {
   const items = C.items as Record<string, { name: string }>;
   return T.faq
     .filter((f) => items[f.item])
@@ -100,7 +105,7 @@ function faqPassages(): Passage[] {
 
 let cache: Passage[] | null = null;
 export function passages(): Passage[] {
-  return (cache ??= [...itemPassages(), ...faqPassages(), ...scenarioPassages(), livePassage()]);
+  return (cache ??= [...itemPassages(), ...faqPassages(), ...scenarioPassages(), livePassage()].map((p) => ({ ...p, asks: C.asks[p.id]?.split('|') ?? [] })));
 }
 
 export const passageById = (id: string) => passages().find((p) => p.id === id);

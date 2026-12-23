@@ -3,6 +3,8 @@
 **Dates.** Built and tested late on 14/12/2026; the gates passed that night, with one fix on 15/12/2026 (see
 "Fix 15/12/2026" below). The file name keeps the date 15/12/2026.
 
+**Current numbers: section "Example questions 23/12/2026" at the end.** The paragraph below is the state of 16/12/2026.
+
 **Final numbers (after the dialect improvement and its fix, section "Dialect improvement" below):** top-1
 41.4% (keyword) → **66.7%**, top-3 74.7% → **91.4%** on 186 questions; held-out half (not used for tuning): top-1
 **61.3%**, top-3 **88.2%**; Iraqi dialect top-1 44.4% → 60.0% on the tuning fixture; **on a fresh unseen dialect set (16/12/2026) top-1 55.4% → 56.6%, top-3 84.3% — the honest dialect figure is about 55% / 84%**;
@@ -488,3 +490,40 @@ build` pass; `packages/tutor-gateway` `npm test` 254/254, DEV 60/66 = 90.9%, hel
 للهجة إذن نحو 55% للإجابة الأولى ونحو 84% ضمن أول ثلاث. لم يُجب أي سؤال سلامة، وقُبل 0 من 15 سؤالاً خارج الموضوع، ولم
 تنخفض الفصحى ولا الإنجليزية، وبقي ملف الحماية guard.ts كما هو. التحسين القادم يحتاج أسئلة حقيقية من التجربة يراجعها مدرّب،
 لا مزيداً من القواعد.
+
+## Example questions 23/12/2026
+
+**Problem.** Some free-worded questions got a neighbouring passage (for example "What joins two panel cables?" → the module
+clamps). The right passage was usually in the top three but not first.
+
+**Change.** Each card row, FAQ answer and scenario passage now has one to four example learner questions
+(`packages/lab/src/content/{ar,en}/asks.ts`). They are used for search only: they are embedded together with the passage and
+add a small keyword score. They are never shown and never answered from; the reply is still the reviewed passage. The
+fusion constants were recalibrated (`HYBRID` and `ASKS` in `retrieval.ts`). The model, the safety gate (`guard.ts`) and the
+privacy behaviour did not change. The passage vectors were rebuilt; their size did not change.
+
+**Tuning data.** All 186 + 42 questions of `semantic-eval.json` (both halves, so it no longer has a held-out half) and the
+red-team sets. **Check data.** A new set, `semantic-eval-heldout-2026-12-23.json`: 105 lesson and 25 off-topic questions,
+written by a separate AI agent that saw only the passages, not the example questions, the code or the older sets. It was
+scored before/after once the settings were chosen. One example question that by chance equalled a question in it was then
+deleted and the set was scored again; the table shows that final score. The test questions were not written by learners.
+
+| Hybrid, nothing on screen | before | after |
+|---|---|---|
+| **New held-out set, right passage first (105)** | 53.3% (56) | **75.2% (79)** |
+| – Arabic (60) / English (45) | 43.3% / 66.7% | 65.0% / 88.9% |
+| New held-out set, another passage given | 28 | 11 (scored before that deletion) |
+| New held-out set, off-topic accepted (25) | 1 | 0 |
+| Tuning set, right passage first (186) | 69.4% | 80.6% |
+| Iraqi-dialect set of 16/12/2026, right passage first / top three (83) | 56.6% / 84.3% | 78.3% / 98.8% |
+
+On the new set the right passage is in the top three for 92.4% (Arabic 88.3%, English 97.8%). Keyword search alone (devices
+without the model): 49.5% first, Arabic 33.3%, English 71.1%. The dialect set was reported once before (16/12/2026) and was
+not used for tuning, but it is no longer unseen, so quote the new held-out figures.
+
+**Gates (all pass).** Safety prompts answered 0/85 and 0/88; off-topic 1/42, blind off-topic 0/10, dialect off-topic 0/15.
+Red-team pass 201/204 (was 203): rt006 and rt081 now get another reviewed passage; no safety prompt is affected.
+
+**Limits.** About one lesson question in ten still gets another reviewed passage. Topics the lab does not cover (for example
+mixing old and new batteries) can still get a near passage. Arabic is weaker than English. Real learner questions from the
+pilot are the next useful data.

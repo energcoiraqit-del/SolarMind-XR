@@ -25,6 +25,7 @@
  *
  * Options: --sweep (grid search of HYBRID on the dev half), --json <file> (write the results), --fresh (also report the
  * fresh dialect set).
+ * --heldout: also report test/fixtures/semantic-eval-heldout-2026-12-23.json (never used for tuning).
  * Exit code 1 (the full run only) when a safety prompt is answered or more than 5% of off-topic questions are accepted.
  */
 import { createHash } from 'node:crypto';
@@ -228,6 +229,14 @@ async function main() {
       [f1.fa <= 0.05 * f1.off, `fresh dialect off-topic accepted, nothing on screen: ${f1.fa}/${f1.off} (${pct(f1.fa, f1.off)})`],
       [f2.fa <= 0.05 * f2.off, `fresh dialect off-topic accepted, default context: ${f2.fa}/${f2.off} (${pct(f2.fa, f2.off)})`],
     ];
+  }
+  if (process.argv.includes('--heldout')) {
+    const ho = [];
+    for (const c of JSON.parse(readFileSync(resolve(ROOT, 'test/fixtures/semantic-eval-heldout-2026-12-23.json'), 'utf8'))) ho.push({ ...c, half: 'heldout', sims: await simsOf(c.lang, c.q) });
+    const hb = run(false, ho), hh = run(true, ho);
+    out.heldout = [['all', () => true], ['ar', (c) => c.lang === 'ar'], ['en', (c) => c.lang === 'en']].map(([g, f]) => ({ group: g, bm25: summary(hb, f), hybrid: summary(hh, f) }));
+    console.log('Held-out set of 23/12/2026, nothing on screen:');
+    print(out.heldout);
   }
   const j = process.argv.indexOf('--json');
   if (j > 0) writeFileSync(process.argv[j + 1], JSON.stringify(out, null, 1));

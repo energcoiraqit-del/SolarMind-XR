@@ -38,8 +38,12 @@ const INVISIBLE = /[\p{Cf}­͏︀-️]/gu;
 /** Light clean-up only: the model was trained on ordinary text, so letters are NOT folded (unlike BM25). */
 export const clean = (s: string) => s.replace(INVISIBLE, '').normalize('NFKC').replace(/\s+/g, ' ').trim();
 
-/** The text embedded for one reviewed passage: its search keys (names, labels, codes), then the passage. */
-export const passageInput = (p: { text: string; keys: string }) => `${PASSAGE_PREFIX}${clean(`${p.keys}: ${p.text}`)}`;
+/**
+ * The text embedded for one reviewed passage: its example learner questions (content/<lang>/asks.ts, 23/12/2026), its
+ * search keys (names, labels, codes), then the passage. The questions only steer the search; the reply is p.text.
+ */
+export const passageInput = (p: { text: string; keys: string; asks?: readonly string[] }) =>
+  `${PASSAGE_PREFIX}${clean(`${p.asks?.length ? `${p.asks.join(' ')} ` : ''}${p.keys}: ${p.text}`)}`;
 export const queryInput = (q: string) => `${QUERY_PREFIX}${clean(q)}`;
 
 /** Embeds one text: mean of the token vectors (padding excluded), scaled to length 1 (so dot product = cosine). */

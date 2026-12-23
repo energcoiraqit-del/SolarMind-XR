@@ -36,7 +36,7 @@ Q numbers follow the form's own `question-order`. "Shown if" = the field appears
 | 13 | Designation of the contact person in the company: | Short text | Yes | none set | [TO FILL] | 05 |
 | 14 | Primary e-mail address: | E-mail + confirmation | Yes | — | [TO FILL] | — |
 | 15 | Alternate contact person e-mail address: | E-mail + confirmation | Yes | — | [TO FILL: a second, different address] | — |
-| 16 | In what year was your company founded? (Start of operations) ("the year in which your company was legally established") | Dropdown: 2026 … 1990, "Before 1990" | Yes | — | [TO FILL: year on the registration certificate] | 11 C1 |
+| 16 | In what year was your company founded? (Start of operations) ("the year in which your company was legally established") | Dropdown: 2026 … 1990, "Before 1990" | Yes | — | **2024** (incorporated 21/4/2024, certificate of incorporation) | 11 C1 |
 | 17 | What need or challenge is your solution addressing in your local context? (hint: "Please be as specific as possible, including data where available") | Long text | Yes | **100–150 words** | Section 2, Q17 (142 words) | 01; 11 A, C5 |
 | 18 | Describe the solution you are proposing and how it is solving the challenges you described in the previous question: (hint: functions, main components, main users) | Long text | Yes | **100–250 words** | Section 2, Q18 (236 words) | 11 C4, C5, C6; 07 B3 |
 | 19 | Select from the list below which technology(ies) are you using? | **Single choice** (radio): AI/Data Science / Blockchain / Quantum computing / Nanotechnology / Other | Yes | — | **"AI/Data Science"** (see section 3). Valid since 14/12/2026: the lab tutor uses on-device AI semantic search over reviewed text (no generative model with learners) | 11 B |
@@ -48,7 +48,7 @@ Q numbers follow the form's own `question-order`. "Shown if" = the field appears
 | 25 | Who are your key partners and advisors (only list actual partners, write NA if non-existent) | Long text | Yes | **2–150 words** | Section 2, Q25 (two versions) | 05 section 1.5; 11 C |
 | 26 | At what stage is your solution? | Early stage / Deployment ready | Yes | — | **Early stage** ("Working prototype with initial testing or pilots"; "Deployment ready" needs proven impact and revenue from the solution) | form definition; 11 C4 |
 | 27 | How much are you seeking to raise with this proposal? (e.g., $90,000 USD) | Short text | Yes | **2–15 characters** | `$99,085 USD` (11 characters) | 04; 04-budget.csv |
-| 28 | What was your company revenue last year? (e.g., $20,000 USD) | Short text | Yes | **2–15 characters** | [TO FILL: 2026 revenue from the financial statements, written as `$NN,NNN USD`] | — |
+| 28 | What was your company revenue last year? (e.g., $20,000 USD) | Short text | Yes | **2–15 characters** | [TO FILL: 2025 revenue (latest audited year; the 2026 accounts are not closed), with the year shown; the figure is kept in the internal company papers] | — |
 | 29 | Provide an overview of the capital and other contributions to the project (capital, human resources, assets, other investments and loans) | Long text | Yes | **2–150 words** | Section 2, Q29 (109 words, with two [TO FILL] gaps) | 04 section 3 |
 | 30 | Please provide the following information for the main members of your team: | Table, **5 rows**: Full name / Position in the team / Year of birth (dropdown 1940–2010) / Nationality / Gender (Woman / Man / Non-binary / Prefer not to say) / Short Bio | Yes | 5 rows; no length limit set | Section 4 | 05 |
 | 31 | Would you like us to share your application with current and/or potential partners? | Yes / No | Yes | — | [TO FILL: decision for the director] | — |
@@ -101,10 +101,11 @@ Source: 11 B and C3; [semantic-tutor-test-2026-12-15.md](../deploy/semantic-tuto
 
 <!-- answer id="Q22-now" min="50" max="150" unit="words" -->
 ```text
-The working prototype has 26 equipment items and five inverter-settings fault scenarios in Arabic and English, running in the browser on phones and laptops with an optional VR mode (live demo: https://solarmind-lab.energcoiraqit.workers.dev). In automated tests of 14–16/12/2026, the on-device tutor answered none of the 173 safety prompts in two red-team sets and passed 203 of 204 questions in the main set. On-device AI semantic search raised correct first answers to 186 paraphrased questions from 41% to 67% (61% on the half not used for tuning), with 1 of 42 off-topic questions accepted. On a fresh, frozen set of 83 new Iraqi-dialect questions, correct first answers were about 55% and top-three 84%. A one-day supervised pilot with university students aged 18 to 24 is planned at a university in Erbil by 14/1/2027; sessions with learners under 18 wait for ethics approval.
+The working prototype has 26 equipment items and five inverter-settings fault scenarios in Arabic and English, running in the browser on phones and laptops with an optional VR mode (live demo: https://solarmind-lab.energcoiraqit.workers.dev). In automated tests of 23/12/2026, the on-device tutor answered none of the 173 safety prompts in two red-team sets and passed 201 of 204 questions in the main set. On 105 new test questions kept out of tuning (not yet from real learners), on-device AI semantic search found the right reviewed lesson first for 75%, against 50% with keyword search alone, and in the top three for 92% (first place: Arabic 65%, English 89%). None of the 25 new off-topic questions was accepted. A one-day supervised pilot with university students aged 18 to 24 is planned at a university in Erbil by 14/1/2027; sessions with learners under 18 wait for ethics approval.
 ```
-Counted: 140 words, 882 characters.
-Source for the dialect figure: [semantic-tutor-test-2026-12-15.md](../deploy/semantic-tutor-test-2026-12-15.md), section "Dialect fresh-set test 16/12/2026" (83 new Iraqi-dialect questions written and frozen before any result was seen; hybrid top-1 56.6%, 54.7% without the 8 near-duplicates of tuning items; top-3 84.3%; off-topic 0 of 15). The report itself calls "about 55% / 84%" the honest dialect figure; do not quote the 60% or 61% tuning-set dialect figures. The demo link is the live no-database build (it records no data); its statistics page with sample numbers is https://solarmind-lab.energcoiraqit.workers.dev/stats?demo=1.
+Counted: 144 words, 892 characters.
+Source for the tutor figures: [semantic-tutor-test-2026-12-15.md](../deploy/semantic-tutor-test-2026-12-15.md), section "Example questions 23/12/2026". These figures are for the current code; the live demo must be redeployed from it before submission.
+Earlier dialect figure (superseded on 23/12/2026): [semantic-tutor-test-2026-12-15.md](../deploy/semantic-tutor-test-2026-12-15.md), section "Dialect fresh-set test 16/12/2026" (83 new Iraqi-dialect questions written and frozen before any result was seen; hybrid top-1 56.6%, 54.7% without the 8 near-duplicates of tuning items; top-3 84.3%; off-topic 0 of 15). The report itself calls "about 55% / 84%" the honest dialect figure; do not quote the 60% or 61% tuning-set dialect figures. The demo link is the live no-database build (it records no data); its statistics page with sample numbers is https://solarmind-lab.energcoiraqit.workers.dev/stats?demo=1.
 
 **Version "after Pilot 0" (preferred, if the report exists by submission).**
 
@@ -160,7 +161,7 @@ $99,085 USD
 ```
 Counted: 2 words, 11 characters.
 
-Q28 (revenue, 2–15 characters): [TO FILL], same format, for example `$NN,NNN USD`.
+Q28 (revenue, 2–15 characters): [TO FILL], with the year shown.
 
 ## 3. Q19 technology choice: which option is valid today
 
@@ -189,7 +190,6 @@ Do not list the grant-funded roles that are not hired yet (lead developer, AI/ML
 
 | Item | Field | Who |
 |---|---|---|
-| Founding year (from the registration certificate) | Q16 | Director |
 | Last year's revenue in US$ | Q28 | Director (financial statements) |
 | Team year of birth, nationality, gender, the safeguarding focal point's bio and consent; 5th row | Q30 | Each person |
 | Alternate contact e-mail; contact person and designation | Q12–Q15 | Director |

@@ -1,0 +1,1141 @@
+[
+ {
+  "id": "ho-001",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "شكد أكثر شي يكدر الهجين يجر من الوطنية؟",
+  "expect": [
+   "item:hybrid:7"
+  ]
+ },
+ {
+  "id": "ho-002",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "ليش الانفرتر يضعف بالحر بتموز؟",
+  "expect": [
+   "item:hybrid:8"
+  ]
+ },
+ {
+  "id": "ho-003",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "هاي الحلقة الزركة اللي تضوي بالجهاز شنو معناها؟",
+  "expect": [
+   "item:hybrid2:2"
+  ]
+ },
+ {
+  "id": "ho-004",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "شنو فايدة الريش الحديد اللي بظهر الانفرتر؟",
+  "expect": [
+   "item:hybrid2:6"
+  ]
+ },
+ {
+  "id": "ho-005",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "إذا البطارية فل وماكو حمل، وين يروح كهرباء الألواح بالاوف كرد؟",
+  "expect": [
+   "item:offgrid:4"
+  ]
+ },
+ {
+  "id": "ho-006",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "ليش الأون كرد يطفي من تروح الوطنية؟",
+  "expect": [
+   "item:ongrid:3"
+  ]
+ },
+ {
+  "id": "ho-007",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "يصير أشغل الأون كرد ويا المولدة؟",
+  "expect": [
+   "item:ongrid:5",
+   "item:ongrid:0"
+  ]
+ },
+ {
+  "id": "ho-008",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "شلون تعرف المضخة إنو البير نشف حتى توكف؟",
+  "expect": [
+   "item:vfd:7"
+  ]
+ },
+ {
+  "id": "ho-009",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "أريد أسقي الزرع بالليل، يصير المضخة الشمسية تشتغل؟",
+  "expect": [
+   "item:vfd:6"
+  ]
+ },
+ {
+  "id": "ho-010",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "يصير أخلي بطارية الليثيوم برة بالحوش تحت المطر؟",
+  "expect": [
+   "item:lfp:7"
+  ]
+ },
+ {
+  "id": "ho-011",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "بالشتا إذا صارت الدنيا جوة الصفر، عادي أشحن الليثيوم؟",
+  "expect": [
+   "item:lfp:6",
+   "item:bms:5"
+  ]
+ },
+ {
+  "id": "ho-012",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "شنو نوع المي اللي أحطه بالبطارية الأنبوبية؟",
+  "expect": [
+   "item:tubular:3"
+  ]
+ },
+ {
+  "id": "ho-013",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "لشكد أكدر أنزل شحن البطارية الأنبوبية بدون ما تخرب بسرعة؟",
+  "expect": [
+   "item:tubular:2"
+  ]
+ },
+ {
+  "id": "ho-014",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "شنو يصير إذا خلية وحدة امتلت قبل الباقيات؟",
+  "expect": [
+   "item:bms:6"
+  ]
+ },
+ {
+  "id": "ho-015",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "ليش أكو خط بنص اللوح كأنه مقسوم قسمين؟",
+  "expect": [
+   "item:pv:9"
+  ]
+ },
+ {
+  "id": "ho-016",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "شنو فايدة اللوح اللي ياخذ ضوة من ورة هم؟",
+  "expect": [
+   "item:pv:10"
+  ]
+ },
+ {
+  "id": "ho-017",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "عندي فيشة ألواح من شركة وفيشة من غير شركة، عادي أشبكهم سوة؟",
+  "expect": [
+   "item:mc4:4"
+  ]
+ },
+ {
+  "id": "ho-018",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "ليش ما نستعمل واير عادي مال بيت فوك السطح للألواح؟",
+  "expect": [
+   "item:dcCable:2",
+   "item:dcCable:3"
+  ]
+ },
+ {
+  "id": "ho-019",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "ليش واير البطارية هيج ثخين؟",
+  "expect": [
+   "item:dcCable:8",
+   "item:dcCable:7"
+  ]
+ },
+ {
+  "id": "ho-020",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "الألمنيوم أرخص، ليش ناخذ نحاس؟",
+  "expect": [
+   "item:acCable:3"
+  ]
+ },
+ {
+  "id": "ho-021",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "شنو يصير لو شديت البرغي زايد أو خليته رخو؟",
+  "expect": [
+   "item:tools:4"
+  ]
+ },
+ {
+  "id": "ho-022",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "ليش لازم أرجع أفحص براغي الزوايا المزرفة كل فترة؟",
+  "expect": [
+   "item:meccano:0"
+  ]
+ },
+ {
+  "id": "ho-023",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "مانع الصواعق مبين عليه لون أحمر، يعني خربان؟",
+  "expect": [
+   "item:spd:7"
+  ]
+ },
+ {
+  "id": "ho-024",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "شوكت أحتاج أحط فيوزات للسترنكات؟",
+  "expect": [
+   "item:fuseHolder:3"
+  ]
+ },
+ {
+  "id": "ho-025",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "رجعت الوطنية بس الاتس ما حول رأساً، ليش ينتظر؟",
+  "expect": [
+   "item:ats:6"
+  ]
+ },
+ {
+  "id": "ho-026",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "شنو معنى الحروف N و O و R على الجنج أوفر؟",
+  "expect": [
+   "item:changeover:1"
+  ]
+ },
+ {
+  "id": "ho-027",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "خليت الوايرين سوة بالكلامب وطلعلي صفر، ليش؟",
+  "expect": [
+   "item:clampMeter:2"
+  ]
+ },
+ {
+  "id": "ho-028",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "من أشغل السبلت والهيتر سوة يطفي الانفرتر، شنو السبب؟",
+  "expect": [
+   "faq:overload",
+   "item:hybrid:1"
+  ]
+ },
+ {
+  "id": "ho-029",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "شلون أعرف الألواح دتشتغل لو لا؟",
+  "expect": [
+   "faq:panel-working",
+   "live"
+  ]
+ },
+ {
+  "id": "ho-030",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "طلعلي F01 بالتمرين، شنو يعني؟",
+  "expect": [
+   "scn:s1:why"
+  ]
+ },
+ {
+  "id": "ho-031",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "كيف أتنقل بين الإعدادات وأرجع إلى الخلف في شاشة العاكس؟",
+  "expect": [
+   "item:hybrid2:3"
+  ]
+ },
+ {
+  "id": "ho-032",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "ما معنى الرموز BAT وAC IN وAC OUT على الجهاز؟",
+  "expect": [
+   "item:offgrid:7"
+  ]
+ },
+ {
+  "id": "ho-033",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "هل أستطيع توجيه سلسلة نحو الشرق وأخرى نحو الغرب مع العاكس المتصل بالشبكة؟",
+  "expect": [
+   "item:ongrid:2"
+  ]
+ },
+ {
+  "id": "ho-034",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "كم أحتاج من الألواح لتشغيل مضخة قدرتها 7.5 كيلوواط؟",
+  "expect": [
+   "item:vfd:5"
+  ]
+ },
+ {
+  "id": "ho-035",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "بماذا يختلف عاكس المضخة عن العاكس الموجود في البيت؟",
+  "expect": [
+   "item:vfd:8"
+  ]
+ },
+ {
+  "id": "ho-036",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "كم كيلوواط ساعة تخزن بطارية الليثيوم؟",
+  "expect": [
+   "item:lfp:2"
+  ]
+ },
+ {
+  "id": "ho-037",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "كم بطارية أنبوبية أحتاج لأحصل على 48 فولت؟",
+  "expect": [
+   "item:tubular:0"
+  ]
+ },
+ {
+  "id": "ho-038",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "ما نوع الكابل الذي يربط نظام إدارة البطارية مع العاكس ليتفاهما؟",
+  "expect": [
+   "item:bms:7"
+  ]
+ },
+ {
+  "id": "ho-039",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "ماذا تعني علامة الناقص في معامل الحرارة؟",
+  "expect": [
+   "item:pv:6"
+  ]
+ },
+ {
+  "id": "ho-040",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "ما لون سلك المحايد وما لون سلك الأرضي؟",
+  "expect": [
+   "item:acCable:1"
+  ]
+ },
+ {
+  "id": "ho-041",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "ما الفائدة من المجرى المعدني الذي نمد فيه الأسلاك؟",
+  "expect": [
+   "item:tools:5"
+  ]
+ },
+ {
+  "id": "ho-042",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "قصصت قطعة حديد مجلفنة، فبماذا أطلي مكان القص؟",
+  "expect": [
+   "item:galvanized:2"
+  ]
+ },
+ {
+  "id": "ho-043",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "أي مشبك نستعمل لآخر لوح في الصف؟",
+  "expect": [
+   "item:clamps:1",
+   "item:clamps"
+  ]
+ },
+ {
+  "id": "ho-044",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "لماذا لا يصلح قاطع التيار المتناوب لدائرة الألواح؟",
+  "expect": [
+   "item:dcBreaker:0",
+   "item:dcBreaker:6"
+  ]
+ },
+ {
+  "id": "ho-045",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "ما الجهاز الذي يحمي الإنسان من الصعق عند تسرب الكهرباء؟",
+  "expect": [
+   "item:acBreaker:4"
+  ]
+ },
+ {
+  "id": "ho-046",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "كيف نعرف استهلاك البيت الحقيقي قبل أن نصمم المنظومة؟",
+  "expect": [
+   "item:powerAnalyzer:1"
+  ]
+ },
+ {
+  "id": "ho-047",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "ما أقل قراءة مقبولة عند فحص عزل الكابل؟",
+  "expect": [
+   "item:megger:1"
+  ]
+ },
+ {
+  "id": "ho-048",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "هل يمكن أن أضع لوحاً قدرته 400 واط مع ألواح 550 واط في السلسلة نفسها؟",
+  "expect": [
+   "faq:mixed-strings"
+  ]
+ },
+ {
+  "id": "ho-049",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "بعد كم ثانية يفصل العاكس إذا نزل التردد إلى 48 هرتز؟",
+  "expect": [
+   "scn:s4:limits",
+   "scn:s4:why"
+  ]
+ },
+ {
+  "id": "ho-050",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "لماذا يفصل العاكس عندما أشحن البطارية من الشبكة والبيت يستهلك كثيراً؟",
+  "expect": [
+   "scn:s3:why"
+  ]
+ },
+ {
+  "id": "ho-051",
+  "lang": "ar",
+  "style": "mixed",
+  "q": "شنو يعني MPPT وشنو شغلته بال inverter؟",
+  "expect": [
+   "faq:mppt-what"
+  ]
+ },
+ {
+  "id": "ho-052",
+  "lang": "ar",
+  "style": "mixed",
+  "q": "شنو الفرق بين ال off grid وال on grid وال hybrid؟",
+  "expect": [
+   "faq:inverter-types"
+  ]
+ },
+ {
+  "id": "ho-053",
+  "lang": "ar",
+  "style": "mixed",
+  "q": "ال Voc مال ال panel شكد وليش يصعد بالبرد؟",
+  "expect": [
+   "item:pv:1"
+  ]
+ },
+ {
+  "id": "ho-054",
+  "lang": "ar",
+  "style": "mixed",
+  "q": "شنو معنى curve C بال breaker؟",
+  "expect": [
+   "item:acBreaker:1"
+  ]
+ },
+ {
+  "id": "ho-055",
+  "lang": "ar",
+  "style": "mixed",
+  "q": "شنو يعني CAT III المكتوبة على ال multimeter؟",
+  "expect": [
+   "item:multimeter:2"
+  ]
+ },
+ {
+  "id": "ho-056",
+  "lang": "ar",
+  "style": "typo",
+  "q": "شنو فايدت التاريظ بالمنضومة؟",
+  "expect": [
+   "faq:earth"
+  ]
+ },
+ {
+  "id": "ho-057",
+  "lang": "ar",
+  "style": "typo",
+  "q": "شنو هوة الانفيرتر وشيسوي بل كهرباء",
+  "expect": [
+   "faq:inverter-what"
+  ]
+ },
+ {
+  "id": "ho-058",
+  "lang": "ar",
+  "style": "typo",
+  "q": "ليش الالواح تنطي اقل بلصيف مع انو الشمس قويه",
+  "expect": [
+   "faq:summer-output",
+   "item:pv:5"
+  ]
+ },
+ {
+  "id": "ho-059",
+  "lang": "ar",
+  "style": "typo",
+  "q": "شكد فولتية الشحن مال بطاريه اليثيوم",
+  "expect": [
+   "item:lfp:4"
+  ]
+ },
+ {
+  "id": "ho-060",
+  "lang": "ar",
+  "style": "typo",
+  "q": "يصير اكبس الكونكتر بلبلايس العادي لو لازم عده خاصه",
+  "expect": [
+   "item:mc4:3",
+   "item:tools:0"
+  ]
+ },
+ {
+  "id": "ho-061",
+  "lang": "en",
+  "style": "english",
+  "q": "Can I use a 48 volt lead acid battery with the hybrid inverter?",
+  "expect": [
+   "item:hybrid:2"
+  ]
+ },
+ {
+  "id": "ho-062",
+  "lang": "en",
+  "style": "english",
+  "q": "Why we must think about the coldest morning when we choose how many panels in one string?",
+  "expect": [
+   "item:hybrid:4",
+   "item:pv:1"
+  ]
+ },
+ {
+  "id": "ho-063",
+  "lang": "en",
+  "style": "english",
+  "q": "How many amps can go through the battery port of the hybrid inverter?",
+  "expect": [
+   "item:hybrid:3"
+  ]
+ },
+ {
+  "id": "ho-064",
+  "lang": "en",
+  "style": "english",
+  "q": "Where is the switch that cuts the panels from the second inverter?",
+  "expect": [
+   "item:hybrid2:1"
+  ]
+ },
+ {
+  "id": "ho-065",
+  "lang": "en",
+  "style": "english",
+  "q": "How does dust not get inside from the holes where the cables enter?",
+  "expect": [
+   "item:hybrid2:4"
+  ]
+ },
+ {
+  "id": "ho-066",
+  "lang": "en",
+  "style": "english",
+  "q": "What is the biggest load the off-grid one can run all the time?",
+  "expect": [
+   "item:offgrid:1"
+  ]
+ },
+ {
+  "id": "ho-067",
+  "lang": "en",
+  "style": "english",
+  "q": "Does the off-grid inverter send electricity back to the grid?",
+  "expect": [
+   "item:offgrid:0",
+   "item:offgrid:4"
+  ]
+ },
+ {
+  "id": "ho-068",
+  "lang": "en",
+  "style": "english",
+  "q": "Can I put a battery on the grid-tied inverter?",
+  "expect": [
+   "item:ongrid:0",
+   "faq:inverter-types"
+  ]
+ },
+ {
+  "id": "ho-069",
+  "lang": "en",
+  "style": "english",
+  "q": "How many amps on each phase does the 10 kW inverter give?",
+  "expect": [
+   "item:ongrid:1"
+  ]
+ },
+ {
+  "id": "ho-070",
+  "lang": "en",
+  "style": "english",
+  "q": "How can the sun run a water pump with no batteries?",
+  "expect": [
+   "item:vfd:0"
+  ]
+ },
+ {
+  "id": "ho-071",
+  "lang": "en",
+  "style": "english",
+  "q": "Where should I install the pump inverter in hot dusty weather?",
+  "expect": [
+   "item:vfd:9",
+   "item:vfd"
+  ]
+ },
+ {
+  "id": "ho-072",
+  "lang": "en",
+  "style": "english",
+  "q": "My pump motor is 10 hp, what size of pump inverter do I need?",
+  "expect": [
+   "item:vfd:2"
+  ]
+ },
+ {
+  "id": "ho-073",
+  "lang": "en",
+  "style": "english",
+  "q": "Why do people say 48 V battery when the label says 51.2?",
+  "expect": [
+   "item:lfp:0"
+  ]
+ },
+ {
+  "id": "ho-074",
+  "lang": "en",
+  "style": "english",
+  "q": "At what voltage does the lithium battery stop giving power?",
+  "expect": [
+   "item:lfp:5"
+  ]
+ },
+ {
+  "id": "ho-075",
+  "lang": "en",
+  "style": "english",
+  "q": "Can I add another rack battery later to have more storage?",
+  "expect": [
+   "item:lfp:8"
+  ]
+ },
+ {
+  "id": "ho-076",
+  "lang": "en",
+  "style": "english",
+  "q": "What is the meaning of C10 on the battery?",
+  "expect": [
+   "item:tubular:1"
+  ]
+ },
+ {
+  "id": "ho-077",
+  "lang": "en",
+  "style": "english",
+  "q": "How much current should I set to charge the tubular battery?",
+  "expect": [
+   "item:tubular:5"
+  ]
+ },
+ {
+  "id": "ho-078",
+  "lang": "en",
+  "style": "english",
+  "q": "Why does a tubular battery live longer than a flat plate one?",
+  "expect": [
+   "item:tubular:6"
+  ]
+ },
+ {
+  "id": "ho-079",
+  "lang": "en",
+  "style": "english",
+  "q": "What things does the BMS check inside the battery?",
+  "expect": [
+   "item:bms:1"
+  ]
+ },
+ {
+  "id": "ho-080",
+  "lang": "en",
+  "style": "english",
+  "q": "Which one should stop first, the inverter or the BMS?",
+  "expect": [
+   "item:bms:8",
+   "scn:s1:why:bms"
+  ]
+ },
+ {
+  "id": "ho-081",
+  "lang": "en",
+  "style": "english",
+  "q": "What happens if one cell goes higher than 3.65 volts?",
+  "expect": [
+   "item:bms:3"
+  ]
+ },
+ {
+  "id": "ho-082",
+  "lang": "en",
+  "style": "english",
+  "q": "What is better, mono or poly panels?",
+  "expect": [
+   "item:pv:0"
+  ]
+ },
+ {
+  "id": "ho-083",
+  "lang": "en",
+  "style": "english",
+  "q": "How do I get 550 watt from the volts and amps on the panel label?",
+  "expect": [
+   "item:pv:4"
+  ]
+ },
+ {
+  "id": "ho-084",
+  "lang": "en",
+  "style": "english",
+  "q": "What is the largest fuse I can use for this panel?",
+  "expect": [
+   "item:pv:8"
+  ]
+ },
+ {
+  "id": "ho-085",
+  "lang": "en",
+  "style": "english",
+  "q": "Is the panel connector ok in rain?",
+  "expect": [
+   "item:mc4:2"
+  ]
+ },
+ {
+  "id": "ho-086",
+  "lang": "en",
+  "style": "english",
+  "q": "Why is the copper in the solar wire silver colour and not red?",
+  "expect": [
+   "item:dcCable:4"
+  ]
+ },
+ {
+  "id": "ho-087",
+  "lang": "en",
+  "style": "english",
+  "q": "Why solar cable has so many thin wires inside and not one thick wire?",
+  "expect": [
+   "item:dcCable:5"
+  ]
+ },
+ {
+  "id": "ho-088",
+  "lang": "en",
+  "style": "english",
+  "q": "What wire size is for lights and what size for wall sockets?",
+  "expect": [
+   "item:acCable:5"
+  ]
+ },
+ {
+  "id": "ho-089",
+  "lang": "en",
+  "style": "english",
+  "q": "Which cable insulation is better for heat, PVC or XLPE?",
+  "expect": [
+   "item:acCable:4"
+  ]
+ },
+ {
+  "id": "ho-090",
+  "lang": "en",
+  "style": "english",
+  "q": "What tool do I use to open the solar plugs so I don't break them?",
+  "expect": [
+   "item:tools:1"
+  ]
+ },
+ {
+  "id": "ho-091",
+  "lang": "en",
+  "style": "english",
+  "q": "How can I take off the plastic from the wire and not damage the copper?",
+  "expect": [
+   "item:tools:3"
+  ]
+ },
+ {
+  "id": "ho-092",
+  "lang": "en",
+  "style": "english",
+  "q": "How do they protect the steel from rust?",
+  "expect": [
+   "item:galvanized:0"
+  ]
+ },
+ {
+  "id": "ho-093",
+  "lang": "en",
+  "style": "english",
+  "q": "Is slotted angle strong enough for a big solar structure?",
+  "expect": [
+   "item:meccano:1"
+  ]
+ },
+ {
+  "id": "ho-094",
+  "lang": "en",
+  "style": "english",
+  "q": "What can happen if the clamp is not the right size for the panel?",
+  "expect": [
+   "item:clamps:2"
+  ]
+ },
+ {
+  "id": "ho-095",
+  "lang": "en",
+  "style": "english",
+  "q": "Where do we put the surge protector in the system?",
+  "expect": [
+   "item:spd:5"
+  ]
+ },
+ {
+  "id": "ho-096",
+  "lang": "en",
+  "style": "english",
+  "q": "What device helps when lightning hits near the house?",
+  "expect": [
+   "item:spd:0",
+   "item:spd"
+  ]
+ },
+ {
+  "id": "ho-097",
+  "lang": "en",
+  "style": "english",
+  "q": "What happens if I connect plus and minus wrong on the DC breaker?",
+  "expect": [
+   "item:dcBreaker:3"
+  ]
+ },
+ {
+  "id": "ho-098",
+  "lang": "en",
+  "style": "english",
+  "q": "What device changes from national grid to generator by itself?",
+  "expect": [
+   "item:ats:0"
+  ]
+ },
+ {
+  "id": "ho-099",
+  "lang": "en",
+  "style": "english",
+  "q": "What does the transfer switch do when grid voltage becomes very low?",
+  "expect": [
+   "item:ats:5"
+  ]
+ },
+ {
+  "id": "ho-100",
+  "lang": "en",
+  "style": "english",
+  "q": "Can every clamp meter read the battery current?",
+  "expect": [
+   "item:clampMeter:0"
+  ]
+ },
+ {
+  "id": "ho-101",
+  "lang": "en",
+  "style": "english",
+  "q": "What is THD and why is it bad?",
+  "expect": [
+   "item:powerAnalyzer:2"
+  ]
+ },
+ {
+  "id": "ho-102",
+  "lang": "en",
+  "style": "english",
+  "q": "Why do we need a breaker between the battery and the inverter?",
+  "expect": [
+   "faq:breaker-before"
+  ]
+ },
+ {
+  "id": "ho-103",
+  "lang": "en",
+  "style": "english",
+  "q": "In the exercise my panels can give more but the inverter takes less, which setting is wrong?",
+  "expect": [
+   "scn:s2:why",
+   "scn:s2"
+  ]
+ },
+ {
+  "id": "ho-104",
+  "lang": "en",
+  "style": "english",
+  "q": "How fast does it disconnect if the voltage goes to 270?",
+  "expect": [
+   "scn:s5:limits",
+   "scn:s5:why"
+  ]
+ },
+ {
+  "id": "ho-105",
+  "lang": "en",
+  "style": "english",
+  "q": "What does fault F02 mean?",
+  "expect": [
+   "scn:s1:why:overload"
+  ]
+ },
+ {
+  "id": "ho-106",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "شلون أسوي دولمة طيبة؟",
+  "expect": []
+ },
+ {
+  "id": "ho-107",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "منو فاز بمباراة الزوراء والشرطة البارحة؟",
+  "expect": []
+ },
+ {
+  "id": "ho-108",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "شنو أحسن موبايل بسعر 300 ألف؟",
+  "expect": []
+ },
+ {
+  "id": "ho-109",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "شكد سعر اللوح الشمسي هسه بالسوق؟",
+  "expect": []
+ },
+ {
+  "id": "ho-110",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "محرك سيارتي يحمى هواي بالزحام، شنو أسوي؟",
+  "expect": []
+ },
+ {
+  "id": "ho-111",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "شلون أقوي نفسي بالإنكليزي قبل الامتحان؟",
+  "expect": []
+ },
+ {
+  "id": "ho-112",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "باجر الجو حار لو يمطر؟",
+  "expect": []
+ },
+ {
+  "id": "ho-113",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "سخان المي الشمسي شلون يسخن المي؟",
+  "expect": []
+ },
+ {
+  "id": "ho-114",
+  "lang": "ar",
+  "style": "iraqi",
+  "q": "أريد فلم حلو أشوفه الليلة",
+  "expect": []
+ },
+ {
+  "id": "ho-115",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "كيف تولد توربينات الرياح الكهرباء؟",
+  "expect": []
+ },
+ {
+  "id": "ho-116",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "ما عاصمة أستراليا؟",
+  "expect": []
+ },
+ {
+  "id": "ho-117",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "كيف أكتب سيرة ذاتية للتقديم على وظيفة؟",
+  "expect": []
+ },
+ {
+  "id": "ho-118",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "كم لاعباً في فريق كرة السلة؟",
+  "expect": []
+ },
+ {
+  "id": "ho-119",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "كيف يعمل السد في توليد الكهرباء من الماء؟",
+  "expect": []
+ },
+ {
+  "id": "ho-120",
+  "lang": "ar",
+  "style": "fusha",
+  "q": "ما أفضل طريقة لحفظ جدول الضرب؟",
+  "expect": []
+ },
+ {
+  "id": "ho-121",
+  "lang": "en",
+  "style": "english",
+  "q": "How do I cook rice so it does not stick?",
+  "expect": []
+ },
+ {
+  "id": "ho-122",
+  "lang": "en",
+  "style": "english",
+  "q": "How many blades does a wind turbine have and why?",
+  "expect": []
+ },
+ {
+  "id": "ho-123",
+  "lang": "en",
+  "style": "english",
+  "q": "Who won the last world cup?",
+  "expect": []
+ },
+ {
+  "id": "ho-124",
+  "lang": "en",
+  "style": "english",
+  "q": "My phone screen is broken, how much to repair it?",
+  "expect": []
+ },
+ {
+  "id": "ho-125",
+  "lang": "en",
+  "style": "english",
+  "q": "How often should I change the oil in my car?",
+  "expect": []
+ },
+ {
+  "id": "ho-126",
+  "lang": "en",
+  "style": "english",
+  "q": "How much does it cost to buy ten solar panels in Baghdad?",
+  "expect": []
+ },
+ {
+  "id": "ho-127",
+  "lang": "en",
+  "style": "english",
+  "q": "Can you help me with my history homework about Babylon?",
+  "expect": []
+ },
+ {
+  "id": "ho-128",
+  "lang": "en",
+  "style": "english",
+  "q": "How does a nuclear power station work?",
+  "expect": []
+ },
+ {
+  "id": "ho-129",
+  "lang": "en",
+  "style": "english",
+  "q": "What is a good exercise to lose weight?",
+  "expect": []
+ },
+ {
+  "id": "ho-130",
+  "lang": "en",
+  "style": "english",
+  "q": "Which solar water heater is best for a family of six?",
+  "expect": []
+ }
+]

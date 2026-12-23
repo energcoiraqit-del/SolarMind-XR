@@ -8,7 +8,7 @@
 import { C, OTHER, fill } from '../content';
 
 const T = C.tutor;
-import { Bm25 } from './bm25';
+import { Bm25, type Hit } from './bm25';
 import { itemIdByName, passageById, passages, scenarioIdByTitle, type Passage } from './kb';
 import { normalize, numbersIn, prepare, tokenize } from './normalize';
 import { englishOff, isEnglish, onTopic, screen, unsafeTemplate, type GuardVerdict } from './guard';
@@ -80,6 +80,29 @@ let index: Bm25 | null = null;
 /** FAQ answers that have intent patterns are reached only through them (intentFaq), so their words never pull other questions. */
 const INTENT_ONLY = new Set(T.faq.filter((f) => f.intent?.length).map((f) => `faq:${f.id}`));
 const getIndex = () => (index ??= new Bm25(passages().filter((p) => !INTENT_ONLY.has(p.id)).map((p) => ({ id: p.id, text: p.text, keys: p.keys }))));
+
+/**
+ * (23/12/2026) The example learner questions (content/<lang>/asks.ts), one document per question, id "<passage>#<n>".
+ * They only add to a passage's keyword score: score = text score + ASKS.bm x its best example question.
+ */
+export const ASKS = { bm: 0.3 };
+let askIndex: Bm25 | null = null;
+const getAskIndex = () => (askIndex ??= new Bm25(passages().filter((p) => !INTENT_ONLY.has(p.id)).flatMap((p) => p.asks.map((a, n) => ({ id: `${p.id}#${n}`, text: a })))));
+const baseId = (id: string) => id.split('#')[0]!;
+
+/** Keyword search over the passages, plus their example questions. */
+function searchAll(tokens: string[], boost: (id: string) => number): Hit[] {
+  const out = new Map(getIndex().search(tokens, boost).map((h) => [h.id, h]));
+  const seen = new Set<string>();
+  for (const a of getAskIndex().search(tokens, (id) => boost(baseId(id)))) {
+    const id = baseId(a.id);
+    if (seen.has(id)) continue; // best example question only (the hits are sorted)
+    seen.add(id);
+    const h = out.get(id);
+    out.set(id, { id, score: (h?.score ?? 0) + ASKS.bm * a.score, matched: [...new Set([...(h?.matched ?? []), ...a.matched])] });
+  }
+  return [...out.values()].sort((a, b) => b.score - a.score);
+}
 
 /** One "document" per item: its name only. Used to see which item a question names. */
 let names: Bm25 | null = null;
@@ -160,7 +183,7 @@ export function retrieve(q: string, ctx: TutorCtx = {}, k = 3) {
   // A pump item's rows answer only questions about a pump (pumpContext): "how many panels for a 5 kW inverter?" must
   // never get the 7.5 kW pump's "10–11 kWp" row, nor "my panels are dusty" the pump inverter's "In Iraq" row.
   const pumpOk = pumpContext(q, item);
-  const hits = ix.search(words.length ? words : tokens, boost).filter((h) => pumpOk || !isPump(passageById(h.id))).slice(0, k);
+  const hits = searchAll(words.length ? words : tokens, boost).filter((h) => pumpOk || !isPump(passageById(h.id))).slice(0, k);
   // Coverage: how much of the question (weighted by idf; unknown words weigh the most) the passage explains.
   // Numbers in the question ("is it 300 A?") do not count: the passage gives the real value.
   const uniq = [...new Set(tokens)].filter((t) => !/^[\d.]+$/.test(t));
@@ -394,9 +417,10 @@ function keywordAnswer(q: string, ctx: TutorCtx, s = q): TutorAnswer {
  *   only a minor word with the question (its keyword score is above 0 but below this share of the best one), it is a
  *   "closest row", not an answer, unless its meaning match is strong (strongZ, strongSim). Example: «شكد لازم يكون سمك
  *   الواير للبطرية؟» → the battery-voltage row (matches only «بطارية»; the cable rows match «كابل البطارية») → "not found".
+ * Recalibrated 23/12/2026 with the example questions (asks.ts): wBm25 2.5 → 4, override 1 → 0.5, minSim 0.82 → 0.83.
  * Mutable only so the evaluation script can sweep it; the lab never changes it.
  */
-export const HYBRID = { wBm25: 2.5, bmHalf: 6, semItem: 0.012, semScenario: 0.015, semOverview: 0, override: 1, minZ: 2.6, minSim: 0.82, strongZ: 4.5, strongSim: 0.83, minBmShare: 0.2 };
+export const HYBRID = { wBm25: 4, bmHalf: 6, semItem: 0.012, semScenario: 0.015, semOverview: 0, override: 0.5, minZ: 2.6, minSim: 0.83, strongZ: 4.5, strongSim: 0.83, minBmShare: 0.2 };
 
 export interface Ranked2 { id: string; fused: number; z: number; sim: number; bm: number }
 

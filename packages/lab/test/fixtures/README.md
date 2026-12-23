@@ -27,3 +27,9 @@ are not here: they live in the red-team sets.
 `test/semantic-eval-fixture.test.ts` checks that every expected id exists in both languages, that
 every item and scenario is covered, and the minimum counts (150 in-domain, 40 off-topic). If a card
 row is added or removed and ids shift, update the affected `expect` lists.
+
+## semantic-eval-heldout-2026-12-23.json
+
+105 lesson and 25 off-topic questions (Arabic and English), same fields. Written by a separate AI agent that saw only the
+passages, frozen by SHA-256 in the test, never used for tuning. Since 23/12/2026 all of `semantic-eval.json` is tuning data.
+Report it with `npm run eval:semantic -- --heldout`; a later claim needs a new file, not an edit of this one.
