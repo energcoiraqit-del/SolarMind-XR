@@ -5,6 +5,7 @@ import { chooseSmart, getSmart, onSmart, smartPercent, warmSemantic, type SmartS
 import { clickStep, createHold, popKey } from './ui/holdConfirm';
 import { announcement, nearestItem, trapTab, watchReducedMotion } from './ui/a11y';
 import { CardMirror, focusCardNext } from './ui/CardMirror';
+import { useTopInset } from './ui/topInset';
 import { C, LANGS, fill, switchLang } from './content';
 import { MAX_LEARNER_NO, TELEMETRY_MODE, checkCohort, validCohortCode, validLearnerNo } from './telemetry';
 import { ITEMS, MIN_ITEMS, SECTIONS } from './data/items';
@@ -500,7 +501,7 @@ function Caption() {
   const view = useCaptionView();
   if (!caption || (!speaking && !view.keep) || asking) return null;
   // Visual only for screen readers: the same line is announced once by TutorAnnouncer (A-03).
-  return <p className={`caption${view.cls}`} aria-hidden="true"><b>{T.chat.name}:</b> {caption}</p>;
+  return <p key={caption} className={`caption${view.cls}`} aria-hidden="true"><b>{T.chat.name}:</b> {caption}</p>;
 }
 
 /**
@@ -525,11 +526,13 @@ function TutorAnnouncer() {
   return <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">{text}</div>;
 }
 
+const PHONE = '(max-width:760px), (max-height:480px)';
 /** A-01: open the card of the stand nearest to the trainee (keyboard and screen-reader path to the cards). */
-const openNearest = () => {
+const openNearest = (tap: boolean) => {
   const id = nearestItem(standAt.x, standAt.z, SECTIONS, getState().shown);
   if (!id) return;
-  focusCardNext();
+  // 23/12/2026: a finger tap on a phone does not move the focus, because the focused text copy covered the device.
+  if (!tap || !matchMedia(PHONE).matches) focusCardNext();
   selectItem(id);
 };
 
@@ -698,6 +701,7 @@ export default function App() {
   // 15/12/2026: preloads the on-device model only with the trainer link ?ai=1; otherwise does nothing (opt-in).
   useEffect(() => { void warmSemantic(); }, []);
   const folded = busy && !menuOpen;
+  useTopInset(phase === 'lab' && !inXR);
   const go = (z: Parameters<typeof walkToZone>[0]) => { setMenuOpen(false); walkToZone(z); };
   const itemsTip = fill(T.bar.itemsTip, { seen, n: ITEMS.length, done: understood });
   return (
@@ -740,7 +744,7 @@ export default function App() {
                   <span className="mode-t">{mode === 'guided' ? S.modeGuidedShort : S.modeFreeShort}</span> <span aria-hidden="true">⇄</span>
                 </button>
               )}
-              {vr && <button className="btn" type="button" onClick={enterVR}>{T.bar.enterVR}</button>}
+              {vr && <button className="btn" type="button" onClick={enterVR} aria-label={T.bar.enterVR} title={T.bar.enterVR}><span className="vr-l">{T.bar.enterVR}</span><span className="vr-s" aria-hidden="true">VR</span></button>}
             </div>
           </header>
           <nav className={`go glass${folded ? ' folded' : ''}`} aria-label={T.nav.label}>
@@ -750,7 +754,7 @@ export default function App() {
             )}
             {!folded && (
               <>
-                <button type="button" id="nearest-part" onClick={() => { setMenuOpen(false); openNearest(); }}><Icon k="card" />{T.nav.nearest}</button>
+                <button type="button" id="nearest-part" onClick={(e) => { setMenuOpen(false); openNearest(e.detail > 0); }}><Icon k="card" />{T.nav.nearest}</button>
                 <button type="button" onClick={() => go('power')}><Icon k="power" />{T.nav.power}</button>
                 <button type="button" onClick={() => go('pv')}><Icon k="pv" />{T.nav.pv}</button>
                 <button type="button" onClick={() => go('mount')}><Icon k="mount" />{T.nav.mount}</button>

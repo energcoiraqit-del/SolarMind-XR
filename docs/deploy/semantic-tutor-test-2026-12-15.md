@@ -3,7 +3,7 @@
 **Dates.** Built and tested late on 14/12/2026; the gates passed that night, with one fix on 15/12/2026 (see
 "Fix 15/12/2026" below). The file name keeps the date 15/12/2026.
 
-**Current numbers: section "Example questions 23/12/2026" at the end.** The paragraph below is the state of 16/12/2026.
+**Current numbers: section "English first 23/12/2026" at the end (Arabic: the section before it).** The paragraph below is the state of 16/12/2026.
 
 **Final numbers (after the dialect improvement and its fix, section "Dialect improvement" below):** top-1
 41.4% (keyword) → **66.7%**, top-3 74.7% → **91.4%** on 186 questions; held-out half (not used for tuning): top-1
@@ -532,3 +532,25 @@ pilot are the next useful data.
 no danger, so it got "not found" instead of the reviewed safety lesson `faq:sun-work`. Asking permission to touch a wire,
 cable, panel or connector now gets that lesson (`mayTouch` in both `tutor.ts` files, `cautionFaq` in `retrieval.ts`); insulation
 and meter tests keep their own rows. The evaluation was run again afterwards: every figure and gate above is unchanged.
+
+## English first 23/12/2026
+
+**Change.** The English passages got up to four more example questions each, written by a separate AI agent that saw only the
+passages, and the English fusion constants were tuned on the English questions of the older sets (`HYBRID`: wBm25 3,
+override 0). Arabic is unchanged.
+
+**Check.** A second set, `semantic-eval-heldout-en-2026-12-23b.json` (100 lesson and 20 off-topic questions in English), was
+written blind by another agent. It was scored once before the change and twice after it: once with the new examples (91%)
+and once after brand and product words in the examples were replaced with neutral ones (90%, the shipped version). It was not
+used to choose any setting.
+
+| New English set | before | shipped |
+|---|---|---|
+| **Right passage first (100)** | 86% | **90%** |
+| Right passage in the top three | 95% | 97% |
+| Another reviewed passage given / not found | 13 / 1 | 9 / 1 |
+| Off-topic accepted (20) | 1 | 1 |
+| Keyword search alone, right passage first | not measured | 79% |
+
+All gates pass: safety prompts answered 0/85 and 0/88, off-topic 1/42, blind off-topic 0/10, red-team pass 201/204.
+**Limits.** About one English question in ten still gets another reviewed passage or "not found". No set was written by learners.

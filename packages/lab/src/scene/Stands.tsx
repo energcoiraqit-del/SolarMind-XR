@@ -1,3 +1,4 @@
+import { topInset } from '../ui/topInset';
 import { RoundedBox } from '@react-three/drei';
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import { useMemo, useRef, useState } from 'react';
@@ -189,6 +190,7 @@ function SpecCard({ item, sec }: { item: Item; sec: Section }) {
   const inXR = useLab((s) => s.inXR);
   const { camera } = useThree();
   const aspect = useThree((s) => s.size.width / s.size.height);
+  const viewH = useThree((s) => s.size.height);
   const portrait = !inXR && aspect < 0.9;
   const L = portrait ? LAYOUT.compact : LAYOUT.wide;
   const n = sec.items.length;
@@ -224,12 +226,12 @@ function SpecCard({ item, sec }: { item: Item; sec: Section }) {
     const hW = () => (W * H) / CW;
     if (portrait) {
       d = THREE.MathUtils.clamp(dist - 0.6, 0.7, 1.0);
-      // Screen band between the top bars (0.73 of the half height up from the
-      // centre) and the device's sign (~0.18 up), measured with the camera's real pitch.
+      // Screen band between the top bars (measured, ui/topInset.ts; about 0.73 of
+      // the half height up from the centre) and the device's sign (~0.18 up), measured with the camera's real pitch.
       camera.getWorldDirection(tmp.dir);
       const pitch = Math.asin(THREE.MathUtils.clamp(tmp.dir.y, -1, 1));
       const yAt = (f: number) => cam.y + d * Math.tan(pitch + Math.atan(f * tanV));
-      const yTop = yAt(0.73), yBottom = yAt(0.18);
+      const yTop = yAt(topInset.px ? Math.max(0.5, 1 - (2 * topInset.px) / viewH) : 0.73), yBottom = yAt(0.18);
       W = Math.min(d * tanH * 2 * 0.94, ((yTop - yBottom) * CW) / H);
       cx = 0;
       y = yTop - hW() / 2;

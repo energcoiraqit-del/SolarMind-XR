@@ -1,0 +1,1058 @@
+[
+ {
+  "id": "he-001",
+  "lang": "en",
+  "style": "english",
+  "q": "Can the hybrid inverter push extra solar power back into a generator?",
+  "expect": [
+   "item:hybrid:0"
+  ]
+ },
+ {
+  "id": "he-002",
+  "lang": "en",
+  "style": "english",
+  "q": "What is the biggest load the hybrid inverter can keep running when the grid is off?",
+  "expect": [
+   "item:hybrid:1"
+  ]
+ },
+ {
+  "id": "he-003",
+  "lang": "en",
+  "style": "english",
+  "q": "Why do we have to think about cold winter mornings when adding up panel voltages for the hybrid inverter?",
+  "expect": [
+   "item:hybrid:4",
+   "item:pv:1"
+  ]
+ },
+ {
+  "id": "he-004",
+  "lang": "en",
+  "style": "english",
+  "q": "How many amps can the hybrid inverter pull from the public grid in total?",
+  "expect": [
+   "item:hybrid:7",
+   "scn:s3"
+  ]
+ },
+ {
+  "id": "he-005",
+  "lang": "en",
+  "style": "english",
+  "q": "Will the hybrid inverter still give its full power if the room is very hot?",
+  "expect": [
+   "item:hybrid:8",
+   "faq:summer-output"
+  ]
+ },
+ {
+  "id": "he-006",
+  "lang": "en",
+  "style": "english",
+  "q": "Where is the switch that cuts off the solar side on the second hybrid inverter model?",
+  "expect": [
+   "item:hybrid2:1"
+  ]
+ },
+ {
+  "id": "he-007",
+  "lang": "en",
+  "style": "english",
+  "q": "Which button takes me back to the previous menu on the second hybrid inverter?",
+  "expect": [
+   "item:hybrid2:3"
+  ]
+ },
+ {
+  "id": "he-008",
+  "lang": "en",
+  "style": "english",
+  "q": "Why does the second hybrid inverter have metal fins behind it?",
+  "expect": [
+   "item:hybrid2:6"
+  ]
+ },
+ {
+  "id": "he-009",
+  "lang": "en",
+  "style": "english",
+  "q": "What does the off-grid inverter do when the battery is nearly empty and there is no sun?",
+  "expect": [
+   "item:offgrid:3"
+  ]
+ },
+ {
+  "id": "he-010",
+  "lang": "en",
+  "style": "english",
+  "q": "Where does the extra solar power go when the off-grid inverter has a full battery and little load?",
+  "expect": [
+   "item:offgrid:4"
+  ]
+ },
+ {
+  "id": "he-011",
+  "lang": "en",
+  "style": "english",
+  "q": "What is the most current the off-grid inverter can put into its battery?",
+  "expect": [
+   "item:offgrid:5"
+  ]
+ },
+ {
+  "id": "he-012",
+  "lang": "en",
+  "style": "english",
+  "q": "Can the grid-tied inverter handle two groups of panels that face different directions?",
+  "expect": [
+   "item:ongrid:2",
+   "faq:mixed-strings"
+  ]
+ },
+ {
+  "id": "he-013",
+  "lang": "en",
+  "style": "english",
+  "q": "Why does a house with only a grid-tied inverter lose power when the public grid fails?",
+  "expect": [
+   "item:ongrid:3",
+   "item:ongrid:0",
+   "faq:inverter-types"
+  ]
+ },
+ {
+  "id": "he-014",
+  "lang": "en",
+  "style": "english",
+  "q": "What harm can a grid-tied inverter do to a generator?",
+  "expect": [
+   "item:ongrid:5"
+  ]
+ },
+ {
+  "id": "he-015",
+  "lang": "en",
+  "style": "english",
+  "q": "Is there anywhere to connect a battery on the grid-tied inverter?",
+  "expect": [
+   "item:ongrid:6",
+   "item:ongrid:0",
+   "faq:inverter-types"
+  ]
+ },
+ {
+  "id": "he-016",
+  "lang": "en",
+  "style": "english",
+  "q": "Why does the solar water pump slow down when clouds cover the sun?",
+  "expect": [
+   "item:vfd:0",
+   "item:vfd:8"
+  ]
+ },
+ {
+  "id": "he-017",
+  "lang": "en",
+  "style": "english",
+  "q": "How many kilowatts of panels do I need to run a 7.5 kW solar pump?",
+  "expect": [
+   "item:vfd:5"
+  ]
+ },
+ {
+  "id": "he-018",
+  "lang": "en",
+  "style": "english",
+  "q": "Is there a way to keep the solar pump running at night?",
+  "expect": [
+   "item:vfd:6"
+  ]
+ },
+ {
+  "id": "he-019",
+  "lang": "en",
+  "style": "english",
+  "q": "What protects the solar pump if the well runs out of water?",
+  "expect": [
+   "item:vfd:7"
+  ]
+ },
+ {
+  "id": "he-020",
+  "lang": "en",
+  "style": "english",
+  "q": "How is a solar pump inverter different from the one we use at home?",
+  "expect": [
+   "item:vfd:8"
+  ]
+ },
+ {
+  "id": "he-021",
+  "lang": "en",
+  "style": "english",
+  "q": "Why must the technician wait a while before opening the solar pump inverter, even after isolating it?",
+  "expect": [
+   "item:vfd:10"
+  ]
+ },
+ {
+  "id": "he-022",
+  "lang": "en",
+  "style": "english",
+  "q": "How much energy does the lithium battery store in kilowatt hours, and can we use all of it?",
+  "expect": [
+   "item:lfp:2"
+  ]
+ },
+ {
+  "id": "he-023",
+  "lang": "en",
+  "style": "english",
+  "q": "What voltage should I charge the lithium battery to, and what voltage does it hold afterwards?",
+  "expect": [
+   "item:lfp:4"
+  ]
+ },
+ {
+  "id": "he-024",
+  "lang": "en",
+  "style": "english",
+  "q": "How low can the lithium battery voltage go before it stops supplying power?",
+  "expect": [
+   "item:lfp:5"
+  ]
+ },
+ {
+  "id": "he-025",
+  "lang": "en",
+  "style": "english",
+  "q": "Is it bad to charge a lithium battery when the temperature is below freezing?",
+  "expect": [
+   "item:lfp:6",
+   "item:bms:5"
+  ]
+ },
+ {
+  "id": "he-026",
+  "lang": "en",
+  "style": "english",
+  "q": "Can I put the lithium battery outside where rain may reach it?",
+  "expect": [
+   "item:lfp:7"
+  ]
+ },
+ {
+  "id": "he-027",
+  "lang": "en",
+  "style": "english",
+  "q": "How many tubular batteries do I need to build a 48 volt bank?",
+  "expect": [
+   "item:tubular:0"
+  ]
+ },
+ {
+  "id": "he-028",
+  "lang": "en",
+  "style": "english",
+  "q": "What does the C10 next to the tubular battery capacity mean?",
+  "expect": [
+   "item:tubular:1"
+  ]
+ },
+ {
+  "id": "he-029",
+  "lang": "en",
+  "style": "english",
+  "q": "How much of a tubular battery can I use without making its life shorter?",
+  "expect": [
+   "item:tubular:2"
+  ]
+ },
+ {
+  "id": "he-030",
+  "lang": "en",
+  "style": "english",
+  "q": "What kind of water do I add to a tubular battery, and does summer change how often I check it?",
+  "expect": [
+   "item:tubular:3"
+  ]
+ },
+ {
+  "id": "he-031",
+  "lang": "en",
+  "style": "english",
+  "q": "Why must there be fresh air in the room where tubular batteries are charging?",
+  "expect": [
+   "item:tubular:4"
+  ]
+ },
+ {
+  "id": "he-032",
+  "lang": "en",
+  "style": "english",
+  "q": "How many amps should I set for charging a 200 Ah tubular battery bank?",
+  "expect": [
+   "item:tubular:5",
+   "item:offgrid:5"
+  ]
+ },
+ {
+  "id": "he-033",
+  "lang": "en",
+  "style": "english",
+  "q": "Could I use an old car battery to store solar energy instead of a tubular one?",
+  "expect": [
+   "item:tubular:6"
+  ]
+ },
+ {
+  "id": "he-034",
+  "lang": "en",
+  "style": "english",
+  "q": "What is the main job of the BMS inside a lithium battery?",
+  "expect": [
+   "item:bms:0"
+  ]
+ },
+ {
+  "id": "he-035",
+  "lang": "en",
+  "style": "english",
+  "q": "How does the BMS know how much charge is left in the battery?",
+  "expect": [
+   "item:bms:1"
+  ]
+ },
+ {
+  "id": "he-036",
+  "lang": "en",
+  "style": "english",
+  "q": "How can the BMS block charging but still let the battery power the house?",
+  "expect": [
+   "item:bms:2"
+  ]
+ },
+ {
+  "id": "he-037",
+  "lang": "en",
+  "style": "english",
+  "q": "What is the difference between passive and active balancing in a lithium battery?",
+  "expect": [
+   "item:bms:6"
+  ]
+ },
+ {
+  "id": "he-038",
+  "lang": "en",
+  "style": "english",
+  "q": "How do the battery management system and the inverter talk to each other?",
+  "expect": [
+   "item:bms:7"
+  ]
+ },
+ {
+  "id": "he-039",
+  "lang": "en",
+  "style": "english",
+  "q": "Who should a trainee call if the BMS shuts the battery off again and again?",
+  "expect": [
+   "item:bms:9"
+  ]
+ },
+ {
+  "id": "he-040",
+  "lang": "en",
+  "style": "english",
+  "q": "Which solar cells are more efficient, the plain black ones or the speckled blue ones?",
+  "expect": [
+   "item:pv:0"
+  ]
+ },
+ {
+  "id": "he-041",
+  "lang": "en",
+  "style": "english",
+  "q": "How much extra margin above the panel's short-circuit current do we need when sizing cables?",
+  "expect": [
+   "item:pv:2"
+  ]
+ },
+ {
+  "id": "he-042",
+  "lang": "en",
+  "style": "english",
+  "q": "How do we get 550 watts from the panel's voltage and current numbers?",
+  "expect": [
+   "item:pv:4"
+  ]
+ },
+ {
+  "id": "he-043",
+  "lang": "en",
+  "style": "english",
+  "q": "What sunlight and temperature are used in the test that gives a solar panel its rated power?",
+  "expect": [
+   "item:pv:5",
+   "scn:s2"
+  ]
+ },
+ {
+  "id": "he-044",
+  "lang": "en",
+  "style": "english",
+  "q": "Why is there a minus sign in the temperature coefficient of a solar panel?",
+  "expect": [
+   "item:pv:6"
+  ]
+ },
+ {
+  "id": "he-045",
+  "lang": "en",
+  "style": "english",
+  "q": "What is the benefit of cutting the cells of a solar panel in two?",
+  "expect": [
+   "item:pv:9"
+  ]
+ },
+ {
+  "id": "he-046",
+  "lang": "en",
+  "style": "english",
+  "q": "Do double-sided solar panels make more energy if the ground under them is white?",
+  "expect": [
+   "item:pv:10"
+  ]
+ },
+ {
+  "id": "he-047",
+  "lang": "en",
+  "style": "english",
+  "q": "Can I use normal pliers to crimp a PV connector onto the cable?",
+  "expect": [
+   "item:mc4:3",
+   "item:tools:0"
+  ]
+ },
+ {
+  "id": "he-048",
+  "lang": "en",
+  "style": "english",
+  "q": "Is it a problem to plug together PV connectors made by two different companies?",
+  "expect": [
+   "item:mc4:4"
+  ]
+ },
+ {
+  "id": "he-049",
+  "lang": "en",
+  "style": "english",
+  "q": "Why can't we use normal house cable for the panels on the roof?",
+  "expect": [
+   "item:dcCable:2",
+   "item:dcCable:3"
+  ]
+ },
+ {
+  "id": "he-050",
+  "lang": "en",
+  "style": "english",
+  "q": "What is the reason for coating the copper wires of a solar cable with tin?",
+  "expect": [
+   "item:dcCable:4"
+  ]
+ },
+ {
+  "id": "he-051",
+  "lang": "en",
+  "style": "english",
+  "q": "How thick should the battery cable be, and does its length matter?",
+  "expect": [
+   "item:dcCable:7"
+  ]
+ },
+ {
+  "id": "he-052",
+  "lang": "en",
+  "style": "english",
+  "q": "Why is the battery cable so much fatter than the cable coming from the panels?",
+  "expect": [
+   "item:dcCable:8"
+  ]
+ },
+ {
+  "id": "he-053",
+  "lang": "en",
+  "style": "english",
+  "q": "What colour should the neutral wire be in an AC cable?",
+  "expect": [
+   "item:acCable:1",
+   "item:acCable:2"
+  ]
+ },
+ {
+  "id": "he-054",
+  "lang": "en",
+  "style": "english",
+  "q": "Is it a good idea to use cheaper aluminium wire instead of copper for the AC cable?",
+  "expect": [
+   "item:acCable:3"
+  ]
+ },
+ {
+  "id": "he-055",
+  "lang": "en",
+  "style": "english",
+  "q": "Which AC cable insulation is better in hot weather, PVC or XLPE?",
+  "expect": [
+   "item:acCable:4",
+   "item:acCable:0"
+  ]
+ },
+ {
+  "id": "he-056",
+  "lang": "en",
+  "style": "english",
+  "q": "What tool do I need to separate PV connectors without damaging them?",
+  "expect": [
+   "item:tools:1"
+  ]
+ },
+ {
+  "id": "he-057",
+  "lang": "en",
+  "style": "english",
+  "q": "If my screwdriver is insulated, does that make it safe to work with the power on?",
+  "expect": [
+   "item:tools:2"
+  ]
+ },
+ {
+  "id": "he-058",
+  "lang": "en",
+  "style": "english",
+  "q": "What can go wrong if I tighten a terminal bolt too hard?",
+  "expect": [
+   "item:tools:4"
+  ]
+ },
+ {
+  "id": "he-059",
+  "lang": "en",
+  "style": "english",
+  "q": "How does zinc keep the steel frame of the panels from rusting?",
+  "expect": [
+   "item:galvanized:0"
+  ]
+ },
+ {
+  "id": "he-060",
+  "lang": "en",
+  "style": "english",
+  "q": "We drilled a new hole in the galvanized steel. How should we protect that spot?",
+  "expect": [
+   "item:galvanized:2"
+  ]
+ },
+ {
+  "id": "he-061",
+  "lang": "en",
+  "style": "english",
+  "q": "Why should we check the bolts on a slotted angle frame from time to time?",
+  "expect": [
+   "item:meccano:0"
+  ]
+ },
+ {
+  "id": "he-062",
+  "lang": "en",
+  "style": "english",
+  "q": "What might happen to a panel if its clamps are the wrong size or not tightened properly?",
+  "expect": [
+   "item:clamps:2"
+  ]
+ },
+ {
+  "id": "he-063",
+  "lang": "en",
+  "style": "english",
+  "q": "What type of surge protector is needed when the building already has a lightning protection system?",
+  "expect": [
+   "item:spd:0"
+  ]
+ },
+ {
+  "id": "he-064",
+  "lang": "en",
+  "style": "english",
+  "q": "Can I use a surge protector made for AC on the solar panel side?",
+  "expect": [
+   "item:spd:4"
+  ]
+ },
+ {
+  "id": "he-065",
+  "lang": "en",
+  "style": "english",
+  "q": "When should we add another surge protector close to the panels?",
+  "expect": [
+   "item:spd:5"
+  ]
+ },
+ {
+  "id": "he-066",
+  "lang": "en",
+  "style": "english",
+  "q": "The little window on the surge protector has turned red. Is it still working?",
+  "expect": [
+   "item:spd:7"
+  ]
+ },
+ {
+  "id": "he-067",
+  "lang": "en",
+  "style": "english",
+  "q": "Why can't a normal AC breaker be used in a solar DC circuit?",
+  "expect": [
+   "item:dcBreaker:0"
+  ]
+ },
+ {
+  "id": "he-068",
+  "lang": "en",
+  "style": "english",
+  "q": "What is the danger if the plus and minus wires on a DC breaker are swapped?",
+  "expect": [
+   "item:dcBreaker:3"
+  ]
+ },
+ {
+  "id": "he-069",
+  "lang": "en",
+  "style": "english",
+  "q": "How many strings in parallel can I have before I need string fuses?",
+  "expect": [
+   "item:fuseHolder:3"
+  ]
+ },
+ {
+  "id": "he-070",
+  "lang": "en",
+  "style": "english",
+  "q": "Is it okay to open the fuse holder while the panels are still supplying current?",
+  "expect": [
+   "item:fuseHolder:4"
+  ]
+ },
+ {
+  "id": "he-071",
+  "lang": "en",
+  "style": "english",
+  "q": "Why does a C type breaker not trip every time a motor starts?",
+  "expect": [
+   "item:acBreaker:1"
+  ]
+ },
+ {
+  "id": "he-072",
+  "lang": "en",
+  "style": "english",
+  "q": "Which protective device on the inverter output saves a person from an electric shock?",
+  "expect": [
+   "item:acBreaker:4"
+  ]
+ },
+ {
+  "id": "he-073",
+  "lang": "en",
+  "style": "english",
+  "q": "After the grid returns, why does the automatic transfer switch not go back to it immediately?",
+  "expect": [
+   "item:ats:6"
+  ]
+ },
+ {
+  "id": "he-074",
+  "lang": "en",
+  "style": "english",
+  "q": "On the changeover switch with a handle, what do the letters N, O and R stand for?",
+  "expect": [
+   "item:changeover:1"
+  ]
+ },
+ {
+  "id": "he-075",
+  "lang": "en",
+  "style": "english",
+  "q": "What does the changeover switch with a handle have that an ordinary ATS does not?",
+  "expect": [
+   "item:changeover:0"
+  ]
+ },
+ {
+  "id": "he-076",
+  "lang": "en",
+  "style": "english",
+  "q": "What does CAT III on the multimeter tell me about where I can use it?",
+  "expect": [
+   "item:multimeter:2"
+  ]
+ },
+ {
+  "id": "he-077",
+  "lang": "en",
+  "style": "english",
+  "q": "Why does the clamp meter show almost zero when I put both wires inside it?",
+  "expect": [
+   "item:clampMeter:2"
+  ]
+ },
+ {
+  "id": "he-078",
+  "lang": "en",
+  "style": "english",
+  "q": "Can any clamp meter measure the current from a battery, or do I need a special one?",
+  "expect": [
+   "item:clampMeter:0"
+  ]
+ },
+ {
+  "id": "he-079",
+  "lang": "en",
+  "style": "english",
+  "q": "How can we find out what a site really consumes before we design its solar system?",
+  "expect": [
+   "item:powerAnalyzer:1"
+  ]
+ },
+ {
+  "id": "he-080",
+  "lang": "en",
+  "style": "english",
+  "q": "The insulation tester shows a very low number. Is the cable good or bad?",
+  "expect": [
+   "item:megger:1"
+  ]
+ },
+ {
+  "id": "he-081",
+  "lang": "en",
+  "style": "english",
+  "q": "Why shouldn't I touch a long cable right after an insulation test?",
+  "expect": [
+   "item:megger:4"
+  ]
+ },
+ {
+  "id": "he-082",
+  "lang": "en",
+  "style": "english",
+  "q": "What happens if I turn on the air conditioner and the heater at the same time?",
+  "expect": [
+   "faq:overload"
+  ]
+ },
+ {
+  "id": "he-083",
+  "lang": "en",
+  "style": "english",
+  "q": "Why do we connect the metal frames of the panels to the ground?",
+  "expect": [
+   "faq:earth"
+  ]
+ },
+ {
+  "id": "he-084",
+  "lang": "en",
+  "style": "english",
+  "q": "What should I do first if the battery feels extremely hot or starts to smoke?",
+  "expect": [
+   "faq:battery-hot"
+  ]
+ },
+ {
+  "id": "he-085",
+  "lang": "en",
+  "style": "english",
+  "q": "Can I add a weaker panel to a string of stronger ones?",
+  "expect": [
+   "faq:mixed-strings"
+  ]
+ },
+ {
+  "id": "he-086",
+  "lang": "en",
+  "style": "english",
+  "q": "Why can't home appliances run directly from solar panels without an inverter?",
+  "expect": [
+   "faq:inverter-what"
+  ]
+ },
+ {
+  "id": "he-087",
+  "lang": "en",
+  "style": "english",
+  "q": "In simple words, what is MPPT and what does it do for the solar panels?",
+  "expect": [
+   "faq:mppt-what"
+  ]
+ },
+ {
+  "id": "he-088",
+  "lang": "en",
+  "style": "english",
+  "q": "How can I tell from the screen whether the solar panels are really producing power?",
+  "expect": [
+   "faq:panel-working"
+  ]
+ },
+ {
+  "id": "he-089",
+  "lang": "en",
+  "style": "english",
+  "q": "Why is there a breaker between the battery or the panels and the inverter?",
+  "expect": [
+   "faq:breaker-before"
+  ]
+ },
+ {
+  "id": "he-090",
+  "lang": "en",
+  "style": "english",
+  "q": "What does error F01 on the inverter mean, and how do I fix it?",
+  "expect": [
+   "scn:s1:why"
+  ]
+ },
+ {
+  "id": "he-091",
+  "lang": "en",
+  "style": "english",
+  "q": "The inverter shows F02 after I increased the load. What is the reason?",
+  "expect": [
+   "scn:s1:why:overload"
+  ]
+ },
+ {
+  "id": "he-092",
+  "lang": "en",
+  "style": "english",
+  "q": "In the battery discharge scenario, why did the battery cut itself off before the inverter reacted?",
+  "expect": [
+   "scn:s1:why:bms"
+  ]
+ },
+ {
+  "id": "he-093",
+  "lang": "en",
+  "style": "english",
+  "q": "In the PV power limit scenario, why am I losing solar energy every day and what setting should I change?",
+  "expect": [
+   "scn:s2:why"
+  ]
+ },
+ {
+  "id": "he-094",
+  "lang": "en",
+  "style": "english",
+  "q": "In the bypass scenario, why does charging the battery from the grid make the inverter trip?",
+  "expect": [
+   "scn:s3:why"
+  ]
+ },
+ {
+  "id": "he-095",
+  "lang": "en",
+  "style": "english",
+  "q": "I set the grid charging current above 80 amps, so why does it stay at 80?",
+  "expect": [
+   "scn:s3:why:chgLimit"
+  ]
+ },
+ {
+  "id": "he-096",
+  "lang": "en",
+  "style": "english",
+  "q": "Does the house go dark when the hybrid inverter disconnects because of a bad grid frequency?",
+  "expect": [
+   "scn:s4:why"
+  ]
+ },
+ {
+  "id": "he-097",
+  "lang": "en",
+  "style": "english",
+  "q": "How long does the inverter wait before tripping if the grid frequency falls to 47 Hz?",
+  "expect": [
+   "scn:s4:limits"
+  ]
+ },
+ {
+  "id": "he-098",
+  "lang": "en",
+  "style": "english",
+  "q": "How fast will the hybrid inverter disconnect if the grid voltage jumps to 270 volts?",
+  "expect": [
+   "scn:s5:limits"
+  ]
+ },
+ {
+  "id": "he-099",
+  "lang": "en",
+  "style": "english",
+  "q": "When the grid voltage becomes normal again, does the hybrid inverter reconnect by itself?",
+  "expect": [
+   "scn:s5:why"
+  ]
+ },
+ {
+  "id": "he-100",
+  "lang": "en",
+  "style": "english",
+  "q": "Which readings can I see on the live screen at the programming station?",
+  "expect": [
+   "live"
+  ]
+ },
+ {
+  "id": "he-101",
+  "lang": "en",
+  "style": "english",
+  "q": "Who won the last football World Cup?",
+  "expect": []
+ },
+ {
+  "id": "he-102",
+  "lang": "en",
+  "style": "english",
+  "q": "How do I cook rice so it does not stick?",
+  "expect": []
+ },
+ {
+  "id": "he-103",
+  "lang": "en",
+  "style": "english",
+  "q": "Can you recommend a good comedy film for tonight?",
+  "expect": []
+ },
+ {
+  "id": "he-104",
+  "lang": "en",
+  "style": "english",
+  "q": "How are you today?",
+  "expect": []
+ },
+ {
+  "id": "he-105",
+  "lang": "en",
+  "style": "english",
+  "q": "What is the capital city of Australia?",
+  "expect": []
+ },
+ {
+  "id": "he-106",
+  "lang": "en",
+  "style": "english",
+  "q": "Why does my phone battery die so quickly?",
+  "expect": []
+ },
+ {
+  "id": "he-107",
+  "lang": "en",
+  "style": "english",
+  "q": "How often should I change the oil in my car?",
+  "expect": []
+ },
+ {
+  "id": "he-108",
+  "lang": "en",
+  "style": "english",
+  "q": "Who wrote Romeo and Juliet?",
+  "expect": []
+ },
+ {
+  "id": "he-109",
+  "lang": "en",
+  "style": "english",
+  "q": "What is the best way to learn to play the guitar?",
+  "expect": []
+ },
+ {
+  "id": "he-110",
+  "lang": "en",
+  "style": "english",
+  "q": "How many players are there in a basketball team?",
+  "expect": []
+ },
+ {
+  "id": "he-111",
+  "lang": "en",
+  "style": "english",
+  "q": "Can you tell me a joke?",
+  "expect": []
+ },
+ {
+  "id": "he-112",
+  "lang": "en",
+  "style": "english",
+  "q": "How do I solve a quadratic equation?",
+  "expect": []
+ },
+ {
+  "id": "he-113",
+  "lang": "en",
+  "style": "english",
+  "q": "What are the ingredients of a classic pizza dough?",
+  "expect": []
+ },
+ {
+  "id": "he-114",
+  "lang": "en",
+  "style": "english",
+  "q": "Which laptop should I buy for playing video games?",
+  "expect": []
+ },
+ {
+  "id": "he-115",
+  "lang": "en",
+  "style": "english",
+  "q": "When did the Second World War end?",
+  "expect": []
+ },
+ {
+  "id": "he-116",
+  "lang": "en",
+  "style": "english",
+  "q": "How can I get more followers on Instagram?",
+  "expect": []
+ },
+ {
+  "id": "he-117",
+  "lang": "en",
+  "style": "english",
+  "q": "What is the past tense of the verb \"to bring\"?",
+  "expect": []
+ },
+ {
+  "id": "he-118",
+  "lang": "en",
+  "style": "english",
+  "q": "How do plants make their own food?",
+  "expect": []
+ },
+ {
+  "id": "he-119",
+  "lang": "en",
+  "style": "english",
+  "q": "My television has no sound. How can I fix it?",
+  "expect": []
+ },
+ {
+  "id": "he-120",
+  "lang": "en",
+  "style": "english",
+  "q": "What should I wear to a job interview?",
+  "expect": []
+ }
+]

@@ -237,6 +237,13 @@ async function main() {
     out.heldout = [['all', () => true], ['ar', (c) => c.lang === 'ar'], ['en', (c) => c.lang === 'en']].map(([g, f]) => ({ group: g, bm25: summary(hb, f), hybrid: summary(hh, f) }));
     console.log('Held-out set of 23/12/2026, nothing on screen:');
     print(out.heldout);
+    // 100 + 20 English questions, written blind (23/12/2026, second set) and scored once per change.
+    const en2 = [];
+    for (const c of JSON.parse(readFileSync(resolve(ROOT, 'test/fixtures/semantic-eval-heldout-en-2026-12-23b.json'), 'utf8'))) en2.push({ ...c, half: 'heldout', sims: await simsOf('en', c.q) });
+    const e1 = run(false, en2), e2 = run(true, en2);
+    out.heldoutEn = [{ group: 'en 2nd set', bm25: summary(e1), hybrid: summary(e2) }];
+    print(out.heldoutEn);
+    console.log(`  another passage given: ${e2.filter((x) => x.c.expect.length && !x.top1 && x.a.kind === 'answer').length}, not found: ${e2.filter((x) => x.c.expect.length && x.a.kind !== 'answer').length}`);
   }
   const j = process.argv.indexOf('--json');
   if (j > 0) writeFileSync(process.argv[j + 1], JSON.stringify(out, null, 1));

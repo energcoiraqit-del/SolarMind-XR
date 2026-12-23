@@ -420,9 +420,10 @@ function keywordAnswer(q: string, ctx: TutorCtx, s = q): TutorAnswer {
  *   "closest row", not an answer, unless its meaning match is strong (strongZ, strongSim). Example: «شكد لازم يكون سمك
  *   الواير للبطرية؟» → the battery-voltage row (matches only «بطارية»; the cable rows match «كابل البطارية») → "not found".
  * Recalibrated 23/12/2026 with the example questions (asks.ts): wBm25 2.5 → 4, override 1 → 0.5, minSim 0.82 → 0.83.
+ * English (23/12/2026, more example questions per passage): wBm25 3, override 0, tuned on the English evaluation questions only.
  * Mutable only so the evaluation script can sweep it; the lab never changes it.
  */
-export const HYBRID = { wBm25: 4, bmHalf: 6, semItem: 0.012, semScenario: 0.015, semOverview: 0, override: 0.5, minZ: 2.6, minSim: 0.83, strongZ: 4.5, strongSim: 0.83, minBmShare: 0.2 };
+export const HYBRID = { wBm25: C.lang === 'en' ? 3 : 4, bmHalf: 6, semItem: 0.012, semScenario: 0.015, semOverview: 0, override: C.lang === 'en' ? 0 : 0.5, minZ: 2.6, minSim: 0.83, strongZ: 4.5, strongSim: 0.83, minBmShare: 0.2 };
 
 export interface Ranked2 { id: string; fused: number; z: number; sim: number; bm: number }
 
