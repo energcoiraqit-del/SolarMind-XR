@@ -529,9 +529,17 @@ button.rec-badge{cursor:pointer}
   .app.near-station .qcard{top:auto;bottom:8px;left:auto;right:auto;inset-inline:var(--gap) auto;transform:none;width:min(340px,44%);max-height:calc(100% - var(--bar-b,52px) - 16px);border-radius:20px}
   .app.near-station .caption{top:auto;bottom:8px;left:auto;right:auto;inset-inline:calc(min(290px,38%) + 16px) 74px;transform:none;width:auto;min-width:0;max-height:5.6em;text-align:start}
 }
+@media (min-width:761px) and (min-height:481px){
+  /* The spec card stands on the left in both languages; the English menu is on the left too, so it steps aside (24/12/2026). */
+  [dir=ltr] .app.card-open .go{left:auto;right:var(--gap)}
+}
 /* Larger screens: with a card open, Soly's words stand to the right of the device, above the walking pad (they touched the card). */
 @media (min-width:1001px) and (min-height:481px){
   .app.card-open:not(.chat-open) .caption{left:auto;right:100px;bottom:150px;transform:none;width:min(420px,calc(50% - 230px));min-width:0;max-height:calc(100% - 260px);overflow-y:auto;text-align:start}
+  /* English: the walking pad is on the left, so the words can sit lower, clear of the opened menu. */
+  [dir=ltr] .app.card-open:not(.chat-open) .caption{bottom:24px}
 }
+/* The English chat opens on the right: the menu stands beside it, not behind it. */
+@media (min-width:1101px) and (min-height:481px){[dir=ltr] .app.card-open.chat-open .go{right:calc(360px + 2 * var(--gap))}}
 /* Upright phones: with the chat open its text is already in the chat; the caption was cut off behind the sheet. */
 @media (max-width:760px) and (orientation:portrait){.app.chat-open .caption{display:none}}
