@@ -121,6 +121,24 @@ function fit(ctx: CanvasRenderingContext2D, t: string, size: number, maxW: numbe
   return w <= maxW ? size : Math.max(Math.round(size * 0.7), Math.floor((size * maxW) / w));
 }
 
+/**
+ * The item name in the header. The compact (phone) header has no room for the section name, two name lines and the
+ * ◀ n of m ▶ row, so there a long name first shrinks a little to stay on one line; if that is not enough it takes
+ * two full lines and the section name is left out (it is also on the stand's sign). 24/12/2026.
+ */
+function nameLines(ctx: CanvasRenderingContext2D, L: Layout, name: string, many: boolean) {
+  const w = L.tx1 - L.tx0;
+  // Never more than two lines: a very long name gets smaller instead of losing its last words.
+  let size = L.nameSize;
+  let lines = wrap(ctx, name, size, w, 700);
+  while (lines.length > 2 && size > 28) lines = wrap(ctx, name, --size, w, 700);
+  if (lines.length === 1) return { lines, size, lh: L.nameLh, y0: many ? L.nameTop + L.nameLh / 3 : L.nameTop, section: true };
+  if (L !== LAYOUT.compact || !many) return { lines, size, lh: L.nameLh, y0: L.nameTop, section: true };
+  const one = Math.floor((L.nameSize * w) / measure(ctx, name, L.nameSize, 700));
+  if (one >= 34) return { lines: [name], size: one, lh: L.nameLh, y0: L.nameTop + L.nameLh / 3, section: true };
+  return { lines, size, lh: 46, y0: L.secY - 2, section: false };
+}
+
 function drawCard(ctx: CanvasRenderingContext2D, L: Layout, item: Item, sec: Section | undefined, idx: number, n: number, active: number, photo: HTMLImageElement | null, nPhotos: number, H: number) {
   const fy = H - MG - L.foot + 4;
   const w = CW;
@@ -143,10 +161,9 @@ function drawCard(ctx: CanvasRenderingContext2D, L: Layout, item: Item, sec: Sec
   const many = n > 1;
   // The photo stays on the left; the text starts at the right edge in Arabic and after the photo in English.
   const tStart = RTL ? L.tx1 : L.tx0;
-  if (sec && many) text(ctx, sec.name, tStart, L.secY, 27, { color: INK.sec, weight: 600, max: textW });
-  const lines = wrap(ctx, item.name, L.nameSize, textW, 700).slice(0, 2);
-  const nameY0 = lines.length === 1 && many ? L.nameTop + L.nameLh / 3 : L.nameTop;
-  lines.forEach((l, i) => text(ctx, l, tStart, nameY0 + i * L.nameLh, L.nameSize, { color: INK.name, weight: 700, max: textW }));
+  const head = nameLines(ctx, L, item.name, many);
+  if (sec && many && head.section) text(ctx, sec.name, tStart, L.secY, 27, { color: INK.sec, weight: 600, max: textW });
+  head.lines.forEach((l, k) => text(ctx, l, tStart, head.y0 + k * head.lh, head.size, { color: INK.name, weight: 700, max: textW }));
   if (many) {
     // RTL: "previous" on the right (▶, blue), "next" on the left (◀, green). LTR: previous ◀ on the left, next ▶ on the right.
     roundRect(ctx, L.tx1 - NAV_W, L.navY - NAV_H / 2, NAV_W, NAV_H, 16, RTL ? INK.blue : INK.green);
