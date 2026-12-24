@@ -312,7 +312,7 @@ try {
 
   const sameOrigin = failures
     .map((f) => ({ url: reqUrls.get(f.requestId) ?? '?', err: f.errorText }))
-    .filter((f) => f.url.startsWith(origin) && !/\/stats(\.html|\/)/.test(f.url) && !f.url.endsWith('/sw.js'));
+    .filter((f) => f.url.startsWith(origin) && !/\/stats(\.html|\/)/.test(f.url) && !/\/sw\.js(\?|$)/.test(f.url));
   check(sameOrigin.length === 0, 'no lab file failed to load offline', sameOrigin.slice(0, 5).map((f) => `${f.url.slice(origin.length)} ${f.err}`).join('; '));
 } catch (e) {
   failed++;

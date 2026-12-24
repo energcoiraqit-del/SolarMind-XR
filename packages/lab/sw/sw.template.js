@@ -12,9 +12,10 @@
  *   never downloaded at install, and the page asks for them only after the learner or trainer chooses the
  *   download (src/tutor/semantic.ts, opt-in); the first load stores them, cache first, in a separate
  *   cache named after their contents (solarmind-model-...), which survives lab updates until the model changes.
- * - fetch: answers ONLY requests for those exact files, from that cache. Everything else goes straight to the
+ * - fetch: answers ONLY requests for those exact files, from that cache (the page: see below). Everything else goes straight to the
  *   network and is never stored: Supabase (statistics), the tutor gateway, the public statistics page and
  *   its config, any other site. Nothing about a learner is ever cached.
+ * - the page itself: network first (3 s limit), so an online visit always opens the newest build; else the kept copy.
  * - updates: a new build installs quietly in the background and WAITS. The page asks it to take over only at
  *   the next start, while the start screen is showing (src/sw/register.ts), and only when this is the only
  *   open lab tab, then reloads once. Never in the middle of a learner's session.
@@ -81,9 +82,35 @@ self.addEventListener('message', (event) => {
   event.waitUntil(self.clients.matchAll({ type: 'window' }).then((list) => { if (list.length <= 1) return self.skipWaiting(); }));
 });
 
+/** How long a page load waits for the network before the kept copy opens (slow or no internet). */
+const PAGE_TIMEOUT_MS = 3000;
+
+/**
+ * The page itself: the newest one from the network when online, else the kept copy. (24/12/2026: phones that had
+ * opened the lab before kept showing the previous build on the first visit after an update.) The new page's own
+ * script files have new names, so they come from the network; the full offline copy follows with the new worker.
+ */
+async function page(request) {
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), PAGE_TIMEOUT_MS);
+  try {
+    const res = await fetch(ROOT + new URL(request.url).search, { cache: 'no-cache', credentials: 'same-origin', signal: stop.signal });
+    if (res.ok && res.type === 'basic' && !res.redirected) {
+      const body = await res.blob(); // whole page inside the time limit
+      return new Response(body, { status: res.status, statusText: res.statusText, headers: res.headers });
+    }
+  } catch {
+    /* offline, blocked or too slow: the kept copy below */
+  } finally {
+    clearTimeout(timer);
+  }
+  return (await caches.match(ROOT, { cacheName: CACHE })) ?? fetch(request);
+}
+
 self.addEventListener('fetch', (event) => {
   const key = keyOf(event.request);
   if (!key) return;
+  if (key === ROOT) { event.respondWith(page(event.request)); return; }
   event.respondWith((async () => {
     const model = MODEL_KEYS.has(key);
     const hit = await caches.match(key, { cacheName: model ? MODEL_CACHE : CACHE });
