@@ -73,11 +73,11 @@ function scenarioPassages(): Bare[] {
     const vars = { title: s.title };
     out.push({ id: `scn:${id}`, kind: 'scenario', scenarioId: id, text: fill(T.scenario, { title: s.title, context: s.context, task: s.task }), keys: `${s.title} ${labels} ${T.kbKeys.scenario}`, vars });
     const answer = s.why.options[s.why.answer] ?? '';
-    out.push({ id: `scn:${id}:why`, kind: 'why', scenarioId: id, text: fill(T.scenarioWhy, { title: s.title, answer, tip: s.why.tip }), keys: `${s.title} ${s.code} ${T.kbKeys.why}`, vars });
+    out.push({ id: `scn:${id}:why`, kind: 'why', scenarioId: id, text: fill(T.scenarioWhy, { title: s.title, answer, tip: s.why.tip }), keys: `${s.title} ${s.code} ${T.kbKeys.why}`, vars: { ...vars, code: s.code } });
     // Every other fault or warning gets its own passage, so "why B01?" cites the B01 cause, not the main one.
     for (const [kind, f] of Object.entries(s.faults ?? {})) {
       const a = f.why.options[f.why.answer] ?? '';
-      out.push({ id: `scn:${id}:why:${kind}`, kind: 'why', scenarioId: id, text: fill(T.scenarioWhy, { title: s.title, answer: a, tip: f.why.tip }), keys: `${s.title} ${f.code} ${T.kbKeys.whyFault}`, vars });
+      out.push({ id: `scn:${id}:why:${kind}`, kind: 'why', scenarioId: id, text: fill(T.scenarioWhy, { title: s.title, answer: a, tip: f.why.tip }), keys: `${s.title} ${f.code} ${T.kbKeys.whyFault}`, vars: { ...vars, code: f.code } });
     }
     if (s.limits?.length) {
       const limits = s.limits.map(([level, range, delay]) => fill(T.limitRow, { level: level ?? '', range: range ?? '', delay: delay ?? '' })).join(T.listJoin);

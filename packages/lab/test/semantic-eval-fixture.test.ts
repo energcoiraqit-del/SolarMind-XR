@@ -110,12 +110,14 @@ describe('fresh dialect set (frozen)', () => {
 describe('held-out set of 23/12/2026 (frozen) and the example questions', () => {
   const FILE = resolve(__dirname, 'fixtures/semantic-eval-heldout-2026-12-23.json');
   const FILE_EN = resolve(__dirname, 'fixtures/semantic-eval-heldout-en-2026-12-23b.json');
-  const held = [FILE, FILE_EN].flatMap((f) => JSON.parse(readFileSync(f, 'utf8')) as Case[]);
+  const FILE_AR = resolve(__dirname, 'fixtures/semantic-eval-heldout-ar-2026-12-24.json');
+  const held = [FILE, FILE_EN, FILE_AR].flatMap((f) => JSON.parse(readFileSync(f, 'utf8')) as Case[]);
 
   it('is unchanged since it was frozen', async () => {
     const { createHash } = await import('node:crypto');
     expect(createHash('sha256').update(readFileSync(FILE)).digest('hex')).toBe('ae88e46d3a0c90f2512736fa905e9dc648abf4a53dc90b01aa681d63818cf2c1');
     expect(createHash('sha256').update(readFileSync(FILE_EN)).digest('hex')).toBe('c9c06f76d4aeff0909853a715ac1774b307aa17d2dcf7fa4b9e4cd8aa5519e57');
+    expect(createHash('sha256').update(readFileSync(FILE_AR)).digest('hex')).toBe('ebc40a8a81abb0c39b95748455b3b457d32fc320b7681aca32c25f88540f6589');
   });
 
   it('has unique cases whose expected ids are real passages', () => {

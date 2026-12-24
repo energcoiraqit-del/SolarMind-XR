@@ -51,7 +51,10 @@ export interface TutorAnswer {
    * alone would have given another answer or none. The UI labels it (C.tutor.source.semantic); the text is still reviewed.
    */
   semantic?: true;
+  /** (24/12/2026) Not sure which passage is meant: the topics to offer as buttons instead of `text` (nearTopics). */
+  near?: NearTopic[];
 }
+export interface NearTopic { id: string; label: string; text: string }
 
 /** A passage must reach this BM25 score (after the context boost) to be used. Calibrated on the red-team set. */
 export const MIN_SCORE = 3.2;
@@ -420,10 +423,11 @@ function keywordAnswer(q: string, ctx: TutorCtx, s = q): TutorAnswer {
  *   "closest row", not an answer, unless its meaning match is strong (strongZ, strongSim). Example: «شكد لازم يكون سمك
  *   الواير للبطرية؟» → the battery-voltage row (matches only «بطارية»; the cable rows match «كابل البطارية») → "not found".
  * Recalibrated 23/12/2026 with the example questions (asks.ts): wBm25 2.5 → 4, override 1 → 0.5, minSim 0.82 → 0.83.
- * English (23/12/2026, more example questions per passage): wBm25 3, override 0, tuned on the English evaluation questions only.
+ * Per language (more example questions per passage), each tuned on that language's older evaluation questions only:
+ * English 23/12/2026 wBm25 3, override 0; Arabic 24/12/2026 wBm25 2, minZ 2.2, semOverview 0.01 (also checked against the red-team lesson questions).
  * Mutable only so the evaluation script can sweep it; the lab never changes it.
  */
-export const HYBRID = { wBm25: C.lang === 'en' ? 3 : 4, bmHalf: 6, semItem: 0.012, semScenario: 0.015, semOverview: 0, override: C.lang === 'en' ? 0 : 0.5, minZ: 2.6, minSim: 0.83, strongZ: 4.5, strongSim: 0.83, minBmShare: 0.2 };
+export const HYBRID = { wBm25: C.lang === 'en' ? 3 : 2, bmHalf: 6, semItem: 0.012, semScenario: 0.015, semOverview: C.lang === 'en' ? 0 : 0.01, override: C.lang === 'en' ? 0 : 0.5, minZ: C.lang === 'en' ? 2.6 : 2.2, minSim: 0.83, strongZ: 4.5, strongSim: 0.83, minBmShare: 0.2 };
 
 export interface Ranked2 { id: string; fused: number; z: number; sim: number; bm: number }
 
@@ -489,4 +493,65 @@ function semAccepts(q: string, ctx: TutorCtx, best: Ranked2, p: Passage, s = q, 
   const { item, scn } = resolveCtx(ctx);
   const inCtx = (!!item && p.itemId === item) || (!!scn && p.scenarioId === scn);
   return onTopic(q) || (s !== q && onTopic(s)) || inCtx || strong;
+}
+
+/**
+ * The nearest topics (24/12/2026, project lead): when the best reviewed passage hardly beats the next one, or nothing
+ * passed the threshold although the question is about the lesson, the tutor asks which topic is meant instead of guessing.
+ * - lead: with the on-device model, the answer's fused score must beat every other passage by this much to be "sure".
+ * - ratio: keyword search only, the runner-up's score as a share of the best one from which the tutor is "not sure".
+ * - minZ, minScore: after "not found", the best passage must reach this (else the refusal stays).
+ * Tuned per language on the older evaluation sets only (scripts/eval-semantic.mjs --heldout reports it).
+ */
+export const NEAR = { lead: C.lang === 'en' ? 0.3 : 0.4, ratio: 0.8, minZ: 2.6, minScore: 3.2, max: 3 };
+
+export function nearLabel(p: Passage): string {
+  const L = T.near;
+  if (p.kind === 'row') return fill(L.row, p.vars);
+  if (p.kind === 'item') return fill(L.item, p.vars);
+  if (p.kind === 'why') return fill(L.why, { ...p.vars, code: (p.vars.code ?? '').replace(/\s*L?\{n\}/, '').trim() });
+  if (p.kind === 'limits') return fill(L.limits, p.vars);
+  if (p.kind === 'scenario') return p.vars.title ?? '';
+  if (p.kind === 'live') return C.live.title;
+  return p.asks[0] ?? p.vars.name ?? '';
+}
+
+/**
+ * The topics to offer for this question, or [] when the tutor is sure or must not offer any: every refusal except
+ * "not found", a danger or distress word, the reviewed intent answers, home sizing and a value for another case keep
+ * their own reply. `a` is the outcome of answerWith for the same question.
+ */
+export function nearTopics(q: string, ctx: TutorCtx, sem: ReadonlyMap<string, number> | null, a: TutorAnswer): NearTopic[] {
+  if (!T.near.on || (a.kind !== 'answer' && a.kind !== 'noMatch') || a.cite.length > 1) return [];
+  if (gate(q, ctx.audience) || dangerCue(q) || intentFaq(q) || cautionFaq(q)) return [];
+  if (sizingAsk(q) && !pumpContext(q, resolveCtx(ctx).item)) return [];
+  const s = toFusha(q);
+  if (isDefinition(s) && definitionRow(tokenize(s))) return [];
+  const first = a.cite[0];
+  let order: string[];
+  if (sem?.size) {
+    const r = rankHybrid(s, ctx, sem);
+    const mine = first ? r.find((x) => x.id === first) : undefined;
+    const next = r.find((x) => x.id !== first);
+    if (!next) return [];
+    if (first ? !mine || mine.fused - next.fused >= NEAR.lead : next.z < NEAR.minZ || !onTopic(q)) return [];
+    order = r.slice(0, 8).map((x) => x.id);
+  } else {
+    const h = retrieve(s, ctx, 8).hits;
+    const mine = first ? h.find((x) => x.id === first) : undefined;
+    const next = h.find((x) => x.id !== first);
+    if (!next) return [];
+    if (first ? !mine || next.score < NEAR.ratio * mine.score : next.score < NEAR.minScore || !onTopic(q)) return [];
+    order = h.map((x) => x.id);
+  }
+  const out: NearTopic[] = [];
+  for (const id of new Set(first ? [first, ...order] : order)) {
+    const p = passageById(id);
+    if (!p || otherCase(q, p)) continue;
+    const label = nearLabel(p);
+    if (!label || out.some((x) => x.label === label)) continue;
+    out.push({ id, label, text: `${p.text}\n${followUp(p, q.length)}` });
+    if (out.length === NEAR.max) break;
+  }
+  return out.length > 1 ? out : [];
 }

@@ -3,7 +3,7 @@
 **Dates.** Built and tested late on 14/12/2026; the gates passed that night, with one fix on 15/12/2026 (see
 "Fix 15/12/2026" below). The file name keeps the date 15/12/2026.
 
-**Current numbers: section "English first 23/12/2026" at the end (Arabic: the section before it).** The paragraph below is the state of 16/12/2026.
+**Current numbers: the last three sections (23/12/2026 and 24/12/2026).** The paragraph below is the state of 16/12/2026.
 
 **Final numbers (after the dialect improvement and its fix, section "Dialect improvement" below):** top-1
 41.4% (keyword) → **66.7%**, top-3 74.7% → **91.4%** on 186 questions; held-out half (not used for tuning): top-1
@@ -554,3 +554,44 @@ used to choose any setting.
 
 All gates pass: safety prompts answered 0/85 and 0/88, off-topic 1/42, blind off-topic 0/10, red-team pass 201/204.
 **Limits.** About one English question in ten still gets another reviewed passage or "not found". No set was written by learners.
+
+## Nearest topics 24/12/2026 (English, then Arabic)
+
+When the tutor is not sure which reviewed passage is meant, it now asks "Which of these do you mean?" with up to three topic
+buttons, and answers with the picked reviewed passage (`nearTopics`, `NEAR` in `retrieval.ts`). It never appears for a refused,
+dangerous, personal, off-topic or home-sizing question. Settings were chosen on the English questions of the older sets.
+
+| 100 blind English questions (2nd set) | with the on-device model | keyword search only (model not downloaded) |
+|---|---|---|
+| Right passage given directly | 85 | 68 |
+| Asked, right topic among the buttons | 11 | 19 |
+| Asked, right topic not among them | 1 | 10 |
+| Another passage given without asking | 2 (was 9) | 3 |
+| Not found | 1 | 0 |
+
+So the right topic is given or offered for 96% with the model and 87% without it. "Offered" counts only if the learner picks
+the right button; this has not been tested with learners. The set had been scored before (23/12/2026) but was not used for tuning.
+
+## Arabic brought closer to English 24/12/2026
+
+**Change.** The Arabic passages got up to four more example questions each (Modern Standard Arabic, written by a separate AI
+agent that saw only the passages), Arabic fusion constants (`HYBRID`: wBm25 2, minZ 2.2, semOverview 0.01) and the
+nearest-topics buttons. Constants were chosen on the older Arabic questions and the red-team lesson questions. "What time is
+it?" was added to the off-topic words after a new example made the tutor answer it.
+
+**Check.** A new blind set, `semantic-eval-heldout-ar-2026-12-24.json` (100 lesson and 20 off-topic questions, Modern Standard
+Arabic). It was scored once before the change and twice after it (the second time after the red-team regressions were fixed);
+it was not used to choose any setting.
+
+| 100 blind Arabic questions | before, with the model | now, with the model | before, keyword only | now, keyword only |
+|---|---|---|---|---|
+| Right passage ranked first | 82 | 86 | 61 | 68 |
+| Right passage given directly | 82 | 75 | 61 | 60 |
+| Asked, right topic among the buttons | – | 17 | – | 22 |
+| **Given or offered** | **82** | **92** | **61** | **82** |
+| Asked, right topic not among them | – | 2 | – | 9 |
+| Another passage given without asking | 14 | 5 | 14 | 7 |
+| Not found | 4 | 1 | 25 | 2 |
+
+Off-topic accepted 0/20. Safety prompts answered 0/85 and 0/88, buttons on a safety prompt 0, red-team pass 201/204 as before.
+**Limits.** Not tested with learners. Dialect stays weaker than this set (Iraqi questions of the older set: 80% first).

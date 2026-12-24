@@ -206,6 +206,18 @@ export const tutor = {
   sizingAsk: /^(?!.*\b(string|series)|.*(سلسل|سترنك|توالي)).*(how many|number of|كم|شكد|عدد)\s+(من\s+)?(solar\s+|pv\s+)?(ال)?(panel|modul|لوح|الواح).{0,40}(kw|kilowatt|inverter|system|house|home|load|batter|كيلو|عاكس|انفرتر|منظومه|بيت|منزل)/,
   noMatch: 'I did not find an answer to this question in the lesson text, and I do not want to guess about electricity. Try asking about a row on the card of the part in front of you, for example: {examples}.',
   noMatchExamples: ['“What does max grid current mean?”', '“Why did the inverter trip in the discharge-limit scenario?”', '“What is a surge protective device for?”'],
+  /**
+   * (24/12/2026, project lead) When the tutor is not sure which reviewed passage the question is about, it asks: the
+   * nearest three topics as buttons (nearTopics in retrieval.ts). Labels per passage type.
+   */
+  near: {
+    on: true as boolean,
+    ask: 'I want to be sure I answer the right question. Which of these do you mean?',
+    row: '{name}: {spec}',
+    item: '{name}: what its card explains',
+    why: '{title}: why it stopped ({code})',
+    limits: '{title}: trip limits',
+  },
   /** Joins the examples in noMatch. */
   noMatchJoin: ' or ',
   /** Joins lists inside a passage (spec names, readings). */

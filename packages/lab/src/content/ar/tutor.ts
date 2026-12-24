@@ -201,6 +201,18 @@ export const tutor = {
   sizingAsk: /^(?!.*(سلسل|سترنك|ستر?نج|توالي|string|series)).*(كم|شكد|عدد|جم|چم|how many|number of)\s+(من\s+)?(solar\s+|pv\s+)?(ال)?(لوح|الواح|بنل|بانل|panel|modul).{0,40}(kw|كيلو|واط|عاكس|انفرتر|منظومه|بيت|منزل|حمل|احمال|بطاري|inverter|system|house|home|load|batter)/,
   noMatch: 'لم أجد جواباً لهذا السؤال في نصوص الدرس، ولا أريد أن أخمّن في أمور الكهرباء. جرّب أن تسأل عن سطر في بطاقة القطعة التي أمامك، مثل: {examples}.',
   noMatchExamples: ['«ما معنى أقصى تيار من الشبكة؟»', '«لماذا فصل العاكس في سيناريو حد التفريغ؟»', '«ما فائدة جهاز الحماية من ارتفاع الجهد المفاجئ؟»'],
+  /**
+   * (24/12/2026, project lead) When the tutor is not sure which reviewed passage the question is about, it asks: the
+   * nearest three topics as buttons (nearTopics in retrieval.ts). Labels per passage type.
+   */
+  near: {
+    on: true as boolean,
+    ask: 'أريد أن أتأكد أنني أجيب عن سؤالك الصحيح. أيّ هذه المواضيع تقصد؟',
+    row: '{name}: {spec}',
+    item: '{name}: ماذا تشرح بطاقته',
+    why: '{title}: سبب التوقف ({code})',
+    limits: '{title}: حدود الفصل',
+  },
   /** يصل بين الأمثلة في noMatch. */
   noMatchJoin: ' أو ',
   /** يصل بين عناصر القوائم داخل المقطع (أسماء المواصفات، القراءات). */

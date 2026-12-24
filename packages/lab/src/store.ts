@@ -360,6 +360,16 @@ export async function ask(q: string) {
     done();
   }
   if (who !== learner || state.phase !== 'lab') return;
+  const near = a.near;
+  // A quiz or "why did it trip" question is waiting: no second question on top of it.
+  if (near?.length && !hardPending()) {
+    const choices = near.map((n) => n.label);
+    const text = C.tutor.near.ask;
+    // The learner picks the topic, so the answer is labelled as the saved information, not as the model's choice.
+    void say(text, { choices, spoken: `${text} ${choices.map((c, i) => fill(S.option, { n: i + 1, text: c })).join(' ')}`,
+      onPick: (i) => { void say(near[i]!.text, { source: tutorSourceText('retrieval') }); } });
+    return;
+  }
   void say(a.text, { source: tutorSourceText(a.via) });
 }
 /**

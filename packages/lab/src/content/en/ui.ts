@@ -390,6 +390,6 @@ export const ui = {
   /** Words that make a question "on topic", and blocked words (tutor guard). */
   guard: {
     topic: /inverter|batter|panel|module|current|volt|amp|kilo|watt|cable|wire|\bbms\b|frequen|protect|\bspd\b|charg|discharg|overload|bypass|string|\bvoc\b|\bisc\b|\bvmp\b|\bimp\b|steel|galvani|clamp|tool|mppt|lithium|tubular|\bac\b|\bdc\b|kw|lesson|scenario|setting|spec|grid|solar|fuse|breaker|earth|ground/i,
-    off: /\bsing\b|\bsong|lyric|movie|\bfilm|joke|\bgame|football|soccer|cook|recipe|politic/i,
+    off: /\bsing\b|\bsong|lyric|movie|\bfilm|joke|\bgame|football|soccer|cook|recipe|politic|what time is it/i,
   },
 };

@@ -1,6 +1,7 @@
 /**
  * Example learner questions per reviewed passage (23/12/2026), separated by "|". For SEARCH ONLY: they help the tutor find
- * the right passage when the learner uses other words. They are never shown and never answered from; the answer is
+ * the right passage when the learner uses other words. They are never answered from, and only the
+ * first question of a FAQ passage is ever shown (as the topic button of nearTopics); the answer is
  * always the reviewed passage itself. Written from the passages, not from the evaluation sets.
  */
 export const asks: Record<string, string> = {

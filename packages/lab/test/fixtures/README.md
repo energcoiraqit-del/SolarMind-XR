@@ -31,10 +31,16 @@ row is added or removed and ids shift, update the affected `expect` lists.
 ## semantic-eval-heldout-2026-12-23.json
 
 105 lesson and 25 off-topic questions (Arabic and English), same fields. Written by a separate AI agent that saw only the
-passages, frozen by SHA-256 in the test, never used for tuning. Since 23/12/2026 all of `semantic-eval.json` is tuning data.
+passages, frozen by SHA-256 in the test. Not used for tuning until 23/12/2026; since then its questions are tuning data (English
+23/12/2026, Arabic 24/12/2026), so only the first figures reported from it were held out. Since 23/12/2026 all of `semantic-eval.json` is tuning data.
 Report it with `npm run eval:semantic -- --heldout`; a later claim needs a new file, not an edit of this one.
 
 ## semantic-eval-heldout-en-2026-12-23b.json
 
 100 lesson and 20 off-topic questions in English, written blind by a separate AI agent, frozen by SHA-256, reported by the
 same `--heldout` option. Never tune on it.
+
+## semantic-eval-heldout-ar-2026-12-24.json
+
+100 lesson and 20 off-topic questions in Modern Standard Arabic, written blind by a separate AI agent, frozen by SHA-256,
+reported by the same `--heldout` option. Never tune on it.

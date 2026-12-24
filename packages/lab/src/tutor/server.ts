@@ -27,8 +27,8 @@ export async function serverAnswer(q: string, ctx: TutorCtx, url = TUTOR_URL, f:
   const local = await answerLocal(q, ctx);
   // The device's own answer, labelled by how it was found (keyword search, or chosen by the on-device model).
   const fallback = { ...local, via: local.semantic ? ('semantic' as const) : ('retrieval' as const) };
-  // Refusals and "no passage found" never reach the model: retrieval-gated.
-  if (!url || local.kind !== 'answer' || !local.context.length) return fallback;
+  // Refusals, "no passage found" and "which topic do you mean?" never reach the model: retrieval-gated.
+  if (!url || local.kind !== 'answer' || !local.context.length || local.near) return fallback;
   const passages = local.context.map((p) => ({ id: p.id, text: p.text }));
   const ac = new AbortController();
   const timer = setTimeout(() => ac.abort(), timeout);

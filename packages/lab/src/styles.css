@@ -533,3 +533,5 @@ button.rec-badge{cursor:pointer}
 @media (min-width:1001px) and (min-height:481px){
   .app.card-open:not(.chat-open) .caption{left:auto;right:100px;bottom:150px;transform:none;width:min(420px,calc(50% - 230px));min-width:0;max-height:calc(100% - 260px);overflow-y:auto;text-align:start}
 }
+/* Upright phones: with the chat open its text is already in the chat; the caption was cut off behind the sheet. */
+@media (max-width:760px) and (orientation:portrait){.app.chat-open .caption{display:none}}

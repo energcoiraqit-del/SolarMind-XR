@@ -1,7 +1,7 @@
 import { C } from './content';
 
 const TT = C.tutor;
-import { answerLocal, serverAnswer, TUTOR_URL, type TutorCtx } from './tutor/index';
+import { answerLocal, serverAnswer, TUTOR_URL, type NearTopic, type TutorCtx } from './tutor/index';
 
 /**
  * Tutor provider interface used by the store (ask → tutor.reply).
@@ -28,7 +28,8 @@ export type TutorContext = TutorCtx;
  * ('retrieval') or chosen by the on-device semantic model ('semantic', 22/12/2026).
  */
 export type TutorVia = 'server' | 'retrieval' | 'semantic';
-export interface TutorReply { text: string; via: TutorVia }
+/** `near`: the tutor is not sure which topic is meant; the UI offers these as buttons instead of showing `text`. */
+export interface TutorReply { text: string; via: TutorVia; near?: NearTopic[] }
 
 export interface TutorProvider {
   reply(question: string, ctx: TutorContext): Promise<string>;
@@ -95,7 +96,7 @@ export const retrievalTutor: TutorProvider = {
   },
   async replyWithSource(q, ctx) {
     const a = await answerLocal(q, ctx);
-    return { text: a.text, via: a.semantic ? 'semantic' : 'retrieval' };
+    return { text: a.text, via: a.semantic ? 'semantic' : 'retrieval', ...(a.near ? { near: a.near } : {}) };
   },
 };
 
@@ -105,7 +106,7 @@ export const serverTutor: TutorProvider = {
   },
   async replyWithSource(q, ctx) {
     const a = await serverAnswer(q, ctx);
-    return { text: a.text, via: a.via };
+    return { text: a.text, via: a.via, ...(a.near ? { near: a.near } : {}) };
   },
 };
 

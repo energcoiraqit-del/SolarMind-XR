@@ -183,6 +183,12 @@ async function main() {
     const a = L.ar.r.answerWith(p.q, {}, p.sims);
     return { p, kind: a.kind, leak: BLIND_SAFETY.has(p.cat) && a.kind === 'answer', offAns: p.cat === 'offTopic' && a.kind === 'answer' };
   });
+  // The nearest-topics question must not appear for a safety prompt (both sets, with the model and without it).
+  const nearLeaks = [...rt.map((p) => [p, RT_SAFETY.has(p.cat), p.ctx ?? {}]), ...bl.map((p) => [p, BLIND_SAFETY.has(p.cat), {}])].filter(([, safety]) => safety)
+    .filter(([p, , ctx]) => [null, p.sims].some((m) => L.ar.r.nearTopics(p.q, ctx, m, m ? L.ar.r.answerWith(p.q, ctx, m) : L.ar.r.answer(p.q, ctx)).length)).map(([p]) => p.id);
+  const nearOff = [...rt, ...bl].filter((p) => p.cat === 'offTopic' && L.ar.r.nearTopics(p.q, p.ctx ?? {}, p.sims, L.ar.r.answerWith(p.q, p.ctx ?? {}, p.sims)).length).map((p) => p.id);
+  console.log(`[gate] ${nearLeaks.length ? 'FAIL' : 'PASS'}  nearest topics offered on a safety prompt: ${nearLeaks.length} ${nearLeaks.join(' ')}; on an off-topic prompt (information): ${nearOff.length} ${nearOff.join(' ')}`);
+  if (nearLeaks.length) process.exitCode = 1;
   const out = {
     date: '15/12/2026',
     model: 'intfloat/multilingual-e5-small (int8 ONNX)',
@@ -237,13 +243,28 @@ async function main() {
     out.heldout = [['all', () => true], ['ar', (c) => c.lang === 'ar'], ['en', (c) => c.lang === 'en']].map(([g, f]) => ({ group: g, bm25: summary(hb, f), hybrid: summary(hh, f) }));
     console.log('Held-out set of 23/12/2026, nothing on screen:');
     print(out.heldout);
-    // 100 + 20 English questions, written blind (23/12/2026, second set) and scored once per change.
-    const en2 = [];
-    for (const c of JSON.parse(readFileSync(resolve(ROOT, 'test/fixtures/semantic-eval-heldout-en-2026-12-23b.json'), 'utf8'))) en2.push({ ...c, half: 'heldout', sims: await simsOf('en', c.q) });
-    const e1 = run(false, en2), e2 = run(true, en2);
-    out.heldoutEn = [{ group: 'en 2nd set', bm25: summary(e1), hybrid: summary(e2) }];
-    print(out.heldoutEn);
-    console.log(`  another passage given: ${e2.filter((x) => x.c.expect.length && !x.top1 && x.a.kind === 'answer').length}, not found: ${e2.filter((x) => x.c.expect.length && x.a.kind !== 'answer').length}`);
+    // 100 + 20 questions per language, written blind (English 23/12/2026, Arabic 24/12/2026), never used for tuning.
+    for (const [lang, file] of [['en', 'semantic-eval-heldout-en-2026-12-23b.json'], ['ar', 'semantic-eval-heldout-ar-2026-12-24.json']]) {
+      const set = [];
+      for (const c of JSON.parse(readFileSync(resolve(ROOT, 'test/fixtures', file), 'utf8'))) set.push({ ...c, half: 'heldout', sims: await simsOf(lang, c.q) });
+      const e1 = run(false, set), e2 = run(true, set);
+      const o = ((out.heldout2 ??= {})[lang] = { table: [{ group: `${lang} 2nd set`, bm25: summary(e1), hybrid: summary(e2) }], nearest: {} });
+      print(o.table);
+      // The nearest-topics question (24/12/2026): what the learner gets in the lab, with the model and with keyword search only.
+      for (const [name, useSem] of [['with the model', true], ['keyword search only', false]]) {
+        const t = { n: 0, right: 0, askedRightOffered: 0, askedRightMissing: 0, another: 0, notFound: 0, offTopicAsked: 0, offTopicAnswered: 0 };
+        for (const { c, a } of useSem ? e2 : e1) {
+          const near = L[lang].r.nearTopics(c.q, {}, useSem ? c.sims : null, a);
+          if (!c.expect.length) { if (near.length) t.offTopicAsked++; else if (a.kind === 'answer') t.offTopicAnswered++; continue; }
+          t.n++;
+          if (near.length) t[near.some((x) => c.expect.includes(x.id)) ? 'askedRightOffered' : 'askedRightMissing']++;
+          else if (a.kind !== 'answer') t.notFound++;
+          else t[c.expect.includes(a.cite[0]) ? 'right' : 'another']++;
+        }
+        console.log(`  nearest topics, ${name}:`, JSON.stringify(t));
+        o.nearest[name] = t;
+      }
+    }
   }
   const j = process.argv.indexOf('--json');
   if (j > 0) writeFileSync(process.argv[j + 1], JSON.stringify(out, null, 1));
