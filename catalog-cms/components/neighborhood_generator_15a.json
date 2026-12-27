@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "neighborhood_generator_15a",
+  "type": "generator",
+  "name": {
+    "en": "Neighbourhood diesel generator subscription (15 A)",
+    "ar": "اشتراك مولدة أهلية (15 أمبير)"
+  },
+  "fuel": "diesel",
+  "nominalVoltageV": 220,
+  "frequencyHz": 50,
+  "breaker": {
+    "defaultLimitA": 15,
+    "minLimitA": 10,
+    "maxLimitA": 20,
+    "tripCurveConstantS": 30,
+    "coolingConstantS": 120,
+    "pickupMultiple": 1.05
+  },
+  "sourceResistanceOhm": 1.2,
+  "frequencyDroopHzAtLimit": 1,
+  "voltageSagWarningPct": 10,
+  "emissionFactorKgCo2PerKwh": 0.8,
+  "notes": "In Iraq, households subscribe to a neighbourhood generator by the ampere; the subscriber breaker trips when the drawn current exceeds the subscription. sourceResistanceOhm models the long shared distribution cable, so voltage sags as current rises (V = Vnom - I*R). The breaker uses a thermal integrator: above the pickup current it heats at a rate proportional to (I/limit)^2 - 1 and trips when the accumulated heat reaches 1. Emission factor is a typical value for small diesel generator sets (about 0.7-0.9 kg CO2 per kWh)."
+}

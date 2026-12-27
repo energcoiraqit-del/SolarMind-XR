@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "pv_array_6kw",
+  "type": "pv-array",
+  "name": {
+    "en": "6 kW rooftop PV array (generic 500 W modules)",
+    "ar": "منظومة ألواح شمسية 6 كيلوواط (ألواح عامة 500 واط)"
+  },
+  "module": {
+    "pmaxStcW": 500,
+    "vmpV": 41.6,
+    "impA": 12.02,
+    "vocV": 49.6,
+    "iscA": 12.8,
+    "tempCoeffPmaxPctPerC": -0.35,
+    "tempCoeffVocPctPerC": -0.27,
+    "tempCoeffIscPctPerC": 0.048,
+    "noctC": 45
+  },
+  "layout": {
+    "modulesPerString": 6,
+    "strings": 2
+  },
+  "systemDerate": 0.92,
+  "notes": "STC = 1000 W/m², 25 °C cell temperature. systemDerate covers soiling (dust is significant in Iraq), wiring and mismatch losses. Power follows the PVWatts DC model and cell temperature the NOCT model, as implemented in pvlib (BSD-3-Clause)."
+}

@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "generator-overload",
+  "title": {
+    "en": "Why did the generator breaker trip?",
+    "ar": "لماذا فصل قاطع المولِّد؟"
+  },
+  "startNodeId": "t-watch",
+  "nodes": [
+    {
+      "id": "t-watch",
+      "type": "task",
+      "scored": false,
+      "focus": ["generator"],
+      "prompt": {
+        "en": "The national grid is off and the house runs on a 15 A neighbourhood generator subscription. Press ▶ and watch the generator panel: current, voltage and breaker heat. Before anything happens, ask yourself: what do you expect to see?",
+        "ar": "الشبكة الوطنية منقطعة، والمنزل يعمل على اشتراك مولِّد أهلي بسعة 15 أمبير. اضغط ▶ وراقب لوحة المولِّد: التيار والجهد وحرارة القاطع. وقبل أن يحدث أي شيء، اسأل نفسك: ماذا تتوقع أن ترى؟"
+      },
+      "condition": { "any": [{ "path": "faultCodes", "op": "includes", "value": "GEN_BREAKER_TRIPPED" }] },
+      "next": "q-what"
+    },
+    {
+      "id": "q-what",
+      "type": "question",
+      "focus": ["generator"],
+      "prompt": {
+        "en": "The generator breaker has tripped and the house switched to battery. Just before the trip, what did the generator readings show?",
+        "ar": "فصل قاطع المولِّد وانتقل المنزل إلى البطارية. قبيل الفصل مباشرة، ماذا كانت تُظهر قراءات المولِّد؟"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "en": "The current was above the 15 A limit and the voltage had dropped below 200 V",
+            "ar": "كان التيار أعلى من حد 15 أمبير، وهبط الجهد دون 200 فولت"
+          },
+          "feedback": {
+            "en": "Right: two symptoms together, overcurrent and voltage sag. Now let's find what caused them.",
+            "ar": "صحيح: عَرَضان معاً، تيار زائد وهبوط في الجهد. لنبحث الآن عن سببهما."
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "en": "The current was normal; the breaker itself is faulty",
+            "ar": "كان التيار طبيعياً، والعطل في القاطع نفسه"
+          },
+          "feedback": {
+            "en": "Look at the breaker heat bar: it climbed steadily before the trip. A faulty breaker trips at random, not after a steady build-up. Compare the current with the limit.",
+            "ar": "انظر إلى مؤشر حرارة القاطع: كان يرتفع بثبات قبل الفصل. القاطع المعطوب يفصل عشوائياً، لا بعد تراكم تدريجي. قارن التيار بالحد."
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "en": "The voltage rose above 240 V",
+            "ar": "ارتفع الجهد فوق 240 فولت"
+          },
+          "feedback": {
+            "en": "Check the voltage again. When the load increased, did it go up or down? A long cable from the generator behaves like a resistor.",
+            "ar": "تحقق من الجهد مرة أخرى. عندما زاد الحمل، هل ارتفع أم انخفض؟ الكابل الطويل الممتد من المولِّد يسلك سلوك المقاومة."
+          }
+        }
+      ],
+      "hint": {
+        "en": "Compare the current with the breaker rating on the panel, and the voltage with the nominal 220 V.",
+        "ar": "قارن التيار بتصنيف القاطع على اللوحة، وقارن الجهد بالقيمة الاسمية 220 فولت."
+      },
+      "next": "q-sag"
+    },
+    {
+      "id": "q-sag",
+      "type": "question",
+      "focus": ["generator"],
+      "prompt": {
+        "en": "Why does the voltage at the house drop when the current rises?",
+        "ar": "لماذا ينخفض الجهد عند المنزل عندما يرتفع التيار؟"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "en": "The long shared cable has resistance, so it loses V = I × R volts",
+            "ar": "للكابل الطويل المشترك مقاومة، فيُفقَد عليه جهد مقداره V = I × R"
+          },
+          "feedback": {
+            "en": "Exactly. With about 1.2 Ω of cable, 20 A loses about 24 V. That is why neighbourhood generator voltage falls at peak hours.",
+            "ar": "بالضبط. إذا كانت مقاومة الكابل نحو 1.2 أوم، فإن تيار 20 أمبير يُفقِد نحو 24 فولت. ولهذا ينخفض جهد المولِّد الأهلي في أوقات الذروة."
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "en": "The battery pulls the AC voltage down",
+            "ar": "البطارية تخفض جهد التيار المتناوب"
+          },
+          "feedback": {
+            "en": "The battery is on the DC side, behind the inverter. Think about what lies between the generator and your house.",
+            "ar": "البطارية في جانب التيار المستمر، خلف العاكس. فكّر فيما يقع بين المولِّد ومنزلك."
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "en": "The solar panels reduce the voltage in the evening",
+            "ar": "الألواح الشمسية تخفض الجهد في المساء"
+          },
+          "feedback": {
+            "en": "PV is barely producing now, and it feeds the inverter, not the generator cable. Where does the generator's current flow before it reaches you?",
+            "ar": "الألواح لا تكاد تنتج شيئاً الآن، وهي تغذي العاكس لا كابل المولِّد. أين يمر تيار المولِّد قبل أن يصل إليك؟"
+          }
+        }
+      ],
+      "next": "q-where"
+    },
+    {
+      "id": "q-where",
+      "type": "question",
+      "focus": ["inverter", "loads"],
+      "prompt": {
+        "en": "The house loads are only about 1.4 kW. At 220 V that is about 6.4 A. So where did the rest of the roughly 20 A go?",
+        "ar": "أحمال المنزل نحو 1.4 كيلوواط فقط، وهذا يعادل على 220 فولت نحو 6.4 أمبير. فأين ذهب الباقي من نحو 20 أمبير؟"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "en": "To charging the battery from AC at 60 A on the battery side, which is over 3 kW",
+            "ar": "إلى شحن البطارية من التيار المتناوب بتيار 60 أمبير من جهة البطارية، وهذا أكثر من 3 كيلوواط"
+          },
+          "feedback": {
+            "en": "Yes. 60 A × about 52 V ≈ 3.1 kW, plus charger losses ≈ 3.3 kW from AC. Charging plus loads ≈ 4.7 kW, which is about 20 A from the generator.",
+            "ar": "نعم. 60 أمبير × نحو 52 فولت ≈ 3.1 كيلوواط، ومع خسائر الشاحن ≈ 3.3 كيلوواط من التيار المتناوب. والشحن مع الأحمال ≈ 4.7 كيلوواط، أي نحو 20 أمبير من المولِّد."
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "en": "The loads actually use more than the readings show",
+            "ar": "الأحمال تستهلك فعلاً أكثر مما تُظهره القراءات"
+          },
+          "feedback": {
+            "en": "The inverter measures the loads directly. Look at the inverter readings: what other power does it draw from its AC input?",
+            "ar": "العاكس يقيس الأحمال مباشرة. انظر إلى قراءات العاكس: ما القدرة الأخرى التي يسحبها من مدخل التيار المتناوب؟"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "en": "The inverter wastes it as heat",
+            "ar": "العاكس يهدرها حرارةً"
+          },
+          "feedback": {
+            "en": "Inverters are around 95% efficient, so losses are a few hundred watts, not 3 kW. What else is the inverter doing with AC power?",
+            "ar": "كفاءة العاكس نحو 95%، فالخسائر بضع مئات من الواطات لا 3 كيلوواط. ماذا يفعل العاكس أيضاً بقدرة التيار المتناوب؟"
+          }
+        }
+      ],
+      "hint": {
+        "en": "Open the readings panel and look at 'AC charging power'.",
+        "ar": "افتح لوحة القراءات وانظر إلى «قدرة الشحن من التيار المتناوب»."
+      },
+      "next": "q-fix"
+    },
+    {
+      "id": "q-fix",
+      "type": "question",
+      "focus": ["inverter", "generator"],
+      "prompt": {
+        "en": "Which change fixes the root cause?",
+        "ar": "أيّ تغيير يعالج السبب الجذري؟"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "en": "Lower the inverter's AC charge current, or enable the generator input limit (peak shaving)",
+            "ar": "تخفيض تيار الشحن من التيار المتناوب في العاكس، أو تفعيل حد سحب المولِّد"
+          },
+          "feedback": {
+            "en": "Correct. You limit what you draw to what the subscription can supply (IEC-AC-04).",
+            "ar": "صحيح. تقصر ما تسحبه على ما يستطيع الاشتراك توفيره (IEC-AC-04)."
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "en": "Fit a 20 A breaker on the same 15 A subscription",
+            "ar": "تركيب قاطع 20 أمبير على اشتراك الـ 15 أمبير نفسه"
+          },
+          "feedback": {
+            "en": "That hides the symptom. The generator and the shared cable are sized for your subscription; drawing more overloads them and lowers everyone's voltage.",
+            "ar": "هذا يخفي العَرَض فحسب. المولِّد والكابل المشترك مصمَّمان على قدر اشتراكك، وسحب المزيد يُحمّلهما فوق طاقتهما ويخفض الجهد عند الجميع."
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "en": "Switch off the battery breaker",
+            "ar": "فصل قاطع البطارية"
+          },
+          "feedback": {
+            "en": "Without the battery the house loses its backup and the inverter cannot run off-grid. The battery is not the problem; how it is being charged is.",
+            "ar": "من دون البطارية يفقد المنزل الطاقة الاحتياطية، ولا يستطيع العاكس العمل من دون مصدر خارجي. فالمشكلة ليست في البطارية، بل في طريقة شحنها."
+          }
+        }
+      ],
+      "next": "q-calc"
+    },
+    {
+      "id": "q-calc",
+      "type": "question",
+      "focus": ["inverter"],
+      "prompt": {
+        "en": "Estimate a safe AC charge current. The generator can supply about 15 A × 200 V ≈ 3 kW. The loads take about 1.5 kW. With the battery at about 52 V and a 95% efficient charger, what charge current fits in the remaining 1.5 kW?",
+        "ar": "قدّر تيار شحن آمناً. يستطيع المولِّد توفير نحو 15 أمبير × 200 فولت ≈ 3 كيلوواط، وتأخذ الأحمال نحو 1.5 كيلوواط. إذا كان جهد البطارية نحو 52 فولت وكفاءة الشاحن 95%، فما تيار الشحن الذي يتسع له الـ 1.5 كيلوواط المتبقي؟"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": { "en": "About 25 A", "ar": "نحو 25 أمبير" },
+          "feedback": {
+            "en": "1.5 kW × 0.95 ÷ 52 V ≈ 27 A. Setting 20–25 A leaves a margin for load changes.",
+            "ar": "1.5 كيلوواط × 0.95 ÷ 52 فولت ≈ 27 أمبير. ضبطه على 20–25 أمبير يترك هامشاً لتغيّر الأحمال."
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": { "en": "About 60 A", "ar": "نحو 60 أمبير" },
+          "feedback": {
+            "en": "60 A × 52 V is over 3 kW of charging alone. Try again: (3 kW − 1.5 kW) × 0.95 ÷ 52 V.",
+            "ar": "60 أمبير × 52 فولت أكثر من 3 كيلوواط للشحن وحده. أعد الحساب: (3 كيلوواط − 1.5 كيلوواط) × 0.95 ÷ 52 فولت."
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": { "en": "About 100 A", "ar": "نحو 100 أمبير" },
+          "feedback": {
+            "en": "That is more than 5 kW, far beyond a 15 A subscription. Use P = V × I on the battery side.",
+            "ar": "هذا أكثر من 5 كيلوواط، وهو أبعد بكثير مما يوفره اشتراك 15 أمبير. استخدم P = V × I من جهة البطارية."
+          }
+        }
+      ],
+      "hint": {
+        "en": "Charge current ≈ (available power − load power) × efficiency ÷ battery voltage.",
+        "ar": "تيار الشحن ≈ (القدرة المتاحة − قدرة الأحمال) × الكفاءة ÷ جهد البطارية."
+      },
+      "next": "t-fix"
+    },
+    {
+      "id": "t-fix",
+      "type": "task",
+      "focus": ["inverter", "generator"],
+      "prompt": {
+        "en": "Now apply your fix in the inverter settings. If the generator breaker is tripped, reset it. Keep the generator connected and under its limit for 60 seconds.",
+        "ar": "طبّق الآن الحل في إعدادات العاكس. وإذا كان قاطع المولِّد مفصولاً، فأعد تشغيله. أبقِ المولِّد موصولاً وتحت حده مدة 60 ثانية."
+      },
+      "condition": {
+        "all": [
+          { "path": "generator.connected", "op": "eq", "value": true },
+          { "path": "generator.breakerTripped", "op": "eq", "value": false },
+          { "path": "generator.currentA", "op": "lte", "valuePath": "generator.breakerLimitA" }
+        ]
+      },
+      "holdS": 60,
+      "hint": {
+        "en": "Set 'AC charge current' to 20–25 A (or 'Generator input limit' to 14 A), then press 'Reset generator breaker'.",
+        "ar": "اضبط «تيار الشحن من التيار المتناوب» على 20–25 أمبير (أو «حد سحب المولِّد» على 14 أمبير)، ثم اضغط «إعادة تشغيل قاطع المولِّد»."
+      },
+      "next": "s-done"
+    },
+    {
+      "id": "s-done",
+      "type": "summary",
+      "iecRuleIds": ["IEC-AC-04"],
+      "prompt": {
+        "en": "Root cause: AC charging plus the house loads exceeded the 15 A subscription. The high current dropped the voltage along the shared cable and heated the breaker until it tripped. Fix: match AC charging to the subscription, using the charge current or the generator input limit. Rule: IEC-AC-04.",
+        "ar": "السبب الجذري: تجاوز الشحنُ من التيار المتناوب مع أحمال المنزل اشتراكَ الـ 15 أمبير. فخفّض التيار العالي الجهد على امتداد الكابل المشترك، وسخّن القاطع حتى فصل. الحل: مواءمة الشحن مع الاشتراك عبر تيار الشحن أو حد سحب المولِّد. القاعدة: IEC-AC-04."
+      }
+    }
+  ]
+}

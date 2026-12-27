@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "iec-safety-audit",
+  "title": {
+    "en": "Is this installation safe?",
+    "ar": "هل هذه المنظومة آمنة؟"
+  },
+  "startNodeId": "q-count",
+  "nodes": [
+    {
+      "id": "q-count",
+      "type": "question",
+      "focus": ["audit"],
+      "prompt": {
+        "en": "You are inspecting an installation done by someone else. Open the safety audit in the readings panel. How many IEC rules fail?",
+        "ar": "أنت تفحص منظومة ركّبها شخص آخر. افتح تدقيق السلامة في لوحة القراءات. كم قاعدة IEC فاشلة؟"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": { "en": "Three", "ar": "ثلاث" },
+          "feedback": {
+            "en": "Yes: no DC surge protection, an undersized battery breaker and no frame earthing. Let's look at each one.",
+            "ar": "نعم: لا توجد حماية من الصواعق على جهة التيار المستمر، وقاطع البطارية صغير، والهياكل غير مؤرضة. لننظر في كل واحدة."
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": { "en": "None", "ar": "لا شيء" },
+          "feedback": {
+            "en": "Look at the audit list again: are there any red 'fail' items?",
+            "ar": "انظر إلى قائمة التدقيق مرة أخرى: هل توجد بنود حمراء «فاشلة»؟"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": { "en": "One", "ar": "واحدة" },
+          "feedback": {
+            "en": "Count again, checking the DC side, the battery side and the earthing.",
+            "ar": "أعد العد، وافحص جهة التيار المستمر وجهة البطارية والتأريض."
+          }
+        }
+      ],
+      "next": "q-spd"
+    },
+    {
+      "id": "q-spd",
+      "type": "question",
+      "focus": ["protection", "pv"],
+      "prompt": {
+        "en": "There is no DC surge protective device (IEC-DC-02). What does it protect against?",
+        "ar": "لا يوجد جهاز حماية من الصواعق على جهة التيار المستمر (IEC-DC-02). ممّ يحمي هذا الجهاز؟"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "en": "Lightning-induced surges on the long DC cables from the roof",
+            "ar": "الارتفاعات المفاجئة في الجهد التي تحدثها الصواعق على كيبلات التيار المستمر الطويلة القادمة من السطح"
+          },
+          "feedback": {
+            "en": "Right. Long PV cables act like antennas for nearby lightning; the SPD diverts the surge to earth before it reaches the inverter. Try 'Simulate lightning surge' in the actions to see what happens without one.",
+            "ar": "صحيح. كيبلات الألواح الطويلة تعمل مثل الهوائيات للصواعق القريبة، وجهاز الحماية يحوّل الارتفاع إلى الأرض قبل أن يصل إلى الإنفرتر. جرّب «محاكاة صاعقة» في الإجراءات لترى ما يحدث بدونه."
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": { "en": "Too many appliances running at once", "ar": "تشغيل أجهزة كثيرة في نفس الوقت" },
+          "feedback": {
+            "en": "Overload is handled by breakers, not SPDs. An SPD reacts to very short voltage spikes. Where would such spikes come from on a roof?",
+            "ar": "التحميل الزائد تعالجه القواطع لا أجهزة الحماية من الصواعق. جهاز الحماية يستجيب لارتفاعات جهد قصيرة جداً. من أين قد تأتي مثل هذه الارتفاعات على السطح؟"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": { "en": "Battery overcharging", "ar": "الشحن الزائد للبطارية" },
+          "feedback": {
+            "en": "Overcharging is the BMS's job. The SPD sits on the PV input. What can happen to wires on a roof during a storm?",
+            "ar": "حماية البطارية من الشحن الزائد مهمة الـ BMS. جهاز الحماية من الصواعق موجود على دخل الألواح. ماذا قد يحدث للأسلاك على السطح أثناء عاصفة؟"
+          }
+        }
+      ],
+      "next": "q-breaker"
+    },
+    {
+      "id": "q-breaker",
+      "type": "question",
+      "focus": ["battery", "protection"],
+      "prompt": {
+        "en": "The battery breaker is 125 A, but the inverter can draw up to 190 A from the battery. The family has just switched on the air conditioners (about 7 kW). What will happen?",
+        "ar": "قاطع البطارية 125 أمبير، لكن الإنفرتر يستطيع سحب حتى 190 أمبير من البطارية. العائلة شغّلت المكيفات للتو (حوالي 7 كيلوواط). ماذا سيحدث؟"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "en": "About 140 A flows, the breaker overheats and trips after a few minutes, and the power goes off",
+            "ar": "يمر حوالي 140 أمبير، فيسخن القاطع ويفصل بعد بضع دقائق، وتنقطع الكهرباء"
+          },
+          "feedback": {
+            "en": "Yes. 7 kW ÷ 0.95 ÷ about 53 V ≈ 140 A, above 125 A. A thermal breaker trips on a sustained overload, not only on a short circuit.",
+            "ar": "نعم. 7 كيلوواط ÷ 0.95 ÷ حوالي 53 فولت ≈ 140 أمبير، أعلى من 125 أمبير. القاطع الحراري يفصل عند التحميل الزائد المستمر، لا عند القصر فقط."
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": { "en": "Nothing; breakers only trip on short circuits", "ar": "لا شيء، القواطع تفصل عند القصر فقط" },
+          "feedback": {
+            "en": "Breakers have a thermal part that trips on sustained overload too. Watch the 'battery breaker heat' reading while the air conditioners run.",
+            "ar": "للقواطع جزء حراري يفصل عند التحميل الزائد المستمر أيضاً. راقب قراءة «حرارة قاطع البطارية» أثناء تشغيل المكيفات."
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": { "en": "The battery will be damaged", "ar": "البطارية ستتلف" },
+          "feedback": {
+            "en": "The BMS allows up to 200 A of discharge, so the battery itself is within its limits. Which component is the weakest link at 140 A?",
+            "ar": "الـ BMS يسمح بتفريغ حتى 200 أمبير، فالبطارية نفسها ضمن حدودها. أي مكوّن هو الحلقة الأضعف عند 140 أمبير؟"
+          }
+        }
+      ],
+      "next": "q-size"
+    },
+    {
+      "id": "q-size",
+      "type": "question",
+      "focus": ["protection"],
+      "prompt": {
+        "en": "What battery breaker rating does IEC-BAT-01 require here?",
+        "ar": "ما تصنيف قاطع البطارية الذي تتطلبه القاعدة IEC-BAT-01 هنا؟"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "en": "At least 1.25 × 190 A ≈ 238 A, so 250 A, with a cable rated above it",
+            "ar": "على الأقل 1.25 × 190 أمبير ≈ 238 أمبير، أي 250 أمبير، مع كيبل يتحمّل أكثر منه"
+          },
+          "feedback": {
+            "en": "Correct. The breaker must carry the full load current with margin and still protect the cable (280 A here).",
+            "ar": "صحيح. يجب أن يتحمّل القاطع تيار الحمل الكامل مع هامش، وأن يبقى حامياً للكيبل (280 أمبير هنا)."
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "en": "125 A is fine because the average load is lower",
+            "ar": "125 أمبير كافٍ لأن متوسط الحمل أقل"
+          },
+          "feedback": {
+            "en": "Breakers must handle the maximum continuous current, not the average. What is the inverter's maximum battery current?",
+            "ar": "يجب أن يتحمّل القاطع أقصى تيار مستمر، لا المتوسط. ما أقصى تيار يسحبه الإنفرتر من البطارية؟"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": { "en": "400 A, because bigger is always safer", "ar": "400 أمبير، لأن الأكبر أكثر أماناً دائماً" },
+          "feedback": {
+            "en": "A breaker larger than the cable's ampacity lets the cable overheat before the breaker trips. The breaker is there to protect the cable.",
+            "ar": "القاطع الأكبر من تحمّل الكيبل يسمح للكيبل بأن يسخن قبل أن يفصل القاطع. وظيفة القاطع هي حماية الكيبل."
+          }
+        }
+      ],
+      "hint": {
+        "en": "Required rating = 1.25 × maximum continuous battery current, and no more than the cable ampacity.",
+        "ar": "التصنيف المطلوب = 1.25 × أقصى تيار مستمر للبطارية، وبما لا يتجاوز تحمّل الكيبل."
+      },
+      "next": "q-earth"
+    },
+    {
+      "id": "q-earth",
+      "type": "question",
+      "focus": ["pv", "protection"],
+      "prompt": {
+        "en": "The module frames and enclosures are not earthed (IEC-EARTH-01). Why does that matter?",
+        "ar": "هياكل الألواح وأغلفة الأجهزة غير مؤرضة (IEC-EARTH-01). لماذا هذا مهم؟"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "en": "An insulation fault could leave the metal frames live, and the SPD needs earth to divert surges",
+            "ar": "عطل في العزل قد يجعل الهياكل المعدنية مكهربة، وجهاز الحماية من الصواعق يحتاج إلى الأرضي لتحويل الارتفاعات"
+          },
+          "feedback": {
+            "en": "Exactly. Earthing protects people from touch voltage and gives surge current a path. An SPD without earth cannot work.",
+            "ar": "بالضبط. التأريض يحمي الناس من جهد اللمس ويعطي تيار الصاعقة مساراً. جهاز الحماية بدون أرضي لا يعمل."
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": { "en": "It improves the panels' efficiency", "ar": "يحسّن كفاءة الألواح" },
+          "feedback": {
+            "en": "Earthing does not change how much power the panels produce. Think about safety: what if a cable's insulation fails against the frame?",
+            "ar": "التأريض لا يغيّر كمية الطاقة التي تنتجها الألواح. فكّر في السلامة: ماذا لو فشل عزل كيبل ولامس الهيكل؟"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": { "en": "Earthing is only needed on the AC side", "ar": "التأريض مطلوب في جهة التيار المتناوب فقط" },
+          "feedback": {
+            "en": "DC faults are just as dangerous, and PV frames are large metal surfaces that people touch. What would happen to someone touching a live frame?",
+            "ar": "أعطال التيار المستمر خطيرة بنفس الدرجة، وهياكل الألواح أسطح معدنية كبيرة يلمسها الناس. ماذا سيحدث لشخص يلمس هيكلاً مكهرباً؟"
+          }
+        }
+      ],
+      "next": "t-fix"
+    },
+    {
+      "id": "t-fix",
+      "type": "task",
+      "focus": ["protection", "battery", "pv"],
+      "prompt": {
+        "en": "Fix the installation: install the DC SPD, change the battery breaker to 250 A and connect the frame earthing. If a surge damaged the inverter, repair it, and reset the battery breaker if it tripped. The audit must pass with the power back on.",
+        "ar": "أصلح المنظومة: ركّب جهاز الحماية من الصواعق، وغيّر قاطع البطارية إلى 250 أمبير، ووصّل تأريض الهياكل. إذا أتلفت صاعقة الإنفرتر فأصلحه، وأعد تشغيل قاطع البطارية إذا فصل. يجب أن ينجح التدقيق وتعود الكهرباء."
+      },
+      "condition": {
+        "all": [
+          { "path": "safetyAudit.passed", "op": "eq", "value": true },
+          { "path": "inverter.damaged", "op": "eq", "value": false },
+          { "path": "battery.breakerTripped", "op": "eq", "value": false },
+          { "path": "loads.served", "op": "eq", "value": true }
+        ]
+      },
+      "holdS": 5,
+      "hint": {
+        "en": "Installation panel: DC SPD on, battery breaker 250 A, frame earthing on. Actions: 'Repair inverter' and 'Reset battery breaker' if needed.",
+        "ar": "لوحة التركيب: جهاز الحماية مفعّل، قاطع البطارية 250 أمبير، تأريض الهياكل مفعّل. الإجراءات: «إصلاح الإنفرتر» و«إعادة تشغيل قاطع البطارية» عند الحاجة."
+      },
+      "next": "s-done"
+    },
+    {
+      "id": "s-done",
+      "type": "summary",
+      "iecRuleIds": ["IEC-DC-02", "IEC-BAT-01", "IEC-EARTH-01"],
+      "prompt": {
+        "en": "Three installation faults, three physical risks: no DC SPD (a surge can destroy the inverter), an undersized battery breaker (nuisance trips under heavy load) and no frame earthing (live frames, and an SPD with no path to earth). A safety audit before commissioning catches all three. Rules: IEC-DC-02, IEC-BAT-01, IEC-EARTH-01.",
+        "ar": "ثلاثة أخطاء في التركيب وثلاثة مخاطر فيزيائية: غياب جهاز الحماية من الصواعق (صاعقة قد تتلف الإنفرتر)، وقاطع بطارية صغير (فصل متكرر تحت الحمل الثقيل)، وغياب تأريض الهياكل (هياكل مكهربة، وجهاز حماية بلا مسار إلى الأرض). تدقيق السلامة قبل التشغيل يكشف الثلاثة. القواعد: IEC-DC-02 و IEC-BAT-01 و IEC-EARTH-01."
+      }
+    }
+  ]
+}

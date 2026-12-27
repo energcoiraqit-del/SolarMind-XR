@@ -1,0 +1,61 @@
+outcome_id,tier,module,outcome,lab_item_ids,scenario_ids,check_question_ids,form_question,iec_rule_ids,other_standard_ref,notes
+T1-01,1,1 Safety,State the course safety rules and the four steps of safe isolation in order,hybrid2,,hybrid2-1,,IEC-DC-03,,Safe-work text: scenarioWords.safeWork
+T1-02,1,1 Safety,Explain why PV cables stay live while the sun shines even with the PV switch off,hybrid2,,hybrid2-1,,IEC-DC-03,,
+T1-03,1,2 PV and DC,Name Voc/Isc/Vmp/Pmax on a module label and say what Voc is used for,pv,,pv-1,Q3,IEC-DC-01,,
+T1-04,1,2 PV and DC,State that Voc rises in the cold and power falls in the heat,pv,,pv-2,,IEC-DC-01,,
+T1-05,1,2 PV and DC,Recognise a monocrystalline module by sight,pv,,pv-3,,,IEC 61215 (glossary) [TO VERIFY],
+T1-06,1,2 PV and DC,Explain what makes a PV DC cable different (UV-resistant sheath) and name polarity colours,dcCable,,dcCable-1,Q6,IEC-DC-05,"IEC 62930 / EN 50618 (card, glossary)",
+T1-07,1,2 PV and DC,Explain why PV connector halves come from the same maker and are crimped with the special tool,mc4,,mc4-1;mc4-2,,,IEC 62852 (glossary) [TO VERIFY],
+T1-08,1,2 PV and DC,Name mounting parts and say how galvanized steel resists rust,clamps;galvanized;meccano,,clamps-1;galvanized-1;meccano-2,,,ISO 1461 (glossary) [TO VERIFY],Optional if time is short
+T1-09,1,3 Storage,Explain why the inverter discharge limit is set below the BMS limit,lfp;bms,s1,lfp-1;bms-1,Q2,IEC-BAT-03,,
+T1-10,1,3 Storage,State the LiFePO4 charging temperature range (0-55 C in the example),lfp;bms,,lfp-2;bms-2,,IEC-BAT-03,,
+T1-11,1,3 Storage,Work out 12 V batteries in series for 48 V and state tubular depth of discharge,tubular,,tubular-1;tubular-2,,,IEC 60896-11 (glossary) [TO VERIFY],
+T1-12,1,3 Storage,State that the BMS is never bypassed and what to do instead,bms,,bms-4,,IEC-BAT-02,,
+T1-13,1,4 Inverters,"Say what each inverter type does when the grid is down, the battery is full or a cloud passes",hybrid;offgrid;ongrid;vfd,,offgrid-1;offgrid-2;ongrid-1;vfd-3,,,Anti-islanding IEC 62116 (glossary) [TO VERIFY],
+T1-14,1,4 Inverters,Predict overload when loads exceed the rated power with the grid down,hybrid,s1,hybrid-2,Q1,,,s1 fault F02
+T1-15,1,4 Inverters,"Choose a suitable inverter location (shade, ventilation, clearance)",hybrid2,,hybrid2-2,,IEC-AC-01,,
+T1-16,1,5 Protection,Choose a DC breaker by its DC rated voltage; never an AC breaker on DC,dcBreaker,,dcBreaker-1,Q4,IEC-DC-03,IEC 60947-2 (card),
+T1-17,1,5 Protection,Act correctly on a red SPD indicator and say where the SPD is fitted,spd,,spd-1;spd-2,Q5,IEC-DC-02,,
+T1-18,1,5 Protection,Say what an AC breaker protects first and which device (RCD) protects people from leakage,acBreaker,,acBreaker-1;acBreaker-3,,IEC-AC-05,,
+T1-19,1,5 Protection,"Name the colours of PE, neutral and phase conductors",acCable,,acCable-1;acCable-2;acCable-3,,,IEC 60445 (glossary) [TO VERIFY],
+T1-20,1,5 Protection,Explain what an ATS does and why two sources are never connected together,ats;changeover,,ats-1;changeover-1,,IEC-AC-02,,Explainer: ats-transfer
+T1-21,1,5 Protection,Say what a gPV fuse protects a string from; never open a fuse holder under load,fuseHolder,,fuseHolder-2,,IEC-DC-04,,
+T1-22,1,6 Measurement,Explain why a clamp meter reads near zero with both conductors in the jaw,clampMeter,,clampMeter-1,Q7,,IEC 61010-2-032 (glossary) [TO VERIFY],
+T1-23,1,6 Measurement,State the first step before an insulation resistance test (disconnect and prove dead),megger,,megger-1,Q8,IEC-COM-01,,
+T1-24,1,6 Measurement,Say what is measured with a multimeter before connecting a PV string (voltage and polarity),multimeter,,multimeter-1,,IEC-COM-01;IEC-DC-05,,
+T1-25,1,6 Measurement,Explain why a loose bolt in a distribution board is dangerous,tools,,tools-1,,,,Only one check question exists for tools
+T1-26,1,7 Scenarios,In s1 read the fault code (F01/F02/B01) and choose the protection that acted first,,s1,,,IEC-BAT-03,,Scenario why question; recordScenario
+T1-27,1,7 Scenarios,In s2 show that a low PV power setting wastes energy and choose the cause,,s2,,,,,
+T1-28,1,7 Scenarios,In s3 explain that the grid input carries house load plus charge current,,s3,,,IEC-AC-04,,IEC-AC-04 is written for a generator input; applied by analogy
+T1-29,1,7 Scenarios,In s4/s5 explain that a larger excursion trips faster and a short excursion that returns in time does not trip,,s4;s5,,,,Grid code [TO VERIFY],Limits are lab examples
+T2-01,2,B PV array,Calculate max modules per string from cold-corrected Voc and inverter max PV voltage,pv;hybrid,,pv-1;pv-2,Q3,IEC-DC-01,,Design exercise D1
+T2-02,2,B PV array,Check string Vmp inside the MPPT range in summer and winter; find min modules,pv;hybrid,,,,IEC-DC-01,,D1
+T2-03,2,B PV array,Check Isc per MPPT input; size cable >=1.25 x Isc and string fuse 1.5-2.4 x Isc within max series fuse; know when fuses are needed,pv;fuseHolder;dcCable,,pv-4;fuseHolder-2,,IEC-DC-04;IEC-DC-05,IEC 60269-6,D2
+T2-04,2,D Protection,Select DC breaker and PV SPD by voltage; respect polarity; place SPD before the inverter,dcBreaker;spd,,dcBreaker-1;dcBreaker-2;spd-2,Q4;Q5,IEC-DC-02;IEC-DC-03,IEC 61643-31;IEC 60947-2,D4
+T2-05,2,B PV array,List factors for DC cable cross-section and calculate why the battery cable is thicker,dcCable;mc4,,dcCable-2;dcCable-3;mc4-2,Q6,IEC-DC-05,IEC 60364-5-52 (glossary) [TO VERIFY],D2; no voltage-drop method in lab
+T2-06,2,C Storage,Calculate battery energy and current for an AC load; set discharge limit below BMS and within cable/fuse,lfp;bms;hybrid,s1,lfp-1;bms-1;bms-3,Q2,IEC-BAT-02;IEC-BAT-03,,D3
+T2-07,2,C Storage,"Calculate minimum battery protective device rating (>=1.25 x max continuous current, <= cable ampacity)",dcCable;dcBreaker,,,,IEC-BAT-01,,LAB GAP: paper only (D3); cable ampacity [TO VERIFY]
+T2-08,2,C Storage,"Choose charge settings (about 0.5C lithium, about 20 A tubular 200 Ah, no lithium charging below 0 C, derate in heat)",lfp;tubular;bms;offgrid,s3,lfp-2;bms-2;tubular-2,,IEC-BAT-03;IEC-BAT-04,,
+T2-09,2,C Storage,In s1 predict which protection acts first for any setting/load pair and give a setting that avoids B01,,s1,,,IEC-BAT-03,,D3 part 6
+T2-10,2,E Measurement,"In s2 explain STC vs summer cell temperature, read daily loss, tell setting clipping from rating clipping",pv,s2,,,,STC per IEC 61215 (glossary) [TO VERIFY],
+T2-11,2,C Storage,"In s3 calculate grid-side charge current, find max charge within 50 A, explain 80 A charger cap and BMS-setting warning",offgrid,s3,,,IEC-AC-04;IEC-BAT-03,,IEC-AC-04 applied by analogy (grid instead of generator)
+T2-12,2,D Protection,In s4 predict trip/no trip from the three-level frequency table; explain wider generator limits,,s4,,,,Grid code [TO VERIFY],Limits are lab examples
+T2-13,2,D Protection,In s5 predict trip/no trip for voltage; compare with ATS over/under-voltage settings,ats,s5,ats-2,,,Grid code [TO VERIFY],
+T2-14,2,E Measurement,"Order commissioning tests, choose instrument and category, interpret low insulation resistance",multimeter;clampMeter;megger,,multimeter-1;multimeter-2;clampMeter-1;megger-1;megger-2,Q7;Q8,IEC-COM-01,IEC 62446-1 (sequence [TO VERIFY]);IEC 61010-1 (glossary) [TO VERIFY],D5 part 1
+T2-15,2,A Inverters,Choose inverter family for an application; explain anti-islanding and no export to a generator; size pump PV at 1.3-1.5 x,hybrid;offgrid;ongrid;vfd,,ongrid-1;ongrid-2;offgrid-2;vfd-2,Q1,IEC-AC-03,Anti-islanding IEC 62116 (glossary) [TO VERIFY],Explainer: hybrid-flow
+T2-16,2,E Measurement,"Plan a site load survey with a power analyzer (days of logging, PF, THD)",powerAnalyzer,,powerAnalyzer-1;powerAnalyzer-2,,,,
+T2-17,2,D Protection,"Explain automatic and manual transfer (N-O-R, return delay) and why sources must not be paralleled",ats;changeover,,ats-1;ats-2;changeover-1;changeover-2,,IEC-AC-02,IEC 60947-6-1,
+T2-18,2,D Protection,Explain bonding of frames and enclosures and short SPD earth leads,spd;galvanized,,,,IEC-EARTH-01;IEC-EARTH-03,IEC 60364-5-54,LAB GAP: no earthing item; only SPD Earthing row
+T2-19,2,D Protection,Explain MCB cable protection and 30 mA RCD personal protection; RCD type depends on DC fault current,acBreaker;acCable,,acBreaker-2;acBreaker-3;acCable-3,,IEC-AC-05,IEC 60364-7-712,LAB GAP: RCD type A/B only one card row
+T2-20,2,Extension,Explain generator-breaker trip from AC charging on a 15 A subscription and size the charge current,,,,,IEC-AC-03;IEC-AC-04,,Older client only: curricula/tutor/generator-overload.json; not in lab
+T2-21,2,Extension,Explain why a hot imbalanced battery stops charging before full,bms,,,,IEC-BAT-03;IEC-BAT-04;IEC-BAT-05,,Older client only: curricula/tutor/summer-bms-cutoff.json
+T2-22,2,Extension,"Audit an installation for missing DC SPD, undersized battery breaker, missing frame earthing",,,,,IEC-DC-02;IEC-BAT-01;IEC-EARTH-01,,Older client only: curricula/tutor/iec-safety-audit.json
+T2-23,2,F Capstone,Write a one-page design note for a small hybrid system with the rule behind each choice,pv;hybrid;lfp;bms;dcCable;dcBreaker;spd;fuseHolder;acBreaker;ats;multimeter;megger,s1;s3,,,IEC-DC-01;IEC-DC-02;IEC-DC-03;IEC-DC-04;IEC-DC-05;IEC-BAT-01;IEC-BAT-03;IEC-COM-01,,"D5 part 2; paper, not recorded by the lab"
+T3-P1,3,P1 Review,"Review inverter families, settings and the five protection cases",hybrid;hybrid2;offgrid;ongrid;vfd,s1;s2;s3;s4;s5,,,IEC-AC-01;IEC-BAT-03,,Outside the grant (paid track); outline only
+T3-P2,3,P2 Design,"Design a system from a load survey: strings, battery, cables, voltage drop",pv;hybrid;lfp;dcCable;powerAnalyzer,,,,IEC-DC-01;IEC-DC-05;IEC-BAT-01,,Outside the grant
+T3-P3,3,P3 Protection,"Design DC isolation, SPD, gPV fuses, battery protection, RCD type",dcBreaker;spd;fuseHolder;acBreaker,,,,IEC-DC-02;IEC-DC-03;IEC-DC-04;IEC-BAT-01;IEC-AC-05,,Outside the grant
+T3-P4,3,P4 Earthing,Bond and earth a system; measure earth resistance,spd,,,,IEC-EARTH-01;IEC-EARTH-02;IEC-EARTH-03,,Outside the grant; LAB GAP; real equipment
+T3-P5,3,P5 Generator,"Integrate a generator: dedicated input, export limitation, charge within subscription",hybrid;ats;changeover,,,,IEC-AC-02;IEC-AC-03;IEC-AC-04,,Outside the grant; LAB GAP
+T3-P6,3,P6 Battery heat,Place and derate batteries in heat; manage cell imbalance and BMS communication,lfp;bms,,,,IEC-BAT-02;IEC-BAT-03;IEC-BAT-04;IEC-BAT-05,,Outside the grant; partly LAB GAP
+T3-P7,3,P7 Commissioning,"Run commissioning tests and produce records, single-line diagram and labels",multimeter;clampMeter;megger,,,,IEC-COM-01;IEC-COM-02,,Outside the grant; IEC-COM-02 LAB GAP
+T3-P8,3,P8 Isolation,Perform safe isolation and lock-off on a real board under supervision,,,,,IEC-DC-03,,Outside the grant; real equipment; safeWork text

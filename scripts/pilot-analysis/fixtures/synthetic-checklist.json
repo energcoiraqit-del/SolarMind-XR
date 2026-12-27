@@ -1,0 +1,22 @@
+{
+ "SYNTHETIC": "SYNTHETIC DATA for testing scripts/pilot-analysis/analyze.mjs. Hand-designed, no real person, class or school. Never report these numbers.",
+ "school": "SYNTHETIC SCHOOL",
+ "datesDelivered": "3/1/2027 - 14/1/2027",
+ "invited": 16,
+ "consented": 14,
+ "participants": 14,
+ "age15to17": 7,
+ "age18to24": 6,
+ "girls": 6,
+ "boys": 8,
+ "under18Postponed": false,
+ "sessionsPlanned": 8,
+ "sessionsDelivered": 7,
+ "minutesLost": 35,
+ "feedback": {
+  "responses": 12,
+  "usefulAgree": 10,
+  "safeAgree": 11
+ },
+ "safeguardingIncidents": 0
+}

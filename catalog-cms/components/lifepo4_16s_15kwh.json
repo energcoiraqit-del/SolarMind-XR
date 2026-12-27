@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "lifepo4_16s_15kwh",
+  "type": "battery",
+  "name": {
+    "en": "16S LiFePO4 battery, 51.2 V 300 Ah (15.36 kWh) with BMS",
+    "ar": "بطارية ليثيوم فوسفات الحديد 16 خلية، 51.2 فولت 300 أمبير ساعة (15.36 كيلوواط ساعة) مع نظام إدارة BMS"
+  },
+  "chemistry": "LiFePO4",
+  "cellsInSeries": 16,
+  "cellCapacityAh": 300,
+  "nominalCellVoltageV": 3.2,
+  "cellInternalResistanceOhm": 0.0005,
+  "interconnectResistanceOhm": 0.002,
+  "ocvCurve": [
+    { "socPct": 0, "voltageV": 2.5 },
+    { "socPct": 5, "voltageV": 3.0 },
+    { "socPct": 10, "voltageV": 3.18 },
+    { "socPct": 20, "voltageV": 3.24 },
+    { "socPct": 30, "voltageV": 3.27 },
+    { "socPct": 40, "voltageV": 3.29 },
+    { "socPct": 50, "voltageV": 3.3 },
+    { "socPct": 60, "voltageV": 3.31 },
+    { "socPct": 70, "voltageV": 3.325 },
+    { "socPct": 80, "voltageV": 3.335 },
+    { "socPct": 90, "voltageV": 3.36 },
+    { "socPct": 95, "voltageV": 3.4 },
+    { "socPct": 98, "voltageV": 3.48 },
+    { "socPct": 100, "voltageV": 3.6 }
+  ],
+  "thermal": {
+    "heatCapacityJPerK": 120000,
+    "thermalResistanceKPerW": 0.03
+  },
+  "bms": {
+    "maxChargeCurrentA": 150,
+    "maxDischargeCurrentA": 200,
+    "overcurrentChargeA": 200,
+    "overcurrentDischargeA": 250,
+    "overcurrentLockoutS": 60,
+    "cellOvervoltageV": 3.65,
+    "cellOvervoltageRecoverV": 3.4,
+    "cellUndervoltageV": 2.6,
+    "cellUndervoltageRecoverV": 3.0,
+    "cellDiffAlarmV": 0.1,
+    "cellDiffCutoffV": 0.15,
+    "cellDiffRecoverV": 0.05,
+    "cellDiffLockoutS": 600,
+    "chargeTempMinC": 0,
+    "chargeTempMaxC": 55,
+    "dischargeTempMaxC": 60,
+    "overTempRecoverC": 50,
+    "highTempAlarmC": 45,
+    "chargeTaperStartCellV": 3.45,
+    "chargeTaperCurrentA": 15,
+    "chargeDeratingCurve": [
+      { "tempC": 0, "factor": 0 },
+      { "tempC": 5, "factor": 0.2 },
+      { "tempC": 15, "factor": 1 },
+      { "tempC": 35, "factor": 1 },
+      { "tempC": 45, "factor": 0.5 },
+      { "tempC": 50, "factor": 0.3 },
+      { "tempC": 55, "factor": 0 }
+    ]
+  },
+  "notes": "OCV curve is a typical LiFePO4 resting-voltage profile (very flat between 20% and 90% SOC, steep at both ends). The charge derating curve is a teaching default; real packs publish their own curve in the datasheet. With BMS communication (CAN/RS485) the inverter follows the BMS charge current limit; in voltage-only mode it does not."
+}

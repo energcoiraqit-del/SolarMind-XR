@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نموذج المختبر الشمسي</title>
+<meta name="claude:search" content="Clickable Arabic prototype of a solar training lab: an age check with guardian consent, a white room of solar equipment whose datasheet labels a tutor explains, a short quiz, and an inverter settings simulator with five fault cases. Looks like a technician's kiosk with an inverter LCD screen and a tutor chat beside it. Also called a training simulator mock-up or wireframe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool, calm and exact, like a good workshop kiosk
+   IDEA the inverter's own LCD and nameplate: every screen reads like equipment you can trust
+   PICTURE the white equipment room (step 2) and the live inverter LCD (step 4)
+   COLOUR white room, graphite ink, safety orange accent, LCD green on deep teal
+   TYPE IBM Plex Sans Arabic for everything, tabular numbers on the LCD
+   LAYOUT laptop: stage + tutor column; phone: stage, then tutor below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#15181b,#e9ecef);--mut:light-dark(#5d656d,#a3abb3);--line:light-dark(#e3e5e8,#2b3035);--card:light-dark(#f5f6f7,#1b1f23);--acc:#ff6a00;--accd:light-dark(#c94f00,#ff8a3d);--ok:light-dark(#0b7a4b,#4fd39a);--bad:light-dark(#c4261d,#ff6b62);--lcd:#0f3a35;--lcdt:#8af5c0;--floor:light-dark(#eceef0,#1d2125)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:12px max(3vw,16px);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:18px}
+.brand small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-inline-start:auto}
+.steps button{border:1px solid var(--line);background:var(--bg);color:var(--mut);border-radius:20px;padding:6px 12px;font-size:14px;min-height:40px}
+.steps button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.steps button.done{color:var(--ok);border-color:var(--ok)}
+.steps button:disabled{opacity:.45;cursor:not-allowed}
+.note{background:light-dark(#fff3e8,#2a1d12);color:var(--ink);font-size:13px;padding:6px max(3vw,16px);border-bottom:1px solid var(--line)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:calc(100% - 120px)}
+#stage{padding:clamp(16px,3vw,36px) max(3vw,16px)}
+h1{font-size:clamp(26px,3.4vw,38px);line-height:1.1;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+.lead{color:var(--mut);margin:0 0 20px;max-width:62ch}
+.tutor{border-inline-start:1px solid var(--line);display:flex;flex-direction:column;max-height:calc(100vh - 120px);position:sticky;top:0}
+.th{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.av{width:38px;height:38px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.th b{display:block}.th span{font-size:13px;color:var(--mut)}
+#chat{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.m{background:var(--card);border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:15px;max-width:95%}
+.m.me{align-self:flex-end;background:var(--ink);color:var(--bg);border-radius:14px 14px 4px 14px}
+.m.warn{border:1px solid var(--acc)}
+.m .ch{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.m .ch button{text-align:start;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:14px;min-height:44px}
+.m .ch button:hover{border-color:var(--acc)}
+form.ask{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+form.ask input{flex:1;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.btn{border:0;background:var(--acc);color:#fff;border-radius:10px;padding:10px 18px;font-weight:700;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,.steps button:focus-visible,.item:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.panel{background:var(--card);border-radius:16px;padding:20px;max-width:560px}
+.panel label{display:block;font-weight:500;margin:12px 0 6px}
+.panel input[type=number]{font-size:20px;width:140px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:15px}
+.chk input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--acc)}
+.room{background:linear-gradient(var(--bg) 0 58%,var(--floor) 58%);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.cat{grid-column:1/-1;font-weight:700;font-size:14px;color:var(--mut);margin-top:4px}
+.item{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:10px;text-align:center;color:var(--ink);transition:transform .2s;position:relative}
+.item:hover{transform:translateY(-3px);border-color:var(--acc)}
+.item svg{width:100%;height:92px}
+.item b{display:block;font-size:14px;line-height:1.3}
+.item.seen::after{content:"✓";position:absolute;top:6px;inset-inline-start:8px;color:var(--ok);font-weight:700}
+.sheet{position:fixed;inset:0;background:color-mix(in srgb,#000 45%,transparent);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.sheet.on{display:flex}
+.plate{background:var(--bg);border-radius:18px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:20px;border:1px solid var(--line)}
+.plate .hd{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.plate .hd svg{width:110px;height:90px;flex:none;animation:pop .5s ease}
+@keyframes pop{from{transform:rotateY(80deg) scale(.8)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.plate .hd svg{animation:none}.item{transition:none}}
+.label{border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.label .lt{background:var(--ink);color:var(--bg);padding:6px 12px;font-weight:700;font-size:14px}
+.label button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;width:100%;border:0;border-top:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 12px;text-align:start;font-size:15px;min-height:44px}
+.label button:hover,.label button.on{background:light-dark(#fff3e8,#2a1d12)}
+.label button span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.small{font-size:13px;color:var(--mut)}
+.q{background:var(--card);border-radius:16px;padding:18px;margin-bottom:14px;max-width:720px}
+.q p{margin:0 0 10px;font-weight:500}
+.opt{display:block;width:100%;text-align:start;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;margin:6px 0;min-height:44px;font-size:15px}
+.opt.right{border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.wrong{border-color:var(--bad);color:var(--bad)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;font-size:14px}
+.tabs button.on{border-color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc);font-weight:700}
+.tabs button.done::before{content:"✓ ";color:var(--ok)}
+.sim{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.inv{background:light-dark(#dfe3e6,#2a2f34);border-radius:18px;padding:16px;box-shadow:inset 0 -6px 0 color-mix(in srgb,#000 12%,transparent)}
+.lcd{background:var(--lcd);color:var(--lcdt);border-radius:10px;padding:14px;font-variant-numeric:tabular-nums;min-height:220px;border:3px solid #0a2622}
+.lcd .st{font-size:clamp(22px,3vw,30px);font-weight:700;line-height:1.2}
+.lcd.warn{color:#ffd27a}.lcd.trip{color:#ff8c84}
+.lcd .row{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed color-mix(in srgb,var(--lcdt) 35%,transparent);padding:6px 0;font-size:15px}
+.bar{height:12px;background:color-mix(in srgb,var(--lcdt) 18%,transparent);border-radius:6px;margin:10px 0 4px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset-block:0;inset-inline-start:0;background:currentColor;border-radius:6px}
+.bar s{position:absolute;inset-block:-2px;width:3px;background:#fff}
+.leds{display:flex;gap:14px;margin-top:12px;font-size:13px;color:var(--mut)}
+.leds span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#556;margin-inline-end:6px;vertical-align:middle}
+.leds .g::before{background:#2ee37c;box-shadow:0 0 8px #2ee37c}.leds .r::before{background:#ff3b30;box-shadow:0 0 8px #ff3b30}.leds .y::before{background:#ffcc00}
+.ctl{background:var(--card);border-radius:16px;padding:16px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-weight:500;margin-top:10px}
+.ctl label output{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accd);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+.ctx{font-size:14px;color:var(--mut);margin:0 0 8px}
+.lim{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.lim td,.lim th{border-bottom:1px solid var(--line);padding:5px 4px;text-align:start}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;max-width:760px;margin:10px 0 20px}
+.stats div{background:var(--card);border-radius:14px;padding:14px}
+.stats b{display:block;font-size:30px;line-height:1.1}
+.fab{display:none}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.tutor{position:static;max-height:none;border-inline-start:0;border-top:1px solid var(--line)}#chat{max-height:50vh}.sim{grid-template-columns:minmax(0,1fr)}.steps{margin-inline-start:0}}
+@media(max-width:600px){.room{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:10px}.item svg{height:72px}.steps button{padding:4px 10px;font-size:13px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">SolarMind-XR<small>مختبر الطاقة الشمسية — نموذج للنقاش</small></div>
+  <nav class="steps" id="steps" aria-label="مراحل التجربة"></nav>
+</header>
+<div class="note">نموذج داخلي للنقاش فقط (مو لليونيسيف). القطع مرسومة مبسطة بدل الـ3D، الأرقام أمثلة تُستبدل بمواصفاتكم، والمدرّس مبرمج مسبقاً بدل الذكاء الاصطناعي الحقيقي.</div>
+<div class="wrap">
+  <main id="stage"></main>
+  <aside class="tutor" aria-label="المدرّس الذكي">
+    <div class="th"><div class="av">م</div><div><b>المدرّس الذكي</b><span>يحچي بس عن الدرس</span></div></div>
+    <div id="chat" aria-live="polite"></div>
+    <form class="ask" id="ask"><input id="askIn" placeholder="اسأل عن القطعة أو الإعداد…" autocomplete="off"><button class="btn" type="submit">إرسال</button></form>
+  </aside>
+</div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="plate" id="plate"></div></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={step:0,ageOk:false,seen:new Set(),quiz:{},scn:'s1',done:new Set(),sim:{acc:0,trip:false,asked:false},vals:{}};
+const STEPS=['العمر','غرفة القطع','اختبار الفهم','برمجة الإنفرتر','النتيجة'];
+
+/* ---------- drawings ---------- */
+const sh='<ellipse cx="60" cy="86" rx="40" ry="5" fill="#000" opacity=".12"/>';
+const ART={
+inv:(c)=>sh+`<rect x="30" y="8" width="60" height="76" rx="6" fill="${c}"/><rect x="30" y="8" width="60" height="76" rx="6" fill="url(#gl)"/><rect x="40" y="18" width="40" height="22" rx="2" fill="#0f3a35"/><text x="60" y="33" fill="#8af5c0" font-size="9" text-anchor="middle">230V</text><circle cx="46" cy="52" r="3" fill="#2ee37c"/><circle cx="56" cy="52" r="3" fill="#ffcc00"/><circle cx="66" cy="52" r="3" fill="#556"/><rect x="40" y="66" width="40" height="10" rx="2" fill="#000" opacity=".15"/>`,
+lfp:()=>sh+`<rect x="24" y="22" width="72" height="62" rx="5" fill="#e9edf1" stroke="#9aa3ab"/><rect x="24" y="22" width="72" height="12" rx="5" fill="#3a434c"/><rect x="34" y="14" width="10" height="9" fill="#c4261d"/><rect x="76" y="14" width="10" height="9" fill="#222"/><rect x="34" y="44" width="52" height="8" rx="2" fill="#2e86de"/><text x="60" y="72" font-size="9" text-anchor="middle" fill="#3a434c">LiFePO4</text>`,
+tub:()=>sh+[0,1,2].map(i=>`<rect x="${26+i*24}" y="20" width="20" height="64" rx="3" fill="#f2f2ee" stroke="#9aa3ab"/><rect x="${32+i*24}" y="12" width="8" height="9" fill="${i%2?'#222':'#c4261d'}"/><rect x="${26+i*24}" y="40" width="20" height="3" fill="#bbb"/>`).join(''),
+pv:()=>sh+`<g transform="skewX(-12) translate(18 0)"><rect x="18" y="16" width="70" height="64" fill="#1b2f4d" stroke="#c9d1d9" stroke-width="3"/>${[1,2,3].map(i=>`<line x1="${18+i*17.5}" y1="16" x2="${18+i*17.5}" y2="80" stroke="#c9d1d9" stroke-width=".8"/>`).join('')}${[1,2,3,4,5].map(i=>`<line x1="18" y1="${16+i*10.7}" x2="88" y2="${16+i*10.7}" stroke="#c9d1d9" stroke-width=".8"/>`).join('')}<rect x="18" y="16" width="70" height="20" fill="#fff" opacity=".12"/></g>`,
+mc4:()=>sh+`<rect x="14" y="42" width="40" height="16" rx="8" fill="#26292d"/><rect x="66" y="42" width="40" height="16" rx="8" fill="#26292d"/><rect x="50" y="45" width="20" height="10" fill="#8a9097"/><path d="M14 50 H2" stroke="#c4261d" stroke-width="5"/><path d="M106 50 H118" stroke="#222" stroke-width="5"/><text x="34" y="54" font-size="8" fill="#fff" text-anchor="middle">+</text><text x="86" y="54" font-size="8" fill="#fff" text-anchor="middle">−</text>`,
+dcc:()=>sh+`<circle cx="48" cy="50" r="30" fill="none" stroke="#c4261d" stroke-width="7"/><circle cx="48" cy="50" r="20" fill="none" stroke="#c4261d" stroke-width="6"/><circle cx="74" cy="54" r="26" fill="none" stroke="#222" stroke-width="7"/><circle cx="74" cy="54" r="16" fill="none" stroke="#222" stroke-width="6"/>`,
+acc:()=>sh+`<circle cx="60" cy="50" r="30" fill="none" stroke="#7a5230" stroke-width="7"/><circle cx="60" cy="50" r="21" fill="none" stroke="#2e6fd1" stroke-width="6"/><circle cx="60" cy="50" r="13" fill="none" stroke="#3da35d" stroke-width="5"/>`,
+tool:()=>sh+`<rect x="18" y="58" width="44" height="10" rx="5" fill="#ff6a00" transform="rotate(-35 40 63)"/><rect x="44" y="34" width="34" height="4" fill="#8a9097" transform="rotate(-35 40 63)"/><path d="M76 24 L96 70 L90 72 L72 30 Z" fill="#3a434c"/><path d="M96 24 L76 70 L82 72 L100 30 Z" fill="#2e6fd1"/><circle cx="86" cy="46" r="4" fill="#ccc"/>`,
+gal:()=>sh+`<rect x="8" y="40" width="104" height="18" fill="#b9c2c9"/><rect x="8" y="40" width="104" height="5" fill="#e3e8ec"/><path d="M8 58 L16 66 H120 L112 58Z" fill="#8f9aa3"/>`,
+mec:()=>sh+`<rect x="8" y="40" width="104" height="18" fill="#c7cdd2"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="${14+i*14}" y="46" width="8" height="6" rx="3" fill="#6b747c"/>`).join('')}`,
+clamp:()=>sh+`<path d="M20 70 V36 H50 V44 H30 V70Z" fill="#b9c2c9"/><path d="M62 70 V36 H100 V44 H92 V70 H84 V44 H78 V70 H70 V44 Z" fill="#9aa3ab"/><circle cx="40" cy="40" r="3" fill="#555"/><circle cx="81" cy="40" r="3" fill="#555"/>`,
+spd:()=>sh+`<rect x="36" y="14" width="48" height="70" rx="4" fill="#f4f4f2" stroke="#9aa3ab"/><rect x="36" y="14" width="48" height="12" rx="4" fill="#d8dde2"/><rect x="44" y="34" width="32" height="18" rx="2" fill="#2e86de"/><rect x="52" y="60" width="16" height="10" fill="#3da35d"/><text x="60" y="47" font-size="8" fill="#fff" text-anchor="middle">SPD</text>`
+};
+const svg=(k,c)=>`<svg viewBox="0 0 120 92" aria-hidden="true"><defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>${ART[k](c)}</svg>`;
+
+/* ---------- items (sample values) ---------- */
+const ITEMS=[
+{id:'hyb',cat:'الإنفرترات',name:'إنفرتر هايبرد',art:['inv','#e8edf2'],rows:[
+['النوع','هايبرد (ألواح + بطارية + وطنية/مولدة)','يشتغل على الألواح والبطارية والوطنية سوية، ويقرر منين يجيب الكهرباء حسب الأولوية اللي نضبطها.'],
+['القدرة المقننة','6 kW','أقصى حمل يكدر يشغله الإنفرتر بشكل مستمر. إذا الأحمال أكثر منها يطلع أوفرلود.'],
+['فولتية البطارية','48 V','لازم البطارية تطابق هذا الرقم. بطارية 24V ما تركب على إنفرتر 48V.'],
+['أقصى قدرة ألواح','8 kW','أقصى قدرة ألواح يقبلها. وأكو إعداد بالبرمجة يحدد كم يسحب فعلاً من الألواح، وهذا سيناريو 2.'],
+['أقصى فولتية دخل ألواح (Voc)','500 V','مجموع Voc للألواح بالسترنك ما لازم يعبر هذا الرقم، خصوصاً بالشتاء لأن Voc يزيد بالبرد.'],
+['أقصى تيار عبور (Bypass)','30 A','أقصى تيار يعبر من الوطنية للحمل وشحن البطارية سوية. إذا عبرناه يفصل، وهذا سيناريو 3.']]},
+{id:'off',cat:'الإنفرترات',name:'إنفرتر أوف كرد',art:['inv','#f1e7d8'],rows:[
+['النوع','أوف كرد (معزول)','ما يرتبط بالشبكة إطلاقاً: ألواح وبطارية بس، وأحياناً مولدة للشحن.'],
+['القدرة المقننة','5 kW','نفس المعنى: أقصى حمل مستمر.'],
+['فولتية البطارية','48 V','لازم تطابق البطارية.'],
+['أقصى تيار شحن','80 A','أقصى تيار يشحن بيه البطارية. لازم ما يعبر مواصفة البطارية.']]},
+{id:'ong',cat:'الإنفرترات',name:'إنفرتر أون كرد',art:['inv','#dfe9e2'],rows:[
+['النوع','أون كرد (مربوط بالشبكة)','يحول كهرباء الألواح ويدزها للشبكة أو للبيت. ما بيه بطارية، وإذا انقطعت الوطنية يطفي للسلامة.'],
+['القدرة المقننة','10 kW','أقصى قدرة يطلعها للشبكة.'],
+['عدد الـMPPT','2','كل MPPT يتابع سترنك ألواح بشكل مستقل، حتى لو اتجاههم مختلف.'],
+['حدود التردد والفولتية','حسب الشبكة','يفصل إذا الشبكة طلعت برة الحدود. هاي فكرة سيناريو 4 و5.']]},
+{id:'lfp',cat:'البطاريات',name:'بطارية ليثيوم LiFePO4',art:['lfp'],rows:[
+['الفولتية الاسمية','51.2 V','16 خلية × 3.2 V. هاي اللي نسميها بطارية 48V.'],
+['السعة','100 Ah','كمية الشحن. نضربها بالفولتية حتى نطلع الطاقة.'],
+['الطاقة','5.12 kWh','51.2 × 100 = 5120 Wh. هذا اللي يشغل البيت بالليل.'],
+['أقصى تيار تفريغ مستمر','100 A','الـBMS يفصل إذا عبرنا هذا التيار. إعداد الإنفرتر لازم يكون أقل منه، وهذا سيناريو 1.'],
+['الـBMS','حماية مدمجة','نظام إدارة البطارية: يحمي من الشحن الزايد والتفريغ العميق والحرارة والتيار العالي.']]},
+{id:'tub',cat:'البطاريات',name:'بطارية تيوبلر (حامضية)',art:['tub'],rows:[
+['الفولتية','12 V','نربط 4 منها بالتوالي حتى نوصل 48V.'],
+['السعة','200 Ah (C10)','C10 يعني السعة إذا فرّغناها خلال 10 ساعات. التفريغ الأسرع يعطي سعة أقل.'],
+['عمق التفريغ المنصوح','50%','إذا نفرغها أكثر عمرها يقصر بسرعة، بعكس الليثيوم.'],
+['الصيانة','إضافة ماء مقطر','تحتاج فحص مستوى السائل بشكل دوري.']]},
+{id:'pv',cat:'الألواح والتوصيل',name:'لوح شمسي',art:['pv'],rows:[
+['Voc — فولتية الدائرة المفتوحة','تُحدد لاحقاً','أعلى فولتية يطلعها اللوح بدون حمل. نستخدمها لحساب أقصى عدد ألواح بالسترنك.'],
+['Isc — تيار القصر','تُحدد لاحقاً','أعلى تيار يطلعه اللوح. نستخدمه لاختيار الفيوزات والكيبل.'],
+['Vmp — فولتية أقصى قدرة','تُحدد لاحقاً','الفولتية اللي يشتغل عليها اللوح وهو يعطي أعلى قدرة. لازم السترنك يكون ضمن نطاق الـMPPT.'],
+['Imp — تيار أقصى قدرة','تُحدد لاحقاً','التيار وقت أقصى قدرة.'],
+['Pmax — القدرة (kWp)','تُحدد لاحقاً','قدرة اللوح بالظروف القياسية (1000 W/m² و25°C).'],
+['معامل الحرارة','تُحدد لاحقاً','كم تتغير الفولتية أو القدرة مع كل درجة حرارة. بالصيف القدرة تنزل، وبالشتاء Voc يصعد.']]},
+{id:'mc4',cat:'الألواح والتوصيل',name:'موصل MC4',art:['mc4'],rows:[
+['الفولتية المقننة','1500 V DC','لازم تكون أعلى من فولتية السترنك.'],
+['التيار المقنن','30 A','أعلى من Isc للسترنك.'],
+['الحماية','IP68','ضد الماء والغبار.'],
+['مقطع الكيبل','4–6 mm²','لازم يطابق الكيبل، والكبس بالعدة الخاصة مو بالبلايس.']]},
+{id:'dcc',cat:'الألواح والتوصيل',name:'كيبل DC شمسي',art:['dcc'],rows:[
+['المقطع','6 mm²','يتحدد حسب التيار والمسافة حتى نقلل هبوط الفولتية.'],
+['الفولتية','1500 V DC','عازل مزدوج.'],
+['مقاومة الشمس','UV','الكيبل العادي يتشقق تحت الشمس.']]},
+{id:'acc',cat:'الألواح والتوصيل',name:'كيبل AC',art:['acc'],rows:[
+['المقطع','6 mm²','حسب تيار خرج الإنفرتر وطول المسافة.'],
+['الألوان','بني / أزرق / أخضر-أصفر','فاز / نيوترال / أرضي.'],
+['المادة','نحاس','النحاس أفضل توصيل وأقل حرارة.']]},
+{id:'tool',cat:'العدة والتثبيت',name:'العدة',art:['tool'],rows:[
+['كابسة MC4','عدة خاصة','الكبس الصح يمنع الحرارة والحريق بالموصل.'],
+['ملتيميتر','1000 V DC','نقيس Voc وقطبية السترنك قبل ما نربط.'],
+['كلامب ميتر DC','حتى 200 A','نقيس تيار البطارية والألواح بدون فصل.'],
+['مفكات معزولة','1000 V','للعمل الآمن على الدوائر.']]},
+{id:'gal',cat:'العدة والتثبيت',name:'حديد كلفنايز',art:['gal'],rows:[
+['المعالجة','غمس على الحار','طبقة زنك تحمي من الصدأ لسنين.'],
+['السماكة','2–3 mm','يتحمل الرياح ووزن الألواح.'],
+['الاستخدام','الهياكل الكبيرة والسطوح','الخيار الأقوى والأطول عمراً.']]},
+{id:'mec',cat:'العدة والتثبيت',name:'حديد ميكانو',art:['mec'],rows:[
+['الشكل','مثقّب','سهل التركيب والتعديل.'],
+['السماكة','أخف','يناسب الهياكل الصغيرة، ويحتاج تدعيم بالرياح.'],
+['الصدأ','حسب الطلاء','إذا مو مغلون يصدي بسرعة.']]},
+{id:'clamp',cat:'العدة والتثبيت',name:'كلامبات',art:['clamp'],rows:[
+['الوسطية (Mid)','بين لوحين','تمسك لوحين سوية.'],
+['الطرفية (End)','بطرف الصف','تمسك آخر لوح.'],
+['المقاس','حسب سماكة إطار اللوح','لازم يطابق سماكة إطار اللوح بالضبط.']]},
+{id:'spd',cat:'الحماية',name:'SPD — حماية من الصواعق',art:['spd'],rows:[
+['النوع','Type 2','يحمي من الارتفاعات المفاجئة بالفولتية (صواعق، تذبذب).'],
+['Uc','1000 V DC','أقصى فولتية تشغيل مستمرة. لازم أعلى من Voc السترنك.'],
+['In / Imax','20 / 40 kA','التيار اللي يتحمله وقت الصاعقة.'],
+['المؤشر','أخضر / أحمر','إذا صار أحمر لازم يتبدل.']]}
+];
+
+/* ---------- quiz ---------- */
+const QUIZ=[
+{q:'إنفرتر أقصى تيار عبور مالته 30A. الحمل 20A، وشحن البطارية من الوطنية يسحب 14A. شنو يصير؟',o:['يشتغل طبيعي','يفصل الباي باس لأن المجموع 34A أكثر من 30A','البطارية تتلف'],a:1},
+{q:'ليش نحتاج Voc مال اللوح؟',o:['حتى نعرف وزن اللوح','حتى نحسب أقصى عدد ألواح بالسترنك','حتى نحسب سعة البطارية'],a:1},
+{q:'بطارية LiFePO4 بفولتية 51.2V وأقصى تفريغ 100A. تقريباً شكد أقصى حمل تتحمله؟',o:['2 kW','5 kW','10 kW'],a:1}
+];
+
+/* ---------- scenarios (sample settings) ---------- */
+const SC={
+s1:{t:'حد تفريغ البطارية',ctx:'بالليل، ماكو وطنية ولا ألواح. البطارية LiFePO4 بفولتية 51.2V.',c:[['lim','أقصى تيار تفريغ (إعداد)',20,200,5,80,'A'],['load','الحمل',0.5,8,0.1,3,'kW']],
+ f:v=>{const I=v.load*1000/(51.2*.94);return{rows:[['تيار البطارية',I.toFixed(0)+' A'],['الحد المضبوط',v.lim+' A']],bar:[I,v.lim,220],d:I>v.lim?3:null,code:'F01 — تجاوز حد التفريغ'}},
+ why:{o:['الحمل سحب من البطارية تيار أكثر من حد التفريغ المضبوط','البطارية فرغت بالكامل','التردد نزل'],a:0,tip:'الحل: نقلل الأحمال، أو نرفع حد التفريغ بشرط ما يعبر مواصفة البطارية والـBMS (100A).'}},
+s2:{t:'تحديد قدرة الألواح',ctx:'إنفرتر 12 kW ومصفوفة ألواح 10 kWp، الظهر.',c:[['lim','أقصى قدرة ألواح (إعداد)',2,12,0.5,6,'kW'],['irr','الإشعاع الشمسي',200,1000,50,850,'W/m²']],
+ f:v=>{const av=10*v.irr/1000*.9,out=Math.min(av,v.lim),lost=av-out;return{rows:[['المتاح من الألواح',av.toFixed(1)+' kW'],['الداخل فعلاً',out.toFixed(1)+' kW'],['الضايع',lost.toFixed(1)+' kW'],['خسارة تقريبية باليوم',(lost*4).toFixed(0)+' kWh']],bar:[av,v.lim,12],d:lost>.05?2:null,code:'تقطيع قدرة — الإعداد أقل من الألواح',soft:true}},
+ why:{o:['الألواح عاطلة','إعداد أقصى قدرة الألواح أقل من قدرة المصفوفة، فالإنفرتر يقطع الزايد','الإنفرتر صغير'],a:1,tip:'الحل: نرفع إعداد قدرة الألواح حتى يطابق تصميم المنظومة (10 kW).'}},
+s3:{t:'أوفرلود الباي باس (AC)',ctx:'إنفرتر 6 kW، أقصى تيار عبور 30A، والوطنية 230V موجودة.',c:[['chg','تيار شحن البطارية من الوطنية',0,120,5,60,'A'],['load','حمل البيت',0,30,1,18,'A']],
+ f:v=>{const ca=v.chg*51.2/(230*.94),tot=v.load+ca;return{rows:[['تيار الحمل',v.load+' A'],['تيار الشحن من الوطنية (AC)',ca.toFixed(1)+' A'],['المجموع',tot.toFixed(1)+' A'],['أقصى تيار عبور','30 A']],bar:[tot,30,45],d:tot>30?2:null,code:'F03 — Bypass Overload'}},
+ why:{o:['تيار الحمل وتيار شحن البطارية سوية عبروا أقصى تيار عبور (30A)','الوطنية مقطوعة','البطارية مليانة'],a:0,tip:'الحل: نقلل تيار الشحن من الوطنية، أو نخلي الشحن بأوقات الحمل الواطي.'}},
+s4:{t:'حماية التردد',ctx:'الوطنية أو المولدة متذبذبة. التردد الطبيعي 50 Hz.',c:[['f','التردد',40,55,0.1,50,'Hz']],lim:[['المستوى 1','أقل من 49 أو أكثر من 51','2 ثانية'],['المستوى 2','أقل من 47.5 أو أكثر من 52','0.5 ثانية'],['المستوى 3','أقل من 46 أو أكثر من 53','0.1 ثانية']],
+ f:v=>{const x=v.f;let d=null,L=0;if(x<46||x>53){d=.1;L=3}else if(x<47.5||x>52){d=.5;L=2}else if(x<49||x>51){d=2;L=1}return{rows:[['التردد',x.toFixed(1)+' Hz'],['المستوى',L?('المستوى '+L):'طبيعي']],bar:[x-40,10,15],d,code:'F04 — تردد خارج الحدود (المستوى '+L+')'}},
+ why:{o:['التردد طلع برة الحدود المضبوطة لمدة أطول من زمن التأخير','الحمل كبير','الألواح ما بيها شمس'],a:0,tip:'كل ما يبعد التردد أكثر، يفصل الإنفرتر أسرع. وإذا رجع التردد قبل انتهاء التأخير ما يفصل.'}},
+s5:{t:'حماية الفولتية',ctx:'فولتية الوطنية أو المولدة تتغير. الطبيعي 230V.',c:[['u','الفولتية',150,290,1,230,'V']],lim:[['المستوى 1','أقل من 195 أو أكثر من 253','2 ثانية'],['المستوى 2','أقل من 180 أو أكثر من 265','0.2 ثانية']],
+ f:v=>{const x=v.u;let d=null,L=0;if(x<180||x>265){d=.2;L=2}else if(x<195||x>253){d=2;L=1}return{rows:[['الفولتية',x+' V'],['المستوى',L?('المستوى '+L):'طبيعي']],bar:[x-150,80,140],d,code:'F05 — فولتية خارج الحدود (المستوى '+L+')'}},
+ why:{o:['الفولتية طلعت برة الحدود المضبوطة لمدة أطول من زمن التأخير','البطارية ضعيفة','الكيبل طويل'],a:0,tip:'الفصل يحمي أجهزة البيت. وبعد ما ترجع الفولتية طبيعية، الإنفرتر يرجع يربط بعد فترة.'}}
+};
+
+/* ---------- tutor ---------- */
+const chat=$('#chat');
+function say(html,cls=''){const d=document.createElement('div');d.className='m '+cls;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+function choices(msg,opts,cb){const box=document.createElement('div');box.className='ch';opts.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.onclick=()=>{box.querySelectorAll('button').forEach(x=>x.disabled=true);cb(i,b)};box.appendChild(b)});msg.appendChild(box)}
+const TOPIC=/انفرتر|إنفرتر|بطار|لوح|الواح|ألواح|تيار|فولت|امبير|أمبير|كيلو|واط|mc4|كيبل|كابل|bms|تردد|فريكونسي|حماي|spd|شحن|تفريغ|باي|bypass|سترنك|voc|isc|vmp|imp|حديد|كلامب|عدة|اوفرلود|أوفرلود|ميكانو|كلفنايز|mppt|ليثيوم|تيوبلر|ac|dc|kw|درس|سيناريو|إعداد|اعداد/i;
+const OFF=/اغني|أغني|غنيلي|فلم|فيلم|نكتة|لعبة|ألعاب|العاب|كرة القدم|طبخ|سياس/i;
+$('#ask').addEventListener('submit',e=>{e.preventDefault();const v=$('#askIn').value.trim();if(!v)return;say(esc(v),'me');$('#askIn').value='';
+ setTimeout(()=>{if(OFF.test(v)||!TOPIC.test(v))say('آسف، أني مدرّس هذا الدرس بس 🙂 خلينا نرجع للطاقة الشمسية. تكدر تسألني عن أي قطعة أو إعداد قدامك.','warn');
+ else say('سؤال حلو. بالنسخة الحقيقية راح يجاوبك الذكاء الاصطناعي هنا، معتمد بس على مواصفات القطع والسيناريو اللي قدامك.')},350)});
+
+/* ---------- steps ---------- */
+function canGo(i){if(i===0)return true;if(!S.ageOk)return false;if(i===4)return S.done.size>0;return true}
+function nav(){$('#steps').innerHTML=STEPS.map((t,i)=>`<button type="button" data-i="${i}" class="${i===S.step?'on':''} ${isDone(i)?'done':''}" ${canGo(i)?'':'disabled'}>${i+1}. ${t}</button>`).join('');
+ $('#steps').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.i))}
+function isDone(i){return [S.ageOk,S.seen.size>=3,Object.keys(S.quiz).length===QUIZ.length,S.done.size===5,false][i]}
+function go(i){if(!canGo(i))return;S.step=i;stopSim();nav();[age,room,quiz,prog,result][i]();window.scrollTo({top:0})}
+
+/* 1. age */
+function age(){$('#stage').innerHTML=`<h1>أهلاً بيك بمختبر الطاقة الشمسية</h1><p class="lead">قبل ما نبدي نحتاج نعرف عمرك بس. ما نسجل اسمك ولا أي معلومة شخصية.</p>
+<div class="panel"><label for="ageIn">شكد عمرك؟</label><input type="number" id="ageIn" min="10" max="99" inputmode="numeric" placeholder="مثلاً 17">
+<div id="guard"></div><p><button class="btn" id="ageGo" type="button">متابعة</button></p><p class="small" id="ageMsg"></p></div>`;
+ const g=$('#guard');$('#ageIn').addEventListener('input',()=>{const a=+$('#ageIn').value;g.innerHTML=a&&a<18?`<div class="chk"><input type="checkbox" id="g1"><label for="g1">ولي أمري موافق إني أستخدم المختبر.</label></div><div class="chk"><input type="checkbox" id="g2"><label for="g2">ولي الأمر قرا إن المختبر ما يجمع أسماء ولا معلومات شخصية، بس أرقام عامة بدون هوية.</label></div>`:''});
+ $('#ageGo').onclick=()=>{const a=+$('#ageIn').value;if(!a||a<10){$('#ageMsg').textContent='اكتب عمرك أول.';return}
+  if(a<18&&!($('#g1')?.checked&&$('#g2')?.checked)){$('#ageMsg').textContent='نحتاج موافقة ولي الأمر للأعمار أقل من 18.';return}
+  S.ageOk=true;say(a<18?'شكراً، وصلت موافقة ولي الأمر ✓ يلا نبدي.':'تمام، يلا نبدي.');go(1)}}
+
+/* 2. room */
+function room(){const cats=[...new Set(ITEMS.map(x=>x.cat))];
+ $('#stage').innerHTML=`<h1>غرفة القطع</h1><p class="lead">اضغط على أي قطعة حتى يطلع الليبل مالها، واضغط على أي مواصفة حتى يشرحها لك المدرّس. شوف 3 قطع على الأقل وبعدها روح للاختبار.</p>
+<div class="room">${cats.map(c=>`<div class="cat">${c}</div>`+ITEMS.filter(x=>x.cat===c).map(x=>`<button type="button" class="item ${S.seen.has(x.id)?'seen':''}" data-id="${x.id}">${svg(...x.art)}<b>${x.name}</b></button>`).join('')).join('')}</div>
+<p style="margin-top:18px"><button class="btn" type="button" id="toQuiz">روح للاختبار (${S.seen.size}/3)</button></p>`;
+ document.querySelectorAll('.item').forEach(b=>b.onclick=()=>openItem(b.dataset.id));$('#toQuiz').onclick=()=>go(2);
+ if(!room.hi){room.hi=1;say('هاي غرفة القطع. كل قطعة إلها ليبل مثل الحقيقي، وأني أشرحلك كل رقم بيه. بلّش بالإنفرتر الهايبرد.')}}
+function openItem(id){const x=ITEMS.find(i=>i.id===id);S.seen.add(id);nav();
+ $('#plate').innerHTML=`<div class="hd">${svg(...x.art)}<div><h2 style="margin:0;font-size:24px">${x.name}</h2><p class="small" style="margin:4px 0 0">اضغط على أي سطر بالليبل حتى ينشرح لك</p></div></div>
+<div class="label"><div class="lt">ليبل المواصفات ${x.id==='pv'?'(المواصفات تُحدد لاحقاً)':'(قيم مثال)'}</div>${x.rows.map((r,i)=>`<button type="button" data-i="${i}"><span>${r[0]}</span><span dir="auto">${r[1]}</span></button>`).join('')}</div>
+<p style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="close">فهمت، رجّعني للغرفة</button></p>`;
+ $('#plate').querySelectorAll('.label button').forEach(b=>b.onclick=()=>{$('#plate').querySelectorAll('.label button').forEach(z=>z.classList.remove('on'));b.classList.add('on');const r=x.rows[+b.dataset.i];say(`<b>${r[0]}</b>: ${r[2]}`)});
+ $('#close').onclick=()=>{$('#sheet').classList.remove('on');
+  const m=say(`فهمت مواصفات <b>${x.name}</b>؟`);choices(m,['إي، فهمت','لا، اشرحلي أبسط'],i=>say(i?`ولا يهمك. الفكرة الأساسية: ${x.rows[0][2]}`:'ممتاز 👍 كمّل على القطعة الجاية.'));room()};
+ $('#sheet').classList.add('on');$('#close').focus()}
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('#sheet').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').classList.remove('on')});
+
+/* 3. quiz */
+function quiz(){$('#stage').innerHTML=`<h1>اختبار الفهم</h1><p class="lead">3 أسئلة سريعة حتى نتأكد إنك فهمت قبل ما تبرمج الإنفرتر.</p>${QUIZ.map((q,i)=>`<div class="q"><p>${i+1}. ${q.q}</p>${q.o.map((o,j)=>`<button type="button" class="opt" data-q="${i}" data-j="${j}">${o}</button>`).join('')}</div>`).join('')}<p><button class="btn" type="button" id="toProg">روح لبرمجة الإنفرتر</button></p>`;
+ document.querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.q,j=+b.dataset.j;if(S.quiz[i]!==undefined)mark(i);b.onclick=()=>{if(S.quiz[i]!==undefined)return;S.quiz[i]=j;mark(i);nav();
+  say(j===QUIZ[i].a?'جواب صح ✓':`مو بالضبط. الجواب الصح: <b>${QUIZ[i].o[QUIZ[i].a]}</b>`)}});$('#toProg').onclick=()=>go(3)}
+function mark(i){document.querySelectorAll(`.opt[data-q="${i}"]`).forEach(b=>{const j=+b.dataset.j;if(j===QUIZ[i].a)b.classList.add('right');else if(j===S.quiz[i])b.classList.add('wrong')})}
+
+/* 4. inverter programming */
+let timer=null;
+function stopSim(){clearInterval(timer);timer=null}
+function prog(){const sc=SC[S.scn];S.vals[S.scn]??=Object.fromEntries(sc.c.map(c=>[c[0],c[5]]));const v=S.vals[S.scn];
+ $('#stage').innerHTML=`<h1>برمجة الإنفرتر</h1><p class="lead">اختار سيناريو، غيّر الإعداد، وشوف شنو يصير بالإنفرتر. إذا فصل، المدرّس راح يسألك ليش.</p>
+<div class="tabs">${Object.entries(SC).map(([k,s],i)=>`<button type="button" data-k="${k}" class="${k===S.scn?'on':''} ${S.done.has(k)?'done':''}">${i+1}. ${s.t}</button>`).join('')}</div>
+<div class="sim"><div class="inv"><div class="lcd" id="lcd"></div><div class="leds"><span id="lg">تشغيل</span><span id="ly">تحذير</span><span id="lr">عطل</span></div></div>
+<div class="ctl"><p class="ctx">${sc.ctx}</p>${sc.c.map(c=>`<label for="r_${c[0]}">${c[1]} <output dir="ltr" id="o_${c[0]}">${v[c[0]]} ${c[6]}</output></label><input type="range" id="r_${c[0]}" min="${c[2]}" max="${c[3]}" step="${c[4]}" value="${v[c[0]]}">`).join('')}
+${sc.lim?`<table class="lim"><tr><th>المستوى</th><th>الحد</th><th>زمن الفصل</th></tr>${sc.lim.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table><p class="small">قيم مثال، نبدلها بقيم الإنفرتر الحقيقي.</p>`:''}
+<p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn ghost" type="button" id="reset">إعادة تشغيل الإنفرتر</button><button class="btn ghost" type="button" id="def">القيم الافتراضية</button>${S.done.size?'<button class="btn" type="button" id="toRes">شوف النتيجة</button>':''}</p></div></div>`;
+ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{S.scn=b.dataset.k;S.sim={acc:0,trip:false,asked:false};prog();say(`سيناريو <b>${SC[S.scn].t}</b>: ${SC[S.scn].ctx} غيّر الإعدادات وراقب الشاشة.`)});
+ sc.c.forEach(c=>$('#r_'+c[0]).addEventListener('input',e=>{v[c[0]]=+e.target.value;$('#o_'+c[0]).textContent=v[c[0]]+' '+c[6]}));
+ $('#reset').onclick=()=>{S.sim={acc:0,trip:false,asked:false}};$('#def').onclick=()=>{S.vals[S.scn]=null;S.sim={acc:0,trip:false,asked:false};prog()};
+ $('#toRes')&&($('#toRes').onclick=()=>go(4));
+ if(!prog.hi){prog.hi=1;say('هنا شاشة الإنفرتر. بلّش بسيناريو 1: ارفع الحمل شوية شوية، وشوف شنو يصير.')}
+ stopSim();timer=setInterval(tick,100);tick()}
+function tick(){const sc=SC[S.scn],r=sc.f(S.vals[S.scn]),st=S.sim,lcd=$('#lcd');if(!lcd)return stopSim();
+ if(!st.trip){if(r.d!=null){st.acc+=.1;if(st.acc>=r.d){st.trip=true;ask()}}else st.acc=0}
+ const mode=st.trip?'trip':(r.d!=null?'warn':'ok');
+ const head=st.trip?(r.soft?'⚠ '+r.code:'✖ فصل — '+r.code):r.d!=null?`تحذير: يفصل خلال ${Math.max(0,r.d-st.acc).toFixed(1)} ث`:'✓ يشتغل طبيعي';
+ const [a,b,mx]=r.bar;lcd.className='lcd '+(mode==='ok'?'':mode);
+ lcd.innerHTML=`<div class="st">${head}</div><div class="bar"><i style="width:${Math.min(100,a/mx*100)}%"></i><s style="inset-inline-start:${Math.min(100,b/mx*100)}%"></s></div><div class="small" style="color:inherit;opacity:.8">الخط الأبيض = الحد</div>${r.rows.map(x=>`<div class="row"><span>${x[0]}</span><b dir="auto">${x[1]}</b></div>`).join('')}`;
+ $('#lg').className=mode==='trip'&&!r.soft?'':'g';$('#ly').className=mode==='warn'||(mode==='trip'&&r.soft)?'y':'';$('#lr').className=mode==='trip'&&!r.soft?'r':''}
+function ask(){if(S.sim.asked)return;S.sim.asked=true;const sc=SC[S.scn],k=S.scn;
+ const m=say(`الإنفرتر ${sc.f(S.vals[k]).soft?'دا يقطع القدرة':'فصل'}! 🤔 <b>ليش برأيك؟</b>`,'warn');
+ choices(m,sc.why.o,i=>{if(i===sc.why.a){S.done.add(k);say('بالضبط ✓ '+sc.why.tip);nav();if(S.step===3)prog()}else{const m2=say('مو هذا السبب. راجع الأرقام على الشاشة وجرّب مرة ثانية.');choices(m2,sc.why.o,j=>{if(j===sc.why.a){S.done.add(k);say('هسه صح ✓ '+sc.why.tip);nav();if(S.step===3)prog()}else say(`السبب: <b>${sc.why.o[sc.why.a]}</b>. ${sc.why.tip}`)})}})}
+
+/* 5. result */
+function result(){const ok=Object.entries(S.quiz).filter(([i,j])=>QUIZ[i].a===j).length;
+ $('#stage').innerHTML=`<h1>النتيجة</h1><p class="lead">هاي ملخص جلستك. ونفس هاي الأرقام، بدون أي اسم، تنضاف لصفحة الإحصائيات العامة (مطلوبة من يونيسيف).</p>
+<div class="stats"><div><b>${S.seen.size}/${ITEMS.length}</b>قطع شفتها</div><div><b>${ok}/${QUIZ.length}</b>اختبار الفهم</div><div><b>${S.done.size}/5</b>سيناريوهات حليتها</div></div>
+<div class="q"><p>اللي ينرسل للإحصائيات العامة (مثال):</p><table class="lim"><tr><th>الحقل</th><th>القيمة</th></tr><tr><td>الفئة العمرية</td><td>15–17 أو 18–24 (بدون العمر الدقيق)</td></tr><tr><td>السيناريوهات المكتملة</td><td>${S.done.size}</td></tr><tr><td>نتيجة الفهم</td><td>${Math.round(ok/QUIZ.length*100)}%</td></tr><tr><td>الاسم / الإيميل / الرقم</td><td>ما ينجمع أبداً</td></tr></table></div>
+<p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="more">كمّل باقي السيناريوهات</button></p>`;
+ $('#more').onclick=()=>go(3);say(`عاشت إيدك 👏 خلصت ${S.done.size} من 5 سيناريوهات.`)}
+
+say('هلا بيك! أني المدرّس الذكي. راح أرافقك بكل خطوة، وأشرحلك القطع والإعدادات، وأسألك حتى أتأكد إنك فاهم. بلّش بإدخال عمرك.');
+go(0);
+}
+</script>
+</body>
+</html>

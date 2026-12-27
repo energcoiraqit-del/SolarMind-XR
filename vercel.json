@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm ci",
+  "buildCommand": "BASE_PATH=/ npm run build -w packages/lab",
+  "outputDirectory": "packages/lab/dist"
+}

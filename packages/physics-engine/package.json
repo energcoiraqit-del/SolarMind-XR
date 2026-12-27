@@ -1,0 +1,15 @@
+{
+  "name": "@solarmind/physics-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Real-time, vendor-neutral electrical and thermal solver for hybrid solar microgrids (PV, LiFePO4 + BMS, grid, generator).",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}
