@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "@fontsource/cairo": "^5.3.1",
-    "@huggingface/tokenizers": "0.2.0",
+    "@huggingface/tokenizers": "0.3.0",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "@react-three/xr": "^6.6.32",
@@ -31,13 +31,13 @@
     "onnxruntime-web": "1.31.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "three": "^0.187.0"
+    "three": "^0.188.0"
   },
   "devDependencies": {
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@types/three": "^0.187.0",
+    "@types/three": "^0.188.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "vite": "^8.4.2"
+    "vite": "^8.4.6"
   }
 }
